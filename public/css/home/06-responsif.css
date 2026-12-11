@@ -1,0 +1,383 @@
+@media (max-width: 900px) {
+    /* Header HP: transparan di atas foto (aturan lama app.css tetap
+       berlaku — di sini hanya merapikan tombol bundar + logo). */
+    body.page-home .site-header .container {
+        min-height: 64px;
+        gap: 12px;
+    }
+
+    body.page-home .brand-name {
+        font-size: 18px;
+    }
+
+    body.page-home .brand-mark svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    body.page-home .nav-search-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.94);
+        color: #263d35;
+        box-shadow: 0 2px 8px rgb(38 61 53 / 0.18);
+    }
+
+    body.page-home .nav-toggle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #263d35;
+        color: #fff;
+        box-shadow: 0 2px 8px rgb(38 61 53 / 0.25);
+    }
+
+    body.page-home .nav-toggle span {
+        display: none;
+    }
+
+    /* Footer HP: beri ruang bawah supaya tidak tertutup bottom-nav
+       tetap (r8.1: bar bawah footer tersembunyi di balik nav). */
+    body.page-home {
+        padding-bottom: 96px;
+    }
+
+    /* Hero r15 (kembali ke referensi): foto background + wash;
+       hero setinggi layar pertama (100svh), statistik di bawah
+       fold. Padding atas 92px memberi ruang untuk header absolut
+       transparan HP (app.css). Tombol DITUMPUK vertikal selebar
+       penuh. Foto potret kiriman user — hanya bangunan yang
+       tampil di kanan (tanpa pohon mendominasi). */
+    .lc-hero {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+    }
+
+    .lc-hero-bg img {
+        object-position: 50% 20%;
+    }
+
+    /* Wash HP: krem bersih di kiri (teks), memudar ke kanan
+       supaya menara vivid. */
+    .lc-hero-shade {
+        background: linear-gradient(90deg, #fbf7ec 0%, rgb(251 247 236 / 0.97) 52%, rgb(251 247 236 / 0.6) 68%, rgb(251 247 236 / 0.15) 85%, rgb(251 247 236 / 0) 100%);
+    }
+
+    /* Teks script hero disembunyikan di HP (preview .tag juga
+       display:none di HP). */
+    .lc-hero-script {
+        display: none;
+    }
+
+    .lc-hero-inner {
+        width: 100%;
+        padding-top: 92px;
+        padding-bottom: 110px;
+    }
+
+    .lc-hero-badge {
+        font-size: 13px;
+        padding: 8px 14px;
+        margin-bottom: 16px;
+    }
+
+    .lc-hero h1 {
+        font-size: clamp(33px, 9.6vw, 38px);
+        line-height: 1.08;
+        margin-bottom: 14px;
+    }
+
+    .lc-hero-lead {
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: none;
+        margin-bottom: 20px;
+    }
+
+    /* Tombol DITUMPUK vertikal di HP (r9, perintah user):
+       "Jelajahi Permasalahan" di BAWAH "Sampaikan Aspirasi",
+       masing-masing selebar penuh, tinggi tetap proporsional. */
+    .lc-hero-actions {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .lc-hero-actions .btn {
+        width: 100%;
+        height: 50px;
+        padding-inline: 14px;
+        font-size: 15px;
+        justify-content: center;
+    }
+
+    .lc-hero-actions .btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* Statistik HP: 4 kartu sebaris, ikon di atas angka (referensi
+       HP). Tren disembunyikan; ikon ke-2 segitiga emas, ke-4 centang
+       emas — persis referensi HP. Bar menumpuk tipis (-8px) di tepi
+       bawah hero seperti preview HP. */
+    .lc-stats {
+        margin-top: -8px;
+        padding: 12px 0 4px;
+    }
+
+    .lc-stats-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .lc-stat {
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 4px 10px;
+        background: #fff;
+        border: 1px solid #ece3cd;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgb(38 61 53 / 0.08);
+        text-align: center;
+    }
+
+    .lc-stat + .lc-stat {
+        border-left: 1px solid #ece3cd;
+    }
+
+    .lc-stat-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lc-stat-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .lc-stat:nth-child(2) .lc-stat-icon {
+        background: transparent;
+        color: #e5a900;
+        width: 36px;
+        height: 36px;
+    }
+
+    .lc-stat:nth-child(2) .lc-stat-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .lc-stat:nth-child(4) .lc-stat-icon {
+        background: #e5a900;
+        color: #fff;
+    }
+
+    .lc-stat-number {
+        font-size: 24px;
+    }
+
+    .lc-stat-label {
+        font-size: 10.5px;
+        line-height: 1.3;
+    }
+
+    /* Duo HP: menumpuk — peta dulu, lalu laporan horizontal. */
+    .lc-duo {
+        padding: 14px 0 4px;
+    }
+
+    .lc-duo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .lc-map-head {
+        min-height: 50px;
+        padding: 8px 12px;
+    }
+
+    .lc-map-head h2 {
+        font-size: 13px;
+    }
+
+    .lc-map-head h2 svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .lc-map-head a {
+        font-size: 11.5px;
+        white-space: nowrap;
+    }
+
+    /* HP: tautan pendek "Lihat Semua →" (video frame1). */
+    .lc-map-link-full {
+        display: none;
+    }
+
+    .lc-map-link-short {
+        display: inline;
+    }
+
+    .lc-map {
+        min-height: 252px;
+    }
+
+    /* Popup HP (video frame2): overlay di dalam peta SEMBUNYI,
+       kartu popup tampil DI BAWAH peta; pill status + deskripsi. */
+    .lc-map-popup {
+        display: none;
+    }
+
+    .lc-map-popup-below {
+        display: block;
+        margin: 12px;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid #ece3cd;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgb(38 61 53 / 0.12);
+    }
+
+    .lc-popup-chip {
+        display: none;
+    }
+
+    .lc-popup-status {
+        display: inline-block;
+    }
+
+    .lc-popup-desc {
+        display: block;
+    }
+
+    .lc-latest-head h2 {
+        font-size: 20px;
+    }
+
+    .lc-latest-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Kartu HP horizontal: foto kiri, teks kanan (referensi HP). */
+    .lc-latest-item {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .lc-latest-photo {
+        flex: none;
+        width: 118px;
+        aspect-ratio: auto;
+        min-height: 118px;
+    }
+
+    /* HP (referensi Android): pil pindah dari foto ke ATAS JUDUL;
+       panah emas DIHILANGKAN (referensi tanpa panah) sehingga
+       padding kanan body tidak perlu dicadangkan untuk panah. */
+    .lc-latest-photo .badge {
+        display: none;
+    }
+
+    .lc-latest-body-badge {
+        display: inline-block;
+        align-self: flex-start;
+        margin-bottom: 2px;
+    }
+
+    .lc-latest-body-badge .badge {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+
+    .lc-latest-body {
+        padding: 12px;
+    }
+
+    .lc-latest-title {
+        font-size: 14px;
+    }
+
+    .lc-latest-arrow {
+        display: none;
+    }
+
+    /* Generasi Muda HP: menumpuk — teks, langkah, foto. */
+    .lc-youth {
+        padding: 18px 0 32px;
+    }
+
+    .lc-youth-band {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 20px 30px;
+    }
+
+    /* HP: padding vertikal kembali ke pita (batalkan padding
+       36px kolom desktop — kolom menumpuk, bukan full-height). */
+    .lc-youth-copy,
+    .lc-youth-steps {
+        padding-block: 0;
+    }
+
+    .lc-youth-copy h2 {
+        font-size: 27px;
+    }
+
+    .lc-youth-steps {
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    .lc-youth-step {
+        font-size: 11.5px;
+    }
+
+    .lc-youth-step-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .lc-youth-step-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* HP: foto kembali jadi kartu membulat di bawah teks (preview
+       HP .kids) — batalkan flush-kanan + mask desktop. */
+    .lc-youth-photo {
+        align-self: auto;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgb(38 61 53 / 0.18);
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .lc-youth-photo img {
+        min-height: 170px;
+    }
+}
+
+/* r10: blok ≤380px DIHAPUS — aturannya (headline 25px, copy 66%,
+   angka statistik 17px) bertentangan dengan geometri referensi
+   Android (headline 30px kolom lebar, angka besar); di layar
+   sangat kecil teks membungkus, bukan terpotong. */
+
+/* ==========================================================================
+   FAB LAPOR melayang (r11, perintah user "jangan lupa icon lapor
+   apa gitu biar pengguna bisa lapor"): pil EMAS (#E5A900) berikon
+   megafon + teks "Lapor", fixed kanan-bawah, ke form laporan.
+   z-index 70: di atas bottom nav HP (z 60), di bawah modal (100+).
+   Desktop: 24px dari tepi. HP: di ATAS bottom nav (nav ±65px +
+   bottom 10px) — bottom 92px supaya tidak menutupi nav/konten.
+   ========================================================================== */

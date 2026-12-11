@@ -1,0 +1,224 @@
+/* ==========================================================================
+   LAYAR LOADING / INTRO PUBLIK (±1,4 dtk, sekali per sesi)
+   --------------------------------------------------------------------------
+   Di-port dari intro dasbor admin (public/css/app/13-admin.css,
+   .lc-intro + keyframes lc-intro-*) — maskot badak + nama "Lampung Care"
+   utuh + bilah muat, tampil saat halaman publik pertama dibuka lalu
+   hilang (class .done) dan tidak menghalangi interaksi. HTML-nya ada di
+   layouts/app.blade.php, logika tampil/sembunyinya di public/js/app.js
+   (initIntroPublic — kunci sessionStorage 'lc-intro-public-seen').
+
+   Penyesuaian dari versi admin:
+   - Latar memakai hijau #1B4332 (sesuai preview) -> gradasi ke #0f2e22,
+     bukan gradasi gelap admin (#123527 -> #081d14).
+   - Variabel --lc-green-bright / --lc-gold-bright hanya didefinisikan di
+     CSS admin, jadi nilainya ditulis langsung di sini (#2d6a4f / #e8c766).
+   - Tanpa sub-judul "DASHBOARD ADMIN" (itu khusus admin); aturan
+     .lc-intro-sub tetap disalin supaya blok ini 1:1 dengan admin bila
+     suatu hari dipakai.
+   ========================================================================== */
+
+.lc-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+    padding: 24px;
+    background:
+        radial-gradient(640px 420px at 50% 38%, rgba(45, 106, 79, 0.45), rgba(45, 106, 79, 0) 65%),
+        linear-gradient(170deg, #1B4332, #0f2e22 72%);
+    color: #f3ead2;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.lc-intro.done {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-3%);
+    pointer-events: none;
+}
+
+/* PENGAMAN bila app.js gagal dimuat/dijalankan (mis. JS error atau
+   file gagal diunduh): tanpa JS, class .done tidak pernah terpasang
+   dan intro menutupi halaman selamanya. Animasi CSS ini
+   menyembunyikan intro otomatis sesudah 8 dtk — jauh sesudah JS
+   normal menyembunyikannya (±1,4 dtk), jadi tidak mengganggu
+   perilaku normal; hanya jalan bila .done tidak kunjung terpasang. */
+.lc-intro {
+    animation: lc-intro-failsafe 0.5s ease 8s forwards;
+}
+
+@keyframes lc-intro-failsafe {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-3%);
+        pointer-events: none;
+    }
+}
+
+.lc-intro-mascot {
+    width: 168px;
+    height: 168px;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    border: 2px solid rgba(232, 199, 102, 0.65);
+    background: #f5ecd9;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42), 0 0 0 8px rgba(232, 199, 102, 0.1);
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+}
+
+.lc-intro.play .lc-intro-mascot {
+    animation: lc-intro-mascot 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.25) forwards;
+}
+
+@keyframes lc-intro-mascot {
+    to { opacity: 1; transform: none; }
+}
+
+.lc-intro .lc-intro-mark {
+    width: 56px;
+    height: 38px;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(14px);
+    display: grid;
+    place-items: center;
+}
+
+.lc-intro .lc-intro-mark svg {
+    width: 56px;
+    height: 38px;
+}
+
+.lc-intro.play .lc-intro-mark {
+    animation: lc-intro-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
+}
+
+.lc-intro-name {
+    font-size: clamp(21px, 5.6vw, 44px);
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    line-height: 1.15;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.lc-intro-name span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+}
+
+.lc-intro.play .lc-intro-name span {
+    animation: lc-intro-letter 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.lc-intro.play .lc-intro-name span:nth-child(1) { animation-delay: 0.02s; }
+.lc-intro.play .lc-intro-name span:nth-child(2) { animation-delay: 0.05s; }
+.lc-intro.play .lc-intro-name span:nth-child(3) { animation-delay: 0.08s; }
+.lc-intro.play .lc-intro-name span:nth-child(4) { animation-delay: 0.11s; }
+.lc-intro.play .lc-intro-name span:nth-child(5) { animation-delay: 0.14s; }
+.lc-intro.play .lc-intro-name span:nth-child(6) { animation-delay: 0.17s; }
+.lc-intro.play .lc-intro-name span:nth-child(7) { animation-delay: 0.2s; }
+.lc-intro.play .lc-intro-name span:nth-child(8) { animation-delay: 0.26s; }
+.lc-intro.play .lc-intro-name span:nth-child(9) { animation-delay: 0.29s; }
+.lc-intro.play .lc-intro-name span:nth-child(10) { animation-delay: 0.32s; }
+.lc-intro.play .lc-intro-name span:nth-child(11) { animation-delay: 0.35s; }
+.lc-intro.play .lc-intro-name span:nth-child(12) { animation-delay: 0.38s; }
+
+.lc-intro-sub {
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: rgba(247, 234, 217, 0.62);
+    opacity: 0;
+}
+
+.lc-intro.play .lc-intro-sub {
+    animation: lc-intro-up 0.3s ease 0.16s forwards;
+}
+
+.lc-intro-line {
+    margin-top: 34px;
+    width: min(240px, 60vw);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.lc-intro-line i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #2d6a4f, #e8c766);
+    border-radius: 2px;
+}
+
+.lc-intro.play .lc-intro-line i {
+    animation: lc-intro-load 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.08s forwards;
+}
+
+.lc-intro-skip {
+    position: absolute;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    right: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #f7ead9;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.lc-intro-skip:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes lc-intro-up {
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes lc-intro-letter {
+    to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes lc-intro-load {
+    to { width: 100%; }
+}
+
+/* Mode gelap (2026-12-06, Bug 30): layar intro jangan kilat krem.
+   Catatan: latar .lc-intro di file ini sebenarnya sudah gradasi hijau
+   gelap (#1B4332 -> #0f2e22), bukan #f5ecd9 — yang krem adalah kotak
+   maskot (.lc-intro-mascot background #f5ecd9, 168x168). Di mode gelap
+   keduanya digelapkan: latar jadi #0f1512 (sama seperti body gelap),
+   kotak maskot #1b261f. Teks/nama/sub/skip SUDAH terang (#fff /
+   rgba(247,234,217,.62) / #f7ead9) dan tetap terbaca di #0f1512 —
+   tidak perlu diubah. */
+html[data-theme="dark"] .lc-intro{background:#0f1512}
+html[data-theme="dark"] .lc-intro-mascot{background:#1b261f}
+
+/* prefers-reduced-motion SENGAJA TIDAK mematikan animasi intro
+   (2026-12-06, keputusan ZIP #39 — sama seperti denyut pin peta di
+   02-laravel.css): banyak HP (mis. Vivo) mengaktifkan "hapus animasi"
+   di pengaturan aksesibilitas, sehingga intro tidak pernah tampil di
+   HP; user eksplisit mau animasi intro SELALU tampil. Blok
+   @media (prefers-reduced-motion: reduce) yang dulu mematikan animasi
+   .lc-intro.play di sini DICABUT — jangan dipasang lagi. JS juga
+   sudah tidak melewati intro bila reduce-motion (app.js
+   initIntroPublic). Satu-satunya jalan keluar tetap tombol "Lewati"
+   dan sekali-per-sesi (sessionStorage 'lc-intro-public-seen'). */

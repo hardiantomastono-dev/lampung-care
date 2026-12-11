@@ -1,0 +1,1 @@
+{"description":"Layanan real-time Lampung Care (SSE) — tanpa dependensi, tidak perlu npm install.","engines":{"node":">=18"},"main":"server.js","name":"lampung-care-realtime","private":true,"scripts":{"start":"node server.js","test":"node --test test.js"},"version":"1.0.0"}

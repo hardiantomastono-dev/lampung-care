@@ -1,0 +1,12 @@
+/* ZIP #125 kualitas teknis terlihat — aksesibilitas halaman publik.
+   Skip link, fokus keyboard terlihat di semua elemen interaktif,
+   dan target sentuh minimal 44px di layar sentuh. Tanpa mengubah
+   tampilan untuk pengguna mouse/sentuh biasa. */
+.lc-skip{position:absolute;left:12px;top:-60px;z-index:200;background:#1b4332;color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none;transition:top .15s ease}
+.lc-skip:focus{top:0;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #b97f06;outline-offset:2px}
+@media (pointer:coarse){
+  .bottom-nav a{min-width:44px;min-height:44px;align-content:center}
+  nav.top a,.foot a{min-height:44px}
+  .btn,button{min-height:44px}
+}

@@ -1,0 +1,9 @@
+# security.txt (RFC 9116) — Lampung Care.
+# H16-r10: baris Contact DIHAPUS — admin@lampungcare.local adalah
+# akun login aplikasi (domain .local, bukan mailbox) dan tidak
+# termonitor; peneliti keamanan yang melapor ke sana tidak akan
+# pernah sampai. JANGAN karang alamat pengganti: tambahkan baris
+# Contact: mailto:... hanya bila sudah ada alamat email yang
+# benar-benar dimonitor.
+Expires: 2027-06-30T00:00:00.000Z
+Preferred-Languages: id

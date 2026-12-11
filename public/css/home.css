@@ -1,0 +1,1606 @@
+/* ==========================================================================
+   BUNDLE — DIBANGKITKAN OTOMATIS, JANGAN DIEDIT LANGSUNG.
+   Sumber: partial di public/css/home/ (diurutkan menurut nama file 01-, 02-, ...).
+   Ubah partial-nya lalu jalankan skrip build-css di public/css.
+   ========================================================================== */
+/* ==========================================================================
+   LAMPUNG CARE — BERANDA r8 (REBUILD TOTAL dari nol, 2026-12-05)
+   --------------------------------------------------------------------------
+   Stylesheet KHUSUS beranda. Dimuat SETELAH app.css (lihat
+   home.blade.php). Semua komponen beranda memakai prefix `.lc-`
+   supaya TIDAK bentrok dengan aturan lama app.css yang menumpuk dari
+   r1–r6. Header / footer / bottom-nav (layout bersama) hanya ditimpa
+   di bawah `body.page-home`.
+
+   Target: dua gambar referensi final otoritatif
+   (preview/referensi-desktop-final-user.jpg + referensi-hp-final-user.jpg):
+   - TERANG dan vivid — foto hero cerah, TIDAK ADA overlay gelap.
+   - BENTUK/layout sama: header, hero, statistik, peta + kartu,
+     Generasi Muda, footer — susunan dan proporsinya sama.
+   - Palet resmi: Forest Green #263D35, Golden Yellow #E5A900,
+     Soft Gold #F2CB70, Warm Cream #F5F2E9, White #FFFFFF.
+   ========================================================================== */
+
+/* --- Matikan hiasan lama di beranda: pita vertikal tebal kiri-kanan
+       (r6) TIDAK ADA di referensi — referensi hanya punya ornamen
+       daun/gelombang di SUDUT, bukan pita sepanjang halaman. --- */
+body.page-home {
+    background: #faf6ec;
+}
+
+body.page-home .page-decor {
+    display: none;
+}
+
+@media (min-width: 1181px) {
+/* --- Header beranda (desktop): krem sangat terang, logo kiri,
+       nav tengah, aksi kanan — persis referensi. --- */
+body.page-home .site-header {
+    background: #fdfaf3;
+    border-bottom: 1px solid #efe7d2;
+}
+
+body.page-home .site-header .container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 66px;
+}
+
+body.page-home .brand-name {
+    font-size: 19px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #263d35;
+}
+
+body.page-home .brand-mark svg {
+    width: 42px;
+    height: 42px;
+}
+
+body.page-home .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+}
+
+body.page-home .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline: auto;
+}
+
+body.page-home .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 9px 7px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #263d35;
+    border-bottom: 3px solid transparent;
+    border-radius: 6px 6px 0 0;
+    white-space: nowrap;
+}
+
+body.page-home .nav-links a svg {
+    width: 17px;
+    height: 17px;
+}
+
+body.page-home .nav-links a:hover {
+    color: #1a2b24;
+    background: rgb(229 169 0 / 0.08);
+}
+
+body.page-home .nav-links a.active {
+    border-bottom-color: #e5a900;
+    background: transparent;
+}
+
+/* r10: garis emas nav aktif SATU garis saja (referensi) — matikan
+   ::after dari app.css (2px, inset 10px) supaya tidak jadi garis
+   ganda di atas border-bottom; garis tunggal = border-bottom 3px
+   #e5a900 selebar penuh item (ikon rumah + teks "Beranda"). */
+body.page-home .nav-links a.active::after {
+    content: none;
+}
+
+body.page-home .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+}
+
+body.page-home .nav-search-form {
+    display: flex;
+    align-items: center;
+    width: 168px;
+    height: 40px;
+    padding: 0 6px 0 14px;
+    background: #fff;
+    border: 1px solid #e3d9c2;
+    border-radius: 999px;
+}
+
+body.page-home .nav-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    color: #263d35;
+    outline: none;
+}
+
+body.page-home .nav-search-form input::placeholder {
+    color: #8a8574;
+}
+
+body.page-home .nav-search-form button {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    color: #5c6656;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+body.page-home .nav-search-form button svg {
+    width: 17px;
+    height: 17px;
+}
+
+body.page-home .nav-actions .btn {
+    height: 40px;
+    padding-inline: 13px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+body.page-home .nav-actions .btn-ghost {
+    background: #fff;
+    border: 1px solid #d8cdb2;
+    color: #263d35;
+}
+
+body.page-home .nav-actions .btn-accent {
+    background: #e5a900;
+    border: 1px solid #e5a900;
+    color: #263d35;
+}
+}
+
+/* ==========================================================================
+   HERO r15 — KEMBALI KE REFERENSI USER (desain r12 persis, 2026-12-05).
+   Membatalkan TOTAL hero editorial r14 (dua kolom, foto berbingkai,
+   background krem polos). Foto sebagai background hero + wash krem
+   #FBF7EC hampir opak di kiri (teks di atas krem bersih) memudar
+   ke 0 di kanan supaya menara vivid; badge pill kuning pucat;
+   headline HURUF BESAR tebal hijau gelap; deskripsi tebal gelap;
+   tombol emas + putih. Foto kiriman user: HP = potret, desktop =
+   lanskap (SOURCES.md §8). Carousel BELUM diimplementasikan.
+   ========================================================================== */
+.lc-hero {
+    position: relative;
+    overflow: hidden;
+    background: #fbf7ec;
+    /* r16: NETRALKAN kebocoran .lc-hero ADMIN (app/13-admin.css —
+       hero dasbor memakai nama kelas YANG SAMA): padding 28px 30px
+       24px + margin-bottom 18px + radius 30px + bayangan + border
+       admin ikut menempel di hero beranda dan mengacaukan tinggi
+       hero (margin 18px itu yang membuat overlap statistik hanya
+       -6px, bukan -26px). File admin DILARANG disentuh — netralkan
+       dari sisi beranda (home.css dimuat sesudah app.css).
+       Perbaikan akar (ganti nama kelas hero admin) dicatat untuk
+       koordinator. display:block desktop; flex HP tetap dari
+       06-responsif.css (dimuat sesudah file ini). */
+    display: block;
+    padding: 0;
+    margin-bottom: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: inherit;
+}
+
+/* Foto background: memenuhi hero (object-fit cover). Desktop:
+   lebar dengan pohonnya (posisi 50%). */
+.lc-hero-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.lc-hero-bg picture,
+.lc-hero-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lc-hero-bg img {
+    object-fit: cover;
+    object-position: 50% 15%;
+}
+
+/* Wash krem: hampir opak di kiri, memudar ke 0 di kanan. */
+.lc-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #fbf7ec 0%, rgb(251 247 236 / 0.97) 30%, rgb(251 247 236 / 0.65) 45%, rgb(251 247 236 / 0.15) 62%, rgb(251 247 236 / 0) 78%);
+}
+
+/* Teks script "Lampung Lebih Baik" (preview .tag): di kanan atas
+   foto hero, miring -12deg, hijau gelap, di atas foto (z-index 1).
+   Disembunyikan di HP (lihat 06-responsif.css) seperti preview. */
+.lc-hero-script {
+    position: absolute;
+    right: 100px;
+    top: 20px;
+    z-index: 1;
+    width: 130px;
+    margin: 0;
+    font-family: cursive;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.1;
+    color: #263d35;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.lc-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+/* Badge pill kuning pucat. */
+.lc-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 9px 16px;
+    background: #f0e0b0;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #263d35;
+}
+
+.lc-hero-badge-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: #e5a900;
+    border-radius: 50%;
+}
+
+/* Headline HURUF BESAR (ditulis besar di HTML), tebal, hijau
+   gelap; baris "UNTUK PERUBAHAN." emas. */
+.lc-hero h1 {
+    margin: 0 0 18px;
+    max-width: 640px;
+    font-size: clamp(38px, 4vw, 54px);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #263d35;
+}
+
+.lc-hero h1 .accent {
+    color: #e5a900;
+}
+
+/* Deskripsi tebal dan gelap. */
+.lc-hero-lead {
+    margin: 0 0 28px;
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #1e2e26;
+}
+
+.lc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    /* r16: margin-top 0 — admin .lc-hero-actions (13-admin.css)
+       menambah margin-top 20px yang bocor ke beranda. */
+    margin-top: 0;
+}
+
+.lc-hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.lc-hero-actions .btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* "Sampaikan Aspirasi": emas, teks hijau gelap. */
+.lc-hero-actions .btn-accent {
+    background: #e5a900;
+    border: 1px solid #e5a900;
+    color: #263d35;
+    box-shadow: 0 2px 10px rgb(229 169 0 / 0.3);
+}
+
+/* "Jelajahi Permasalahan": putih, border hijau gelap. */
+.lc-hero-actions .btn-hero-white {
+    background: #fff;
+    border: 1.5px solid #263d35;
+    color: #263d35;
+}
+
+/* Tablet (<=1180px): ruang hero sedikit diperkecil. */
+@media (max-width: 1180px) {
+    .lc-hero-inner {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .lc-hero h1 {
+        font-size: clamp(34px, 4.4vw, 46px);
+    }
+}
+
+/* ==========================================================================
+   BAR STATISTIK — SATU BAR PUTIH PANJANG, 4 kolom bersekat (desktop).
+   Di HP berubah jadi 4 kartu sebaris seperti referensi HP.
+   r16 (2026-12-05): bar MENUMPUK menutupi tepi bawah hero
+   (margin-top -26px, seperti preview .stats) + angka NYATA dari
+   database, TANPA tren dan TANPA pil "Data simulasi" (dihapus).
+   ========================================================================== */
+.lc-stats {
+    position: relative;
+    z-index: 2;
+    /* r16: display:block + border-top:0 + padding-top:0 — netralkan
+       kebocoran .lc-stats ADMIN (13-admin.css: grid 5 kolom,
+       margin-top 26px, padding-top 22px, border-top putih) yang
+       memakai nama kelas sama dan sempat membuat bar menyempit
+       jadi 1 kolom grid (terbukti di screenshot 1366px). */
+    display: block;
+    margin-top: -26px;
+    padding: 0 0 6px;
+    border-top: 0;
+}
+
+.lc-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgb(38 61 53 / 0.08);
+    overflow: hidden;
+}
+
+.lc-stat {
+    display: flex;
+    /* r16: flex-direction:row eksplisit — admin .lc-stat
+       (13-admin.css) memakai flex-direction:column yang bocor ke
+       beranda karena home.css tidak menyebutkannya di desktop. */
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+}
+
+.lc-stat + .lc-stat {
+    border-left: 1px solid #eee5cf;
+    /* r16: padding-left 20px eksplisit — admin .lc-stat + .lc-stat
+       (spesifisitas lebih tinggi) memaksa padding-left 18px. */
+    padding-left: 20px;
+}
+
+.lc-stat-icon {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #263d35;
+    color: #fff;
+    display: grid;
+    place-items: center;
+}
+
+.lc-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.lc-stat-icon--gold {
+    background: #e5a900;
+    color: #263d35;
+}
+
+.lc-stat-text {
+    min-width: 0;
+}
+
+.lc-stat-number {
+    display: block;
+    font-size: 27px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-stat-label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #5c6656;
+    /* r16: netralkan admin .lc-stat-label (13-admin.css):
+       uppercase + letter-spacing 0.13em + min-height 2.2em. */
+    letter-spacing: normal;
+    text-transform: none;
+    min-height: 0;
+}
+
+/* Label keterkinian angka nyata (r16): kecil, rata kanan, di bawah
+   bar — menggantikan pil "Data simulasi" yang dihapus. */
+.lc-stats-note {
+    margin: 8px 2px 0;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5c6656;
+}
+
+/* ==========================================================================
+   DUA KOLOM: PETA (kiri) + LAPORAN TERBARU (kanan) — sama tinggi.
+   ========================================================================== */
+.lc-duo {
+    padding: 22px 0 8px;
+}
+
+.lc-duo-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* --- Kartu peta --- */
+.lc-map-card {
+    background: #fff;
+    border: 1px solid #ece3cd;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgb(38 61 53 / 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.lc-map-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 18px;
+    background: #263d35;
+    color: #fff;
+}
+
+.lc-map-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.lc-map-head h2 svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+}
+
+.lc-map-head a {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f2cb70;
+    white-space: nowrap;
+}
+
+.lc-map-head a:hover {
+    color: #fff;
+}
+
+.lc-map {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    /* r16: margin/border/radius 0 eksplisit — admin .lc-map
+       (13-admin.css: margin 0 14px, radius 20px, border putih)
+       bocor ke peta beranda karena home.css tidak menyebutkannya. */
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    /* Fallback bila foto satelit gagal dimuat: hijau gelap — peta
+       tidak pernah kosong (r16, penyelarasan preview). */
+    background: #1e4d2b;
+    overflow: hidden;
+}
+
+/* Viewport peta: FOTO SATELIT + marker ikut di-zoom bersama
+   (transform-origin tengah); marker dikembalikan ke ukuran normal
+   via counter-scale. */
+.lc-map-viewport {
+    position: absolute;
+    inset: 0;
+    transform: scale(var(--lc-zoom, 1));
+    transform-origin: 50% 50%;
+    transition: transform 0.25s ease;
+}
+
+/* Latar foto satelit (r16, ganti SVG hijau): background-size 100%
+   100% seperti preview — proyeksi lat/lng -> % di home-map.js
+   TIDAK berubah karena % diukur terhadap wadah yang sama. */
+.lc-map-photo {
+    position: absolute;
+    inset: 0;
+    background: #1e4d2b url(../images/peta-satelit.jpg) center / 100% 100% no-repeat;
+}
+
+.lc-map-markers {
+    position: absolute;
+    inset: 0;
+}
+
+.lc-map-zoom {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d8cdb2;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+
+.lc-map-zoom button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: #fff;
+    color: #263d35;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lc-map-zoom button + button {
+    border-top: 1px solid #e3d9c2;
+}
+
+.lc-map-zoom button:hover {
+    background: #f2cb70;
+}
+
+/* Popup overlay di DALAM peta (desktop, referensi desktop): kartu
+   putih di kanan-BAWAH peta — marker tengah (jalan/jembatan/sekolah,
+   y 35–44%) tetap kelihatan di atasnya; hanya marker drainase
+   (y 71%) yang tertutup saat popup terbuka. */
+.lc-map-popup {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+    width: 272px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgb(38 61 53 / 0.3);
+}
+
+/* Popup kartu DI BAWAH peta (HP, video frame2): hanya tampil di HP. */
+.lc-map-popup-below {
+    display: none;
+}
+
+/* Popup peta: foto kiri + judul/lokasi/pill/tautan.
+   Desktop (referensi desktop): chip emas "Jalan", tanpa deskripsi.
+   HP (video frame2): pill STATUS + deskripsi, kartu di bawah peta. */
+.lc-popup {
+    position: relative;
+    display: flex;
+    gap: 12px;
+}
+
+.lc-popup-photo {
+    width: 64px;
+    height: 64px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.lc-popup-body {
+    min-width: 0;
+}
+
+.lc-popup-body h3 {
+    margin: 0 0 2px;
+    padding-right: 18px;
+    font-size: 15.5px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-popup-loc {
+    margin: 0 0 7px;
+    font-size: 12.5px;
+    color: #5c6656;
+}
+
+.lc-popup-chip {
+    display: inline-block;
+    padding: 3px 12px;
+    background: #f2cb70;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #263d35;
+}
+
+.lc-popup-status {
+    display: none;
+}
+
+.lc-popup-desc {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #3d4a43;
+}
+
+.lc-popup-link {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8a6d1b;
+}
+
+/* Tautan di beranda TANPA garis bawah (app.css menggarisbawahi
+   semua tautan; referensi tidak menggarisbawahi judul kartu dan
+   tautan seksi). */
+.lc-map-head a, .lc-latest-head a, .lc-latest-title a, .lc-popup-link, .lc-latest-arrow { text-decoration: none; }
+
+/* Tautan peta: desktop tampil "Lihat Peta Lengkap", HP "Lihat Semua". */
+.lc-map-link-short { display: none; }
+
+.lc-popup-demo {
+    margin: 6px 0 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9a917c;
+}
+
+.lc-popup-close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    color: #8a8574;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lc-popup-close:hover {
+    color: #263d35;
+}
+
+/* Marker berikon ala referensi: lingkaran warna + simbol putih.
+   Posisi left/top % dihitung JS dari lat/lng. Marker AKTIF (popup
+   terbuka) diberi cincin sorot putih + emas (video frame2). */
+.lc-map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(calc(1 / var(--lc-zoom, 1)));
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lc-map-marker svg {
+    width: 16px;
+    height: 16px;
+}
+
+.lc-map-marker.is-active {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e5a900, 0 2px 8px rgb(0 0 0 / 0.4);
+    z-index: 4;
+}
+
+/* --- Kolom Laporan Terbaru --- */
+.lc-latest-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.lc-latest-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-latest-head h2::before {
+    content: "";
+    width: 5px;
+    height: 24px;
+    flex: none;
+    border-radius: 3px;
+    background: #e5a900;
+}
+
+.lc-latest-head a {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #263d35;
+    white-space: nowrap;
+}
+
+.lc-latest-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lc-latest-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #ece3cd;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgb(38 61 53 / 0.08);
+}
+
+.lc-latest-photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e8e2d2;
+}
+
+.lc-latest-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Pill status menempel di foto (persis referensi desktop): emas =
+   menunggu, hijau muda = dalam proses & selesai. */
+.lc-latest-photo .badge {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+/* Pill di atas judul (hanya HP — referensi Android): di desktop
+   disembunyikan, pil yang tampil adalah yang di foto. */
+.lc-latest-body-badge {
+    display: none;
+}
+
+body.page-home .badge--menunggu {
+    background: #e5a900;
+    color: #263d35;
+}
+
+body.page-home .badge--proses {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+body.page-home .badge--selesai {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.lc-latest-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    padding: 14px 14px 54px;
+}
+
+/* padding bawah 54px: meta (tanggal) tidak tertutup tombol panah
+   emas yang menempel di kanan-bawah kartu (r8: tanggal terpotong
+   di belakang panah). */
+
+.lc-latest-title {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.lc-latest-title a {
+    color: #263d35;
+}
+
+.lc-latest-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    font-size: 12.5px;
+    color: #5c6656;
+}
+
+.lc-latest-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lc-latest-meta svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+}
+
+.lc-latest-arrow {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f2cb70;
+    color: #263d35;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgb(38 61 53 / 0.18);
+}
+
+.lc-latest-arrow svg {
+    width: 17px;
+    height: 17px;
+}
+
+.lc-latest-arrow:hover {
+    background: #e5a900;
+}
+
+.lc-empty {
+    margin: 0;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #ece3cd;
+    border-radius: 16px;
+    color: #5c6656;
+}
+
+/* ==========================================================================
+   GENERASI MUDA — pita krem/emas membulat, foto pelajar di kanan.
+   ========================================================================== */
+.lc-youth {
+    padding: 26px 0 44px;
+}
+
+.lc-youth-band {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
+    gap: 28px;
+    align-items: center;
+    /* r16 (preview .gen .kids): padding ATAS/BAWAH 0 supaya foto
+       menempel penuh di tepi atas-bawah pita (setinggi penuh band);
+       padding vertikal pindah ke kolom teks & langkah (di bawah).
+       Padding kanan 0 supaya foto menempel di tepi kanan pita. */
+    padding: 0 0 0 40px;
+    background: linear-gradient(105deg, #fdf3d8 0%, #fbefc8 55%, #f7e5b4 100%);
+    border: 1px solid #f0dfae;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 26px rgb(38 61 53 / 0.08);
+}
+
+.lc-youth-copy {
+    /* r16: padding vertikal pita (36px) pindah ke sini karena
+       .lc-youth-band padding atas/bawahnya 0 (foto full-height). */
+    padding-block: 36px;
+}
+
+.lc-youth-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #263d35;
+}
+
+.lc-youth-kicker svg {
+    width: 22px;
+    height: 22px;
+}
+
+.lc-youth-copy h2 {
+    margin: 0 0 10px;
+    font-size: 29px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-youth-desc {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #3d4a43;
+}
+
+.lc-youth-copy .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    background: #263d35;
+    border: 1px solid #263d35;
+    color: #fff;
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.lc-youth-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 36px 0;
+}
+
+.lc-youth-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #263d35;
+}
+
+.lc-youth-step-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #eee0b8;
+    color: #263d35;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgb(38 61 53 / 0.1);
+}
+
+.lc-youth-step-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.lc-youth-step-sep {
+    font-size: 26px;
+    font-weight: 800;
+    color: #c9a227;
+    padding-bottom: 26px;
+}
+
+/* r16 (preview .gen .kids): foto setinggi PENUH band (align-self
+   stretch), menempel di tepi kanan tanpa radius/bayangan sendiri,
+   dengan fade kiri (mask) supaya menyatu dengan pita. */
+.lc-youth-photo {
+    align-self: stretch;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+.lc-youth-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+    object-fit: cover;
+}
+
+/* Hiasan gelombang emas di bawah pita (referensi). width:100%
+   eksplisit (r16): tanpa ini SVG viewBox 400px bisa lebih lebar
+   dari wadah di layar sempit (390px) dan ter-clip. */
+.lc-youth-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 34px;
+    pointer-events: none;
+}
+
+/* --- Footer beranda: samakan nuansa dengan referensi (hijau gelap,
+       tautan emas muda, gelombang emas di bawah sudah ada di layout). --- */
+body.page-home .site-footer {
+    background: #263d35;
+}
+
+body.page-home .site-footer h3 {
+    color: #f2cb70;
+}
+
+body.page-home .footer-nav a {
+    color: #f2cb70;
+}
+
+body.page-home .footer-nav a:hover {
+    color: #fff;
+}
+
+body.page-home .footer-bottom {
+    border-top-color: rgb(242 203 112 / 0.25);
+}
+
+/* ==========================================================================
+   HP (≤ 900px) — bentuk SAMA dengan referensi HP: hero ringkas dan
+   menarik, statistik 4 kartu sebaris, peta tinggi, kartu horizontal,
+   bottom nav 5 item. Hero TIDAK BOLEH sebesar build r6.
+   ========================================================================== */
+@media (max-width: 900px) {
+    /* Header HP: transparan di atas foto (aturan lama app.css tetap
+       berlaku — di sini hanya merapikan tombol bundar + logo). */
+    body.page-home .site-header .container {
+        min-height: 64px;
+        gap: 12px;
+    }
+
+    body.page-home .brand-name {
+        font-size: 18px;
+    }
+
+    body.page-home .brand-mark svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    body.page-home .nav-search-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.94);
+        color: #263d35;
+        box-shadow: 0 2px 8px rgb(38 61 53 / 0.18);
+    }
+
+    body.page-home .nav-toggle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #263d35;
+        color: #fff;
+        box-shadow: 0 2px 8px rgb(38 61 53 / 0.25);
+    }
+
+    body.page-home .nav-toggle span {
+        display: none;
+    }
+
+    /* Footer HP: beri ruang bawah supaya tidak tertutup bottom-nav
+       tetap (r8.1: bar bawah footer tersembunyi di balik nav). */
+    body.page-home {
+        padding-bottom: 96px;
+    }
+
+    /* Hero r15 (kembali ke referensi): foto background + wash;
+       hero setinggi layar pertama (100svh), statistik di bawah
+       fold. Padding atas 92px memberi ruang untuk header absolut
+       transparan HP (app.css). Tombol DITUMPUK vertikal selebar
+       penuh. Foto potret kiriman user — hanya bangunan yang
+       tampil di kanan (tanpa pohon mendominasi). */
+    .lc-hero {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+    }
+
+    .lc-hero-bg img {
+        object-position: 50% 20%;
+    }
+
+    /* Wash HP: krem bersih di kiri (teks), memudar ke kanan
+       supaya menara vivid. */
+    .lc-hero-shade {
+        background: linear-gradient(90deg, #fbf7ec 0%, rgb(251 247 236 / 0.97) 52%, rgb(251 247 236 / 0.6) 68%, rgb(251 247 236 / 0.15) 85%, rgb(251 247 236 / 0) 100%);
+    }
+
+    /* Teks script hero disembunyikan di HP (preview .tag juga
+       display:none di HP). */
+    .lc-hero-script {
+        display: none;
+    }
+
+    .lc-hero-inner {
+        width: 100%;
+        padding-top: 92px;
+        padding-bottom: 110px;
+    }
+
+    .lc-hero-badge {
+        font-size: 13px;
+        padding: 8px 14px;
+        margin-bottom: 16px;
+    }
+
+    .lc-hero h1 {
+        font-size: clamp(33px, 9.6vw, 38px);
+        line-height: 1.08;
+        margin-bottom: 14px;
+    }
+
+    .lc-hero-lead {
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: none;
+        margin-bottom: 20px;
+    }
+
+    /* Tombol DITUMPUK vertikal di HP (r9, perintah user):
+       "Jelajahi Permasalahan" di BAWAH "Sampaikan Aspirasi",
+       masing-masing selebar penuh, tinggi tetap proporsional. */
+    .lc-hero-actions {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .lc-hero-actions .btn {
+        width: 100%;
+        height: 50px;
+        padding-inline: 14px;
+        font-size: 15px;
+        justify-content: center;
+    }
+
+    .lc-hero-actions .btn svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    /* Statistik HP: 4 kartu sebaris, ikon di atas angka (referensi
+       HP). Tren disembunyikan; ikon ke-2 segitiga emas, ke-4 centang
+       emas — persis referensi HP. Bar menumpuk tipis (-8px) di tepi
+       bawah hero seperti preview HP. */
+    .lc-stats {
+        margin-top: -8px;
+        padding: 12px 0 4px;
+    }
+
+    .lc-stats-bar {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .lc-stat {
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 4px 10px;
+        background: #fff;
+        border: 1px solid #ece3cd;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgb(38 61 53 / 0.08);
+        text-align: center;
+    }
+
+    .lc-stat + .lc-stat {
+        border-left: 1px solid #ece3cd;
+    }
+
+    .lc-stat-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .lc-stat-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .lc-stat:nth-child(2) .lc-stat-icon {
+        background: transparent;
+        color: #e5a900;
+        width: 36px;
+        height: 36px;
+    }
+
+    .lc-stat:nth-child(2) .lc-stat-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .lc-stat:nth-child(4) .lc-stat-icon {
+        background: #e5a900;
+        color: #fff;
+    }
+
+    .lc-stat-number {
+        font-size: 24px;
+    }
+
+    .lc-stat-label {
+        font-size: 10.5px;
+        line-height: 1.3;
+    }
+
+    /* Duo HP: menumpuk — peta dulu, lalu laporan horizontal. */
+    .lc-duo {
+        padding: 14px 0 4px;
+    }
+
+    .lc-duo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .lc-map-head {
+        min-height: 50px;
+        padding: 8px 12px;
+    }
+
+    .lc-map-head h2 {
+        font-size: 13px;
+    }
+
+    .lc-map-head h2 svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .lc-map-head a {
+        font-size: 11.5px;
+        white-space: nowrap;
+    }
+
+    /* HP: tautan pendek "Lihat Semua →" (video frame1). */
+    .lc-map-link-full {
+        display: none;
+    }
+
+    .lc-map-link-short {
+        display: inline;
+    }
+
+    .lc-map {
+        min-height: 252px;
+    }
+
+    /* Popup HP (video frame2): overlay di dalam peta SEMBUNYI,
+       kartu popup tampil DI BAWAH peta; pill status + deskripsi. */
+    .lc-map-popup {
+        display: none;
+    }
+
+    .lc-map-popup-below {
+        display: block;
+        margin: 12px;
+        padding: 12px;
+        background: #fff;
+        border: 1px solid #ece3cd;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgb(38 61 53 / 0.12);
+    }
+
+    .lc-popup-chip {
+        display: none;
+    }
+
+    .lc-popup-status {
+        display: inline-block;
+    }
+
+    .lc-popup-desc {
+        display: block;
+    }
+
+    .lc-latest-head h2 {
+        font-size: 20px;
+    }
+
+    .lc-latest-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    /* Kartu HP horizontal: foto kiri, teks kanan (referensi HP). */
+    .lc-latest-item {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .lc-latest-photo {
+        flex: none;
+        width: 118px;
+        aspect-ratio: auto;
+        min-height: 118px;
+    }
+
+    /* HP (referensi Android): pil pindah dari foto ke ATAS JUDUL;
+       panah emas DIHILANGKAN (referensi tanpa panah) sehingga
+       padding kanan body tidak perlu dicadangkan untuk panah. */
+    .lc-latest-photo .badge {
+        display: none;
+    }
+
+    .lc-latest-body-badge {
+        display: inline-block;
+        align-self: flex-start;
+        margin-bottom: 2px;
+    }
+
+    .lc-latest-body-badge .badge {
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+    }
+
+    .lc-latest-body {
+        padding: 12px;
+    }
+
+    .lc-latest-title {
+        font-size: 14px;
+    }
+
+    .lc-latest-arrow {
+        display: none;
+    }
+
+    /* Generasi Muda HP: menumpuk — teks, langkah, foto. */
+    .lc-youth {
+        padding: 18px 0 32px;
+    }
+
+    .lc-youth-band {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px 20px 30px;
+    }
+
+    /* HP: padding vertikal kembali ke pita (batalkan padding
+       36px kolom desktop — kolom menumpuk, bukan full-height). */
+    .lc-youth-copy,
+    .lc-youth-steps {
+        padding-block: 0;
+    }
+
+    .lc-youth-copy h2 {
+        font-size: 27px;
+    }
+
+    .lc-youth-steps {
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    .lc-youth-step {
+        font-size: 11.5px;
+    }
+
+    .lc-youth-step-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .lc-youth-step-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* HP: foto kembali jadi kartu membulat di bawah teks (preview
+       HP .kids) — batalkan flush-kanan + mask desktop. */
+    .lc-youth-photo {
+        align-self: auto;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgb(38 61 53 / 0.18);
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .lc-youth-photo img {
+        min-height: 170px;
+    }
+}
+
+/* r10: blok ≤380px DIHAPUS — aturannya (headline 25px, copy 66%,
+   angka statistik 17px) bertentangan dengan geometri referensi
+   Android (headline 30px kolom lebar, angka besar); di layar
+   sangat kecil teks membungkus, bukan terpotong. */
+
+/* ==========================================================================
+   FAB LAPOR melayang (r11, perintah user "jangan lupa icon lapor
+   apa gitu biar pengguna bisa lapor"): pil EMAS (#E5A900) berikon
+   megafon + teks "Lapor", fixed kanan-bawah, ke form laporan.
+   z-index 70: di atas bottom nav HP (z 60), di bawah modal (100+).
+   Desktop: 24px dari tepi. HP: di ATAS bottom nav (nav ±65px +
+   bottom 10px) — bottom 92px supaya tidak menutupi nav/konten.
+   ========================================================================== */
+.lc-fab-lapor {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding: 0 20px 0 17px;
+    border-radius: 999px;
+    background: #e5a900;
+    color: #263d35;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgb(38 61 53 / 0.35), 0 2px 6px rgb(38 61 53 / 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.lc-fab-lapor svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+}
+
+.lc-fab-lapor:hover,
+.lc-fab-lapor:focus-visible {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgb(38 61 53 / 0.4), 0 2px 6px rgb(38 61 53 / 0.2);
+}
+
+.lc-fab-lapor:focus-visible {
+    outline: 3px solid #263d35;
+    outline-offset: 2px;
+}
+
+.lc-fab-lapor:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 1180px) {
+    .lc-fab-lapor {
+        right: 16px;
+        /* Di atas bottom nav HP (tinggi ±65px + bottom 10px). */
+        bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+        /* HP: BULAT 56px ikon saja (bukan pil berteks) — pil 112px
+           menutupi angka+label kartu statistik ke-4 di viewport awal
+           (diukur: stats y 602–723, nav y 724–790, tanpa celah);
+           lingkaran 56px menutupi paling sedikit. Teks "Lapor"
+           tetap ada di aria-label. */
+        width: 56px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .lc-fab-lapor span {
+        display: none;
+    }
+}
+
+/* r11: "Laporan Terbaru" desktop GA RAPIH (user: "ga rapih ini") —
+   DIAGNOSA (diukur di 1280px): grid 7fr/5fr → kolom kanan 447px,
+   kartu hanya 138px, pill "Menunggu Verifikasi" (142px) LEBIH LEBAR
+   dari kartu → terpotong jadi "Menunggu Verifikas" oleh
+   overflow:hidden kartu; judul 3 baris + meta membungkus berantakan.
+   Judul sendiri TIDAK terpotong oleh CSS (tidak ada ancestor
+   overflow:hidden) — kesan terjepit karena head hanya 35px, tidak
+   sejajar bar header peta (56px). PERBAIKAN (desktop saja):
+   grid 1fr/1fr → kartu ±168px (pill muat utuh); head 56px rata
+   tengah sejajar header peta; ikon meta rata atas supaya teks
+   lokasi yang membungkus tidak menggantung di tengah. */
+@media (min-width: 1181px) {
+    .lc-duo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lc-latest-head {
+        min-height: 56px;
+        align-items: center;
+    }
+
+    .lc-latest-meta span {
+        align-items: flex-start;
+    }
+
+    .lc-latest-meta svg {
+        margin-top: 1px;
+    }
+}
+
+

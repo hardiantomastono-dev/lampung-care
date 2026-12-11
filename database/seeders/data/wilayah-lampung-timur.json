@@ -1,0 +1,434 @@
+[
+  {
+    "kecamatan": "Bandar Sribhawono",
+    "kode_kemendagri": "18.07.15",
+    "kodepos": "34376",
+    "desa": [
+      "Bandar Agung",
+      "Mekar Jaya",
+      "Sadar Sriwijaya",
+      "Sribhawono",
+      "Sri Menanti",
+      "Sri Pendowo",
+      "Waringin Jaya"
+    ]
+  },
+  {
+    "kecamatan": "Batanghari",
+    "kode_kemendagri": "18.07.06",
+    "kodepos": "34381",
+    "desa": [
+      "Adi Warno",
+      "Balai Kencono",
+      "Bale Rejo",
+      "Banarjoyo",
+      "Banjarrejo",
+      "Batangharjo",
+      "Buana Sakti",
+      "Bumiharjo",
+      "Bumi Mas",
+      "Nampi Rejo",
+      "Purwodadi Mekar",
+      "Rejoagung",
+      "Selorejo",
+      "Sri Basuki",
+      "Sumber Agung",
+      "Sumber Rejo",
+      "Telogorejo"
+    ]
+  },
+  {
+    "kecamatan": "Batanghari Nuban",
+    "kode_kemendagri": "18.07.13",
+    "kodepos": "34373",
+    "desa": [
+      "Bumi Jawa",
+      "Cempaka Nuban",
+      "Gedung Dalem",
+      "Gunung Tiga",
+      "Kedaton",
+      "Kedaton I",
+      "Kedaton II",
+      "Purwosari",
+      "Negara Ratu",
+      "Sukacari",
+      "Sukaraja Nuban",
+      "Trisnomulyo",
+      "Tulung Balak"
+    ]
+  },
+  {
+    "kecamatan": "Braja Slebah",
+    "kode_kemendagri": "18.07.22",
+    "kodepos": "34397",
+    "desa": [
+      "Braja Gemilang",
+      "Braja Harjosari",
+      "Braja Indah",
+      "Braja Kencana",
+      "Braja Luhur",
+      "Braja Mulya",
+      "Braja Yekti"
+    ]
+  },
+  {
+    "kecamatan": "Bumi Agung",
+    "kode_kemendagri": "18.07.14",
+    "kodepos": "34374",
+    "desa": [
+      "Bumi Tinggi",
+      "Catur Swako",
+      "Donomulyo",
+      "Lehan",
+      "Marga Mulya",
+      "Mulyo Asri",
+      "Nyampir"
+    ]
+  },
+  {
+    "kecamatan": "Gunung Pelindung",
+    "kode_kemendagri": "18.07.18",
+    "kodepos": "34387",
+    "desa": [
+      "Nibung",
+      "Negeri Agung",
+      "Pelindung Jaya",
+      "Pempen",
+      "Way Mili"
+    ]
+  },
+  {
+    "kecamatan": "Jabung",
+    "kode_kemendagri": "18.07.03",
+    "kodepos": "34384",
+    "desa": [
+      "Adiluhur",
+      "Adirejo",
+      "Asahan",
+      "Belimbing Sari",
+      "Benteng Sari",
+      "Gunung Mekar",
+      "Gunung Sugih Kecil",
+      "Jabung",
+      "Mekarjaya",
+      "Mumbang Jaya",
+      "Negara Batin",
+      "Negara Saka",
+      "Pematang Tahalo",
+      "Sambirejo",
+      "Tanjungsari"
+    ]
+  },
+  {
+    "kecamatan": "Labuhan Maringgai",
+    "kode_kemendagri": "18.07.02",
+    "kodepos": "34398",
+    "desa": [
+      "Bandar Negeri",
+      "Karang Anyar",
+      "Karya Makmur",
+      "Karya Tani",
+      "Labuhan Maringgai",
+      "Margasari",
+      "Maringgai",
+      "Muara Gading Mas",
+      "Srigading",
+      "Sri Minosari",
+      "Sukorahayu"
+    ]
+  },
+  {
+    "kecamatan": "Labuhan Ratu",
+    "kode_kemendagri": "18.07.21",
+    "kodepos": "34375",
+    "desa": [
+      "Labuhan Ratu",
+      "Labuhan Ratu III",
+      "Labuhan Ratu IV",
+      "Labuhan Ratu V",
+      "Labuhan Ratu VI",
+      "Labuhan Ratu VII",
+      "Labuhan Ratu VIII",
+      "Labuhan Ratu IX",
+      "Rajabasa Lama",
+      "Rajabasa Lama I",
+      "Rajabasa Lama II"
+    ]
+  },
+  {
+    "kecamatan": "Marga Sekampung",
+    "kode_kemendagri": "18.07.24",
+    "kodepos": "34389",
+    "desa": [
+      "Peniangan",
+      "Gunung Raya",
+      "Batu Badak",
+      "Giri Mulyo",
+      "Bungkuk",
+      "Gunung Mas",
+      "Purwosari",
+      "Bukit Raya"
+    ]
+  },
+  {
+    "kecamatan": "Marga Tiga",
+    "kode_kemendagri": "18.07.11",
+    "kodepos": "34395",
+    "desa": [
+      "Gedung Wani",
+      "Gedungwani Timur",
+      "Jaya Guna",
+      "Nabang Baru",
+      "Negeri Jemanten",
+      "Negeri Katon",
+      "Negeri Agung",
+      "Negeri Tua",
+      "Sukadana Baru",
+      "Sukaraja Tiga",
+      "Surya Mataram",
+      "Tanjung Harapan",
+      "Trisinar"
+    ]
+  },
+  {
+    "kecamatan": "Mataram Baru",
+    "kode_kemendagri": "18.07.16",
+    "kodepos": "34399",
+    "desa": [
+      "Kebon Damar",
+      "Mataram Baru",
+      "Mandala Sari",
+      "Rajabasa Baru",
+      "Teluk Dalem",
+      "Tulung Pasik",
+      "Way Areng"
+    ]
+  },
+  {
+    "kecamatan": "Melinting",
+    "kode_kemendagri": "18.07.17",
+    "kodepos": "34388",
+    "desa": [
+      "Itik Renday",
+      "Sido Makmur",
+      "Sumber Hadi",
+      "Tanjung Aji",
+      "Tebing",
+      "Wana"
+    ]
+  },
+  {
+    "kecamatan": "Metro Kibang",
+    "kode_kemendagri": "18.07.10",
+    "kodepos": "34379",
+    "desa": [
+      "Kibang",
+      "Jaya Asri",
+      "Marga Jaya",
+      "Margasari",
+      "Margototo",
+      "Purbosembodo",
+      "Sumber Agung"
+    ]
+  },
+  {
+    "kecamatan": "Pasir Sakti",
+    "kode_kemendagri": "18.07.19",
+    "kodepos": "34386",
+    "desa": [
+      "Kedung Ringin",
+      "Labuhan Ratu",
+      "Mekar Sari",
+      "Mulyo Sari",
+      "Pasir Sakti",
+      "Purworejo",
+      "Rejo Mulyo",
+      "Sumur Kucing"
+    ]
+  },
+  {
+    "kecamatan": "Pekalongan",
+    "kode_kemendagri": "18.07.04",
+    "kodepos": "34391",
+    "desa": [
+      "Adijaya",
+      "Adirejo",
+      "Ganti Warno",
+      "Gantimulyo",
+      "Gondangrejo",
+      "Jojog",
+      "Kalibening",
+      "Pekalongan",
+      "Sidodadi",
+      "Siraman",
+      "Tulusrejo",
+      "Wonosari"
+    ]
+  },
+  {
+    "kecamatan": "Purbolinggo",
+    "kode_kemendagri": "18.07.08",
+    "kodepos": "34392",
+    "desa": [
+      "Taman Asri",
+      "Taman Bogo",
+      "Taman Cari",
+      "Taman Dadi",
+      "Taman Endah",
+      "Taman Fajar",
+      "Tegal Gondo",
+      "Toto Harjo",
+      "Tanjung Inten",
+      "Tegal Yoso",
+      "Tanjung Kesuma",
+      "Tambah Luhur"
+    ]
+  },
+  {
+    "kecamatan": "Raman Utara",
+    "kode_kemendagri": "18.07.09",
+    "kodepos": "34371",
+    "desa": [
+      "Kota Raman",
+      "Rama Puja",
+      "Raman Aji",
+      "Raman Endra",
+      "Raman Fajar",
+      "Rantau Fajar",
+      "Ratna Daya",
+      "Rejo Binangun",
+      "Rejo Katon",
+      "Restu Rahayu",
+      "Rukti Sedyo"
+    ]
+  },
+  {
+    "kecamatan": "Sekampung",
+    "kode_kemendagri": "18.07.05",
+    "kodepos": "34382",
+    "desa": [
+      "Girikarto",
+      "Giriklopomulyo",
+      "Hargomulyo",
+      "Jadimulyo",
+      "Karyamukti",
+      "Mekarmukti",
+      "Mekar Mulyo",
+      "Mekar Sari",
+      "Sambikarto",
+      "Sidodadi",
+      "Sidomukti",
+      "Sidomulyo",
+      "Sukoharjo",
+      "Sumbergede",
+      "Sumbersari",
+      "Trimulyo",
+      "Wonokarto"
+    ]
+  },
+  {
+    "kecamatan": "Sekampung Udik",
+    "kode_kemendagri": "18.07.12",
+    "kodepos": "34383",
+    "desa": [
+      "Banjar Agung",
+      "Bauh Gunung Sari",
+      "Bojong",
+      "Brawijaya",
+      "Bumi Mulyo",
+      "Gunung Agung",
+      "Gunung Mulyo",
+      "Gunung Pasir Jaya",
+      "Gunung Sugih Besar",
+      "Mengandung Sari",
+      "Pugung Raharjo",
+      "Purwokencono",
+      "Sidorejo",
+      "Sindang Anom",
+      "Toba"
+    ]
+  },
+  {
+    "kecamatan": "Sukadana",
+    "kode_kemendagri": "18.07.01",
+    "kodepos": "34311-34319",
+    "desa": [
+      "Bumi Ayu",
+      "Bumi Nabung Udik",
+      "Mataram Marga",
+      "Muara Jaya",
+      "Negara Nabung",
+      "Pakuan Aji",
+      "Pasar Sukadana",
+      "Putra Aji I",
+      "Putra Aji II",
+      "Rajabasa Batanghari",
+      "Rantau Jaya Udik",
+      "Rantau Jaya Udik II",
+      "Sukadana",
+      "Sukadana Ilir",
+      "Sukadana Jaya",
+      "Sukadana Selatan",
+      "Sukadana Tengah",
+      "Sukadana Timur",
+      "Sukadana Udik",
+      "Terbangi Marga"
+    ]
+  },
+  {
+    "kecamatan": "Way Bungur",
+    "kode_kemendagri": "18.07.23",
+    "kodepos": "34372",
+    "desa": [
+      "Kali Pasir",
+      "Taman Negeri",
+      "Tambah Subur",
+      "Tanjung Qencono",
+      "Tanjung Tirto",
+      "Tegal Ombo",
+      "Toto Mulyo",
+      "Toto Projo"
+    ]
+  },
+  {
+    "kecamatan": "Waway Karya",
+    "kode_kemendagri": "18.07.20",
+    "kodepos": "34385",
+    "desa": [
+      "Jembrana",
+      "Karang Anom",
+      "Karya Basuki",
+      "Marga Batin",
+      "Mekar Karya",
+      "Ngesti Karya",
+      "Sido Rahayu",
+      "Sumber Jaya",
+      "Sumber Rejo",
+      "Tanjung Wangi",
+      "Tri Tunggal"
+    ]
+  },
+  {
+    "kecamatan": "Way Jepara",
+    "kode_kemendagri": "18.07.07",
+    "kodepos": "34396",
+    "desa": [
+      "Braja Asri",
+      "Braja Caka",
+      "Braja Dewa",
+      "Braja Emas",
+      "Braja Fajar",
+      "Braja Sakti",
+      "Jepara",
+      "Labuhan Ratu I",
+      "Labuhan Ratu II",
+      "Labuhan Ratu Baru",
+      "Labuhan Ratu Danau",
+      "Sri Rejosari",
+      "Sri Wangi",
+      "Sumberejo",
+      "Sumber Marga",
+      "Sumur Bandung"
+    ]
+  }
+]

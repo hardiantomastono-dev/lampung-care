@@ -1,0 +1,73 @@
+/* Tombol */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--teal-dark);
+    color: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: var(--teal-dark);
+    filter: brightness(0.8);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--teal-dark);
+    border-color: var(--teal);
+}
+
+.btn-secondary:hover {
+    background: var(--teal-soft);
+}
+
+/* Tombol aksi utama: EMAS (Golden Yellow #E5A900) dengan teks hijau
+   gelap (referensi warna-logo-emas, PALET.md). */
+.btn-accent {
+    background: var(--sand);
+    color: var(--teal-dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-accent:hover {
+    background: var(--sand);
+    filter: brightness(0.93);
+    color: var(--teal-dark);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.btn-ghost:hover {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+}
+
+.btn-sm {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 15px;
+}
+

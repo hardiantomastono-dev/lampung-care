@@ -1,0 +1,22 @@
+/* Pantau Lampung: perbaikan label peringkat (r1-worker-c) — dipindah dari
+   <style> inline di pantau/index.blade.php. app.css memakai
+   overflow-wrap: break-word pada .rank-name sehingga nama kecamatan /
+   kategori pecah di tengah kata ("Sukadan/a", "Purbolin/ggo").
+   File ini dimuat SETELAH app.css (link di dalam @section('content'),
+   seperti home.css di beranda) supaya menang urutan cascade. */
+        .rank-name {
+            overflow-wrap: normal;
+            word-break: normal;
+        }
+        @media (max-width: 560px) {
+            .rank-list li {
+                grid-template-columns: minmax(0, 1fr) 32px;
+                grid-template-areas:
+                    "name name"
+                    "bar num";
+                row-gap: 6px;
+            }
+            .rank-list .rank-name { grid-area: name; }
+            .rank-list .rank-bar { grid-area: bar; }
+            .rank-list .rank-num { grid-area: num; }
+        }

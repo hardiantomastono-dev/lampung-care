@@ -1,0 +1,256 @@
+/* ============ Class bersama untuk halaman lain ============ */
+
+/* Bilah filter (daftar laporan, peta). */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+/* Wadah peta Leaflet: sudut membulat, tinggi tetap. */
+.map-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: clip;
+    min-height: 480px;
+}
+
+.map-wrap .leaflet-container {
+    min-height: 480px;
+    font-family: var(--font);
+}
+
+/* Kartu solusi: ikon di atas, judul, deskripsi singkat. */
+.solution-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.solution-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.solution-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* Tiga langkah berdampingan (Generasi Muda, cara kerja). */
+.steps-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+/* Tombol hamburger: tersembunyi di desktop; tanpa JS menu tampil terbuka. */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--teal-dark);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+}
+
+.nav-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-toggle:hover {
+    background: var(--teal-soft);
+}
+
+/* Navigasi footer: kolom vertikal. */
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-nav a {
+    color: var(--hero-sub);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-nav a:hover {
+    color: var(--surface);
+    text-decoration: underline;
+}
+
+/* ============ Integrasi brief: class yang dipakai view tapi belum ada ============ */
+
+/* Timeline lacak laporan (track/show): vertikal bernomor, tiga keadaan
+   (done / active / pending). Motif titik mengikuti .status-timeline. */
+.track-stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.track-stage {
+    position: relative;
+    padding: 0 0 20px 44px;
+    border-left: 2px solid var(--line);
+    margin-left: 15px;
+}
+
+.track-stage:last-child {
+    padding-bottom: 0;
+}
+
+.track-stage-num {
+    position: absolute;
+    left: -16px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.track-stage--done .track-stage-num {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+}
+
+.track-stage--active .track-stage-num {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: var(--surface);
+}
+
+.track-stage-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.track-stage--pending .track-stage-label {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.track-stage-state {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Legenda warna penanda (peta). */
+.map-legend {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 16px;
+}
+
+.map-legend h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.map-legend ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Grid kartu solusi: dua kolom di desktop. */
+.solution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.solution-card h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* Kartu langkah Generasi Muda (tentang): sama dengan kartu solusi. */
+.step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.step-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.step-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* Deskripsi singkat kartu laporan (daftar permasalahan). */
+.report-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+

@@ -1,0 +1,209 @@
+/* Header: sticky, latar krem semi-transparan dengan blur halus. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgb(247 243 232 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 10px;
+    padding-inline: 16px;
+    /* Header lebih lebar dari konten (1280px) supaya logo + 5 menu +
+       kotak cari + 2 tombol muat satu baris di desktop 1280px. */
+    max-width: 1280px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: auto;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--teal-dark);
+}
+
+.brand-mark svg {
+    width: 38px;
+    height: 38px;
+}
+
+/* Nama dua baris (referensi laptop): "LAMPUNG" / "CARE". */
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.05;
+    color: var(--ink);
+}
+
+.brand-tagline {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2px;
+    /* Jangan bungkus: 5 menu harus satu baris; di bawah 1180px nav
+       diganti hamburger (lihat media query di bawah). */
+    flex-wrap: nowrap;
+}
+
+.nav-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a svg {
+    width: 17px;
+    height: 17px;
+}
+
+.nav-links a:hover {
+    color: var(--teal-dark);
+}
+
+/* Menu aktif: GARIS EMAS TIPIS lurus di bawah label (referensi,
+   r2 — user: garis r1 "terlalu tebal"; kini ~2px, lurus, bukan bar
+   tebal membulat) — berlaku di SEMUA halaman karena layout bersama. */
+.nav-links a.active {
+    color: var(--teal-dark);
+    font-weight: 700;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 0;
+    background: var(--sand);
+}
+
+/* Kotak cari navbar (referensi laptop): pill putih + tombol kaca
+   pembesar; submit GET ke /permasalahan?q=... */
+.nav-search-form {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 2px 2px 14px;
+}
+
+.nav-search-form:focus-within {
+    border-color: var(--teal);
+    outline: 3px solid var(--teal-soft);
+    outline-offset: 0;
+}
+
+.nav-search-form input {
+    /* Kotak cari ~250px di referensi 1600w ≈ 180px isi + tombol di
+       1280w; total form ~230px supaya header tetap satu baris. */
+    width: 180px;
+    min-height: 34px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-family: var(--font);
+}
+
+.nav-search-form input::placeholder {
+    color: var(--muted);
+}
+
+.nav-search-form button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.nav-search-form button:hover {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+}
+
+.nav-search-form button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Tombol aksi di kanan navbar, dipisah garis tipis dari menu. */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+}
+
+.nav-actions .btn {
+    white-space: nowrap;
+}
+
+.nav-actions .btn svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}
+

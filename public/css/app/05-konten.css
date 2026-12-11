@@ -1,0 +1,505 @@
+/* Bagian konten */
+.section {
+    padding-block: 40px;
+}
+
+.section h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 10px;
+    background: var(--teal);
+    border-radius: 2px;
+}
+
+.page-head {
+    padding-block: 32px 8px;
+}
+
+.page-head h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.page-head p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+/* Filter */
+.filter-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 160px;
+}
+
+.filter-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select,
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    font-family: var(--font);
+}
+
+.filter-field input:focus,
+.filter-field select:focus,
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--teal);
+    outline: 3px solid var(--teal-soft);
+    outline-offset: 0;
+}
+
+/* Kartu laporan */
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.report-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    animation: rise 0.5s ease backwards;
+}
+
+.report-grid .report-card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.report-grid .report-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.report-grid .report-card:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.report-grid .report-card:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+.report-grid .report-card:nth-child(n + 6) {
+    animation-delay: 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.report-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--teal-soft);
+}
+
+.report-card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-demo {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1.5px solid var(--sand-deep);
+    color: var(--sand-deep);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.report-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.report-card-body h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.report-card-body h3 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.report-card-body h3 a:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
+}
+
+.report-meta {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.report-card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.report-date {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.empty-state {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Badge status: kuning = menunggu, biru = dalam proses/diteruskan,
+   hijau = selesai, gelap = ditolak (sesuai referensi + status nyata). */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge--menunggu {
+    background: #fdf3d7;
+    color: #8a6d1b;
+}
+
+/* S-02: "Diteruskan" kuning seperti pin peta #eab308 — dulu biru.
+   Sama seperti varian publik (public/02-laravel.css): latar kuning
+   muda #fde68a + teks cokelat gelap #78350f (kontras 7,28:1). */
+.badge--proses {
+    background: #fde68a;
+    color: #78350f;
+}
+
+.badge--selesai {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge--ditolak {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+/* Formulir */
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 24px;
+    max-width: 720px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field .hint {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-field .is-invalid {
+    border-color: var(--sand);
+}
+
+.field-error {
+    margin: 0;
+    padding: 8px 12px;
+    border-left: 4px solid var(--sand);
+    background: var(--sand-soft);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* Pesan kilat */
+.flash {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--teal-soft);
+    border: 1px solid var(--teal);
+    color: var(--teal-dark);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.flash-demo {
+    background: var(--sand-soft);
+    border-color: var(--sand);
+    color: var(--sand-deep);
+}
+
+/* Hunt 32 C-r04: flash peringatan/gagal admin punya gaya sendiri
+   di CSS admin (sebelumnya .flash-rejected hanya terdefinisi di
+   CSS publik, jadi warning/error di Dashboard tampil seperti
+   flash info/sukses emas muda). Palet mengikuti permukaan publik:
+   peringatan kuning, gagal merah — beda jelas dari .flash-ok. */
+.flash-warning {
+    background: #fff3cd;
+    border-color: #d9a400;
+    color: #6b4e00;
+}
+
+.flash-rejected {
+    background: #f6d0c8;
+    border-color: #b3261e;
+    color: #7a2a14;
+}
+
+@media (prefers-color-scheme: dark) {
+    .flash-warning {
+        background: #3a2f14;
+        border-color: #d9a400;
+        color: #ffe9a8;
+    }
+
+    .flash-rejected {
+        background: #2a1a17;
+        border-color: #b3261e;
+        color: #f3b8a6;
+    }
+}
+
+/* Lacak */
+.track-code {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    letter-spacing: 1px;
+}
+
+.status-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.status-timeline li {
+    position: relative;
+    padding: 0 0 20px 28px;
+    border-left: 2px solid var(--line);
+    margin-left: 8px;
+}
+
+.status-timeline li:last-child {
+    padding-bottom: 0;
+}
+
+.status-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--surface);
+}
+
+.status-timeline time {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.detail-list dt {
+    font-weight: 600;
+}
+
+.detail-list dd {
+    margin: 0;
+}
+
+/* Tabel admin */
+.logout-form {
+    margin-bottom: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+/* Tabel admin: padding sel sedikit lebih rapat supaya tabel muat
+   tanpa scroll horizontal di 1280px (temuan verifikasi: scroll
+   ~48px). Hanya berlaku di dalam .table-wrap (area admin). */
+.table-wrap th,
+.table-wrap td {
+    padding: 10px 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+thead th {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 14px;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.pagination a:hover {
+    background: var(--teal-soft);
+}
+
+.pagination .active span {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+}
+
+.pagination .disabled span {
+    color: var(--muted);
+    background: var(--bg);
+}
+

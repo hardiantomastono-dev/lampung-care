@@ -1,0 +1,6968 @@
+/* ==========================================================================
+   BUNDLE — DIBANGKITKAN OTOMATIS, JANGAN DIEDIT LANGSUNG.
+   Sumber: partial di public/css/app/ (diurutkan menurut nama file 01-, 02-, ...).
+   Ubah partial-nya lalu jalankan skrip build-css di public/css.
+   ========================================================================== */
+/* Lampung Care · DESAIN FINAL (referensi homepage final, 2026-12-04) ·
+   Palet RESMI (PALET.md, user 2026-12-04 ~19:28): Forest Green #263D35,
+   Golden Yellow #E5A900, Soft Gold #F2CB70, Warm Cream #F5F2E9, White
+   #FFFFFF. Palet ini MENGGANTIKAN teal soft adem + "Sage Green". Logo:
+   mahkota Siger emas. Ikon SVG saja, tanpa emoji. */
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Fraunces italic (self-hosted, sudah ada di public/fonts/): dipakai
+   untuk tulisan aksen "Lampung Lebih Baik" di hero. BUKAN font script/
+   tulisan tangan — tidak ada font script self-hosted di proyek; ini
+   serif italic ekspresif terdekat yang tersedia, dengan fallback
+   cursive sistem bila file tidak termuat. */
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-italic.woff2") format("woff2");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* PENANDA ZIP #126 — WARNA UTAMA admin + halaman masuk/daftar ada di blok
+   :root di bawah ini (variabel --teal/--sand/--bg/--font). Ubah variabelnya,
+   BUKAN bundle app.css, lalu jalankan: python public/css/build-css.py
+   Font admin/masuk dideklarasikan di @font-face di atas. Lihat
+   PANDUAN-LENGKAP.md Bab 3. */
+:root {
+    /* Palet resmi (PALET.md): Forest Green = warna utama/tombol;
+       Golden Yellow = aksen utama; Soft Gold = aksen lembut. */
+    --teal: #263d35;
+    --teal-dark: #263d35;
+    --teal-soft: #f2cb70;
+    --bg: #f5f2e9;
+    --ink: #22301f;
+    --sand: #e5a900;
+    --sand-hover: #e5a900;
+    --sand-soft: #f2cb70;
+    --sand-deep: #263d35;
+    --surface: #ffffff;
+    --line: #e2d9c2;
+    --muted: #5c6656;
+    --hero-sub: #f2cb70;
+    --overlay-top: rgb(38 61 53 / 0.62);
+    --overlay-mid: rgb(38 61 53 / 0.42);
+    --overlay-bottom: rgb(38 61 53 / 0.8);
+    --hero-shadow: 0 1px 3px rgb(38 61 53 / 0.4);
+    --shadow-sm: 0 4px 14px rgb(38 61 53 / 0.1);
+    --stats-label: #f2cb70;
+    --stats-accent: #e5a900;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --container: 1180px;
+    --gap: 24px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--teal-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+/* Animasi naik halus (dipakai .report-card di 05-konten.css).
+   Dipindah dari 03-hero-lama.css saat revisi hero lama dihapus. */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Teks hanya untuk pembaca layar (dipakai home.blade.php).
+   Dipindah dari 09-hero-final.css saat revisi hero-final dihapus. */
+/* Teks hanya untuk pembaca layar. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* Header: sticky, latar krem semi-transparan dengan blur halus. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgb(247 243 232 / 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-block: 10px;
+    padding-inline: 16px;
+    /* Header lebih lebar dari konten (1280px) supaya logo + 5 menu +
+       kotak cari + 2 tombol muat satu baris di desktop 1280px. */
+    max-width: 1280px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: auto;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--teal-dark);
+}
+
+.brand-mark svg {
+    width: 38px;
+    height: 38px;
+}
+
+/* Nama dua baris (referensi laptop): "LAMPUNG" / "CARE". */
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.05;
+    color: var(--ink);
+}
+
+.brand-tagline {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2px;
+    /* Jangan bungkus: 5 menu harus satu baris; di bawah 1180px nav
+       diganti hamburger (lihat media query di bawah). */
+    flex-wrap: nowrap;
+}
+
+.nav-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 8px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a svg {
+    width: 17px;
+    height: 17px;
+}
+
+.nav-links a:hover {
+    color: var(--teal-dark);
+}
+
+/* Menu aktif: GARIS EMAS TIPIS lurus di bawah label (referensi,
+   r2 — user: garis r1 "terlalu tebal"; kini ~2px, lurus, bukan bar
+   tebal membulat) — berlaku di SEMUA halaman karena layout bersama. */
+.nav-links a.active {
+    color: var(--teal-dark);
+    font-weight: 700;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 0;
+    background: var(--sand);
+}
+
+/* Kotak cari navbar (referensi laptop): pill putih + tombol kaca
+   pembesar; submit GET ke /permasalahan?q=... */
+.nav-search-form {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 2px 2px 14px;
+}
+
+.nav-search-form:focus-within {
+    border-color: var(--teal);
+    outline: 3px solid var(--teal-soft);
+    outline-offset: 0;
+}
+
+.nav-search-form input {
+    /* Kotak cari ~250px di referensi 1600w ≈ 180px isi + tombol di
+       1280w; total form ~230px supaya header tetap satu baris. */
+    width: 180px;
+    min-height: 34px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-family: var(--font);
+}
+
+.nav-search-form input::placeholder {
+    color: var(--muted);
+}
+
+.nav-search-form button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.nav-search-form button:hover {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+}
+
+.nav-search-form button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Tombol aksi di kanan navbar, dipisah garis tipis dari menu. */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+}
+
+.nav-actions .btn {
+    white-space: nowrap;
+}
+
+.nav-actions .btn svg {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+}
+
+/* Pita statistik */
+.stats-band {
+    background: var(--teal-dark);
+    color: var(--surface);
+}
+
+.stats-list {
+    margin: 0;
+    padding: 22px 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 14px;
+    border-left: 3px solid var(--stats-accent);
+    min-width: 0;
+}
+
+.stat dt {
+    order: 2;
+    font-size: 14px;
+    color: var(--stats-label);
+}
+
+.stat dd {
+    order: 1;
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+/* Tombol */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--font);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--teal-dark);
+    color: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: var(--teal-dark);
+    filter: brightness(0.8);
+}
+
+.btn-secondary {
+    background: var(--surface);
+    color: var(--teal-dark);
+    border-color: var(--teal);
+}
+
+.btn-secondary:hover {
+    background: var(--teal-soft);
+}
+
+/* Tombol aksi utama: EMAS (Golden Yellow #E5A900) dengan teks hijau
+   gelap (referensi warna-logo-emas, PALET.md). */
+.btn-accent {
+    background: var(--sand);
+    color: var(--teal-dark);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-accent:hover {
+    background: var(--sand);
+    filter: brightness(0.93);
+    color: var(--teal-dark);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+}
+
+.btn-ghost:hover {
+    background: var(--teal-soft);
+    border-color: var(--teal);
+}
+
+.btn-sm {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 15px;
+}
+
+/* Bagian konten */
+.section {
+    padding-block: 40px;
+}
+
+.section h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+}
+
+.section h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 10px;
+    background: var(--teal);
+    border-radius: 2px;
+}
+
+.page-head {
+    padding-block: 32px 8px;
+}
+
+.page-head h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.page-head p {
+    margin: 8px 0 0;
+    color: var(--muted);
+}
+
+/* Filter */
+.filter-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 160px;
+}
+
+.filter-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-field input,
+.filter-field select,
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    font-family: var(--font);
+}
+
+.filter-field input:focus,
+.filter-field select:focus,
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--teal);
+    outline: 3px solid var(--teal-soft);
+    outline-offset: 0;
+}
+
+/* Kartu laporan */
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.report-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    animation: rise 0.5s ease backwards;
+}
+
+.report-grid .report-card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.report-grid .report-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.report-grid .report-card:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.report-grid .report-card:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+.report-grid .report-card:nth-child(n + 6) {
+    animation-delay: 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.report-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--teal-soft);
+}
+
+.report-card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-demo {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1.5px solid var(--sand-deep);
+    color: var(--sand-deep);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.report-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.report-card-body h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.report-card-body h3 a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.report-card-body h3 a:hover {
+    color: var(--teal-dark);
+    text-decoration: underline;
+}
+
+.report-meta {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.report-card-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.report-date {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.empty-state {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Badge status: kuning = menunggu, biru = dalam proses/diteruskan,
+   hijau = selesai, gelap = ditolak (sesuai referensi + status nyata). */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge--menunggu {
+    background: #fdf3d7;
+    color: #8a6d1b;
+}
+
+/* S-02: "Diteruskan" kuning seperti pin peta #eab308 — dulu biru.
+   Sama seperti varian publik (public/02-laravel.css): latar kuning
+   muda #fde68a + teks cokelat gelap #78350f (kontras 7,28:1). */
+.badge--proses {
+    background: #fde68a;
+    color: #78350f;
+}
+
+.badge--selesai {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.badge--ditolak {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+/* Formulir */
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 24px;
+    max-width: 720px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field .hint {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.form-field .is-invalid {
+    border-color: var(--sand);
+}
+
+.field-error {
+    margin: 0;
+    padding: 8px 12px;
+    border-left: 4px solid var(--sand);
+    background: var(--sand-soft);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* Pesan kilat */
+.flash {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--teal-soft);
+    border: 1px solid var(--teal);
+    color: var(--teal-dark);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.flash-demo {
+    background: var(--sand-soft);
+    border-color: var(--sand);
+    color: var(--sand-deep);
+}
+
+/* Hunt 32 C-r04: flash peringatan/gagal admin punya gaya sendiri
+   di CSS admin (sebelumnya .flash-rejected hanya terdefinisi di
+   CSS publik, jadi warning/error di Dashboard tampil seperti
+   flash info/sukses emas muda). Palet mengikuti permukaan publik:
+   peringatan kuning, gagal merah — beda jelas dari .flash-ok. */
+.flash-warning {
+    background: #fff3cd;
+    border-color: #d9a400;
+    color: #6b4e00;
+}
+
+.flash-rejected {
+    background: #f6d0c8;
+    border-color: #b3261e;
+    color: #7a2a14;
+}
+
+@media (prefers-color-scheme: dark) {
+    .flash-warning {
+        background: #3a2f14;
+        border-color: #d9a400;
+        color: #ffe9a8;
+    }
+
+    .flash-rejected {
+        background: #2a1a17;
+        border-color: #b3261e;
+        color: #f3b8a6;
+    }
+}
+
+/* Lacak */
+.track-code {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    letter-spacing: 1px;
+}
+
+.status-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.status-timeline li {
+    position: relative;
+    padding: 0 0 20px 28px;
+    border-left: 2px solid var(--line);
+    margin-left: 8px;
+}
+
+.status-timeline li:last-child {
+    padding-bottom: 0;
+}
+
+.status-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid var(--surface);
+}
+
+.status-timeline time {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 8px 16px;
+    margin: 0;
+}
+
+.detail-list dt {
+    font-weight: 600;
+}
+
+.detail-list dd {
+    margin: 0;
+}
+
+/* Tabel admin */
+.logout-form {
+    margin-bottom: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+/* Tabel admin: padding sel sedikit lebih rapat supaya tabel muat
+   tanpa scroll horizontal di 1280px (temuan verifikasi: scroll
+   ~48px). Hanya berlaku di dalam .table-wrap (area admin). */
+.table-wrap th,
+.table-wrap td {
+    padding: 10px 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+thead th {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    font-size: 14px;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.pagination a:hover {
+    background: var(--teal-soft);
+}
+
+.pagination .active span {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+}
+
+.pagination .disabled span {
+    color: var(--muted);
+    background: var(--bg);
+}
+
+/* Footer: hijau gelap, tiga kolom, menutup halaman dengan tenang. */
+.site-footer,
+.footer {
+    margin-top: 48px;
+    background: var(--teal-dark);
+    color: var(--hero-sub);
+}
+
+.site-footer .container {
+    font-size: 15px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 44px 28px;
+}
+
+/* HARDENING FOOTER (r16, 2026-12-05): footer TIDAK BOLEH terpotong
+   di lebar apa pun. Grid memakai minmax(0, ...) tapi anak grid
+   tetap bisa memaksa lebar minimum kontennya (min-width:auto) —
+   paksa min-width:0 di semua anak; teks brand boleh membungkus
+   (flex-wrap) dan mematahkan kata panjang; footer sendiri
+   memotong luapan horizontal supaya tidak pernah memicu scroll
+   samping halaman. */
+.footer-grid > * {
+    min-width: 0;
+}
+
+.site-footer {
+    overflow-x: clip;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--surface);
+}
+
+.footer-brand .brand-mark {
+    background: var(--surface);
+    color: var(--teal-dark);
+}
+
+/* Teks brand boleh membungkus di kolom sempit (bukan memaksa lebar). */
+.footer-brand .brand-text {
+    min-width: 0;
+}
+
+.footer-tagline {
+    margin: 0 0 10px;
+    font-weight: 700;
+    color: var(--surface);
+}
+
+.footer-desc {
+    margin: 0;
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.footer-col h3 {
+    margin: 4px 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--surface);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    padding-block: 16px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    overflow-wrap: break-word;
+}
+
+.photo-credit {
+    font-size: 13px;
+}
+
+/* ============ Class bersama untuk halaman lain ============ */
+
+/* Bilah filter (daftar laporan, peta). */
+.filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+/* Wadah peta Leaflet: sudut membulat, tinggi tetap. */
+.map-wrap {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: clip;
+    min-height: 480px;
+}
+
+.map-wrap .leaflet-container {
+    min-height: 480px;
+    font-family: var(--font);
+}
+
+/* Kartu solusi: ikon di atas, judul, deskripsi singkat. */
+.solution-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.solution-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.solution-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* Tiga langkah berdampingan (Generasi Muda, cara kerja). */
+.steps-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+/* Tombol hamburger: tersembunyi di desktop; tanpa JS menu tampil terbuka. */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--teal-dark);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+}
+
+.nav-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-toggle:hover {
+    background: var(--teal-soft);
+}
+
+/* Navigasi footer: kolom vertikal. */
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-nav a {
+    color: var(--hero-sub);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.footer-nav a:hover {
+    color: var(--surface);
+    text-decoration: underline;
+}
+
+/* ============ Integrasi brief: class yang dipakai view tapi belum ada ============ */
+
+/* Timeline lacak laporan (track/show): vertikal bernomor, tiga keadaan
+   (done / active / pending). Motif titik mengikuti .status-timeline. */
+.track-stages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.track-stage {
+    position: relative;
+    padding: 0 0 20px 44px;
+    border-left: 2px solid var(--line);
+    margin-left: 15px;
+}
+
+.track-stage:last-child {
+    padding-bottom: 0;
+}
+
+.track-stage-num {
+    position: absolute;
+    left: -16px;
+    top: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.track-stage--done .track-stage-num {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+}
+
+.track-stage--active .track-stage-num {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: var(--surface);
+}
+
+.track-stage-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.track-stage--pending .track-stage-label {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.track-stage-state {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Legenda warna penanda (peta). */
+.map-legend {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-top: 16px;
+}
+
+.map-legend h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.map-legend ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+.map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.legend-dot {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Grid kartu solusi: dua kolom di desktop. */
+.solution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.solution-card h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+/* Kartu langkah Generasi Muda (tentang): sama dengan kartu solusi. */
+.step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.step-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.step-card p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+/* Deskripsi singkat kartu laporan (daftar permasalahan). */
+.report-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+/* Hiasan tepi halaman (r6, referensi — user: "ko kaya gitu gambar
+   tepian nya"): pita gelombang hijau/emas TEBAL (64px, gelombang
+   dalam, bukan garis lurus tipis) + rumpun daun BESAR di tiap tepi
+   (atas/tengah/bawah) di tepi KIRI dan KANAN dari atas sampai bawah
+   halaman. Hanya di layar lebar (≥1240px) supaya tidak menutupi
+   teks — di bawah itu hiasan hanya ada di dalam hero/band. Di atas
+   latar body, di bawah header (z 60) dan bottom nav (z 60).
+   Konten mundur 72px dari tiap tepi (lihat media query di bawah)
+   supaya tidak ada teks/tombol/kartu yang tertutup pita 64px. */
+.page-decor {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 64px;
+    pointer-events: none;
+}
+
+.page-decor svg.page-decor-band {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Rumpun daun tepi (r6): tiga gugus daun besar per tepi — atas (di
+   bawah header), tengah, bawah — supaya tepi terbaca sebagai
+   ornamen daun organik yang TEBAL, bukan garis lurus tipis. */
+.page-decor svg.page-decor-leaf {
+    position: absolute;
+    left: 0;
+    width: 64px;
+    height: 110px;
+}
+
+.page-decor-leaf--top {
+    top: 76px;
+}
+
+.page-decor-leaf--mid {
+    top: 46%;
+    margin-top: -55px;
+}
+
+.page-decor-leaf--bottom {
+    bottom: 76px;
+}
+
+/* Tepi kanan = cerminan tepi kiri (daun menunjuk ke dalam halaman). */
+.page-decor--right svg {
+    transform: scaleX(-1);
+}
+
+.page-decor--right svg.page-decor-leaf {
+    left: auto;
+    right: 0;
+}
+
+.page-decor--left {
+    left: 0;
+}
+
+.page-decor--right {
+    right: 0;
+}
+
+/* Pita gelombang tepi BAWAH halaman (r6, user: "bawagnya juga"):
+   gelombang hijau/emas tebal di ujung bawah halaman, seirama pita
+   tepi kiri-kanan. Hanya layar lebar, seperti pita tepi. */
+.page-decor-bottom {
+    display: none;
+    height: 48px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.page-decor-bottom svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (min-width: 1240px) {
+    .page-decor {
+        display: block;
+    }
+
+    .page-decor-bottom {
+        display: block;
+    }
+
+    /* Ruang untuk ornamen tepi (r6): konten mundur 72px dari tiap
+       tepi supaya tidak ada teks/tombol/kartu yang tertutup pita
+       64px. Header tidak berubah (padding-nya sendiri, lebih
+       spesifik). */
+    .container {
+        padding-inline: 72px;
+    }
+}
+
+/* Perbaikan akhir r2-final (desktop ≥1024px, verifikasi di 1280w):
+   1. JUDUL KARTU: container 1180 → 1240px + duo 1.15:1 → 1:1
+      (peta praktis tetap selebar semula, ~590px; kolom laporan
+      melebar 517 → 590px — rasio 1:1 juga lebih dekat ke referensi
+      laptop ~1.04:1) supaya judul kartu muat utuh 2 baris.
+   2. HERO: dipadatkan menuju ~270px referensi — padding hero
+      24 → 16px, tombol 44 → 40px, lead lebih rapat. Hasil ukur
+      ~313px (lihat laporan): sisa selisih ~40px TIDAK dikejar
+      karena butuh headline ≤30px / lead 2 baris yang mengorbankan
+      keterbacaan dan kesetiaan ke referensi (headline referensi
+      ~40px di 1600w ≈ 32–35px di 1280w; lead referensi 3 baris). */
+@media (min-width: 1024px) {
+    :root {
+        --container: 1240px;
+    }
+}
+
+/* Tombol cari bundar HP (referensi HP): lingkaran putih + ikon cari.
+   Tersembunyi di desktop; tampil berdampingan dengan hamburger
+   bundar di ≤1180px. */
+.nav-search-btn {
+    display: none;
+}
+
+/* Bottom navigation HP (referensi mobile-bottom-nav): bar putih membulat
+   tetap di bawah layar. Default (desktop) SEMBUNYI TOTAL — navigasi
+   desktop tetap top navbar. Tampil hanya di layar kecil, breakpoint yang
+   sama dengan hamburger (1180px). */
+.bottom-nav {
+    display: none;
+}
+
+@media (max-width: 1180px) {
+    /* Header HP (r2, referensi HP): DUA TOMBOL BUNDAR di kanan atas —
+       cari (lingkaran putih) + hamburger (lingkaran hijau gelap),
+       bukan lagi pill "Menu" berteks. */
+    .site-header .container {
+        flex-wrap: wrap;
+    }
+
+    .nav-search-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+        text-decoration: none;
+    }
+
+    .nav-search-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .site-header.has-js .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--teal-dark);
+        color: var(--surface);
+    }
+
+    .site-header.has-js .nav-toggle span {
+        display: none;
+    }
+
+    .site-header.has-js .nav-toggle:hover {
+        background: var(--teal-dark);
+        filter: brightness(0.85);
+    }
+
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        /* 10px di atas tepi + ruang notch (safe-area) di HP berponi. */
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 60;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgb(38 61 53 / 0.18);
+        padding: 6px 4px;
+    }
+
+    .bottom-nav a {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 2px 4px;
+        border-radius: 14px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .bottom-nav a svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Item aktif: hijau gelap + label tebal + GARIS EMAS lurus
+       selebar label (r10: 56px × 3px — r2 44px × 2px dinilai user
+       "kurang", terlalu pendek/tipis; kini selebar label "Beranda",
+       emas vivid, seperti referensi video). */
+    .bottom-nav a.active {
+        color: var(--teal-dark);
+        font-weight: 800;
+    }
+
+    .bottom-nav a.active::after {
+        content: "";
+        width: 56px;
+        height: 3px;
+        border-radius: 0;
+        background: var(--sand);
+    }
+}
+
+/* Hamburger mulai 1180px (bukan 960px): 5 menu + 2 tombol tidak muat
+   satu baris di bawah lebar itu. Aturan nav-nya sama dengan blok 960px;
+   tanpa flex-wrap di .container, .site-nav yang flex-basis:100% tidak
+   turun ke baris baru dan malah meluber ke kanan (bug: menu HP tidak
+   tampil). */
+@media (max-width: 1180px) {
+    .site-header .container {
+        flex-wrap: wrap;
+    }
+
+    .site-header.has-js .nav-toggle {
+        display: inline-flex;
+    }
+
+    .site-header.has-js .site-nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-left: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+    }
+
+    .site-header.has-js.nav-open .site-nav {
+        display: flex;
+    }
+
+    .site-header.has-js .nav-links {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .site-header.has-js .nav-links a {
+        padding: 10px 12px;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 12px;
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-actions .btn {
+        justify-content: center;
+    }
+
+    /* Kotak cari memenuhi lebar menu susun vertikal. */
+    .nav-search-form {
+        width: 100%;
+    }
+
+    .nav-search-form input {
+        flex: 1;
+        width: auto;
+    }
+
+    /* Di menu susun vertikal, garis emas aktif selebar label saja. */
+    .site-header.has-js .nav-links a.active::after {
+        left: 12px;
+        right: auto;
+        width: 44px;
+    }
+}
+
+@media (max-width: 960px) {
+    .site-header.has-js .nav-toggle {
+        display: inline-flex;
+    }
+
+    .site-header.has-js .site-nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-left: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+    }
+
+    .site-header.has-js.nav-open .site-nav {
+        display: flex;
+    }
+
+    .site-header.has-js .nav-links {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .site-header.has-js .nav-links a {
+        padding: 10px 12px;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 12px;
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-actions .btn {
+        justify-content: center;
+    }
+
+    .steps-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .solution-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none;
+        animation: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .report-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Header HP TRANSPARAN di atas foto hero (r4, referensi HP):
+       logo + tombol cari + hamburger melayang di atas langit/foto,
+       bukan di atas latar krem solid. Hanya beranda (body.page-home)
+       — halaman lain tetap sticky krem. Header jadi absolute (tidak
+       lagi sticky di beranda HP; navigasi HP tetap via bottom nav),
+       hero diberi padding atas setinggi header supaya badge tidak
+       tertutup header. Blur + garis bawah dimatikan supaya foto
+       di belakang header tidak berkabut. */
+    body.page-home .site-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: transparent;
+        border-bottom: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body.page-home .site-header.nav-open {
+        background: rgb(247 243 232 / 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }/* Hero HP (referensi HP): foto latar penuh, teks di atas gradasi
+       krem dari ATAS; tulisan script disembunyikan (referensi HP
+       tanpa script); dot carousel tetap di kanan bawah foto. *//* Hero HP (r5 — BLOKER: teks hero selebar ~95% menutupi badan
+       menara; spire + pilar putih di foto v3 ada di ~40% lebar foto,
+       sehingga dengan object-position 46% (r4) mereka jatuh di ~25%
+       layar — TEPAT di belakang teks. Keseimbangan seperti referensi
+       HP: kolom teks (badge + headline + deskripsi) HANYA di kiri
+       (~60% lebar), gradien TERANG yang cukup kuat di belakang area
+       teks itu supaya semua baris terbaca, memudar ke transparan
+       penuh di 68% supaya spire + pilar putih di kanan tampil VIVID.
+       Teks terbaca DAN menara kelihatan penuh — keduanya. *//* Lead HP (referensi HP): kolom teks ~60% lebar (r5) — maks
+       214px supaya ujung barisnya tidak menumpang di atas spire +
+       pilar putih menara di kanan; 4-6 baris, versi pendek — tetap
+       di atas wash krem, foto kanan tetap hidup. *//* CACAT MOBILE r1 (2026-12-04): pita hijau/emas kiri selebar 56px
+       menutupi huruf pertama teks hero ("SUARA" kehilangan S, "Setiap"
+       jadi "etiap") — teks gelap di atas pita hijau gelap tidak
+       terbaca. Di layar kecil hiasan kiri DISEMBUNYIKAN; hiasan pojok
+       kanan-bawah tetap ada. Desktop TIDAK berubah. *//* Ornamen hero HP (r4, referensi HP): sapuan emas pojok
+       kanan-atas (di atas langit, di bawah tombol header) +
+       daun pojok kiri-bawah (di bawah tombol, tidak menutupi
+       teks). Rumpun daun kiri-atas tetap disembunyikan di HP
+       (ruang kiri-atas dipakai logo + badge). *//* Statistik HP (r2, referensi HP): 4 kartu TERPISAH dalam SATU
+       BARIS (4 kolom kecil: ikon atas, angka, label) — bukan lagi
+       2 kolom × 2 baris. Label kecil tapi tetap terbaca. *//* Ikon statistik HP (r4, referensi HP — BERBEDA dari desktop):
+       kolom 2 = segitiga KUNING solid + "!" putih (tanpa
+       lingkaran), kolom 4 = lingkaran KUNING + centang putih,
+       kolom 3 = pin solid hijau (tanpa lingkaran, seperti
+       desktop). *//* Tren % TIDAK ada di kartu statistik referensi HP (hanya di
+       bar desktop) — disembunyikan di HP supaya kartu sama persis
+       dengan referensi (ikon + angka + label saja). *//* Pill "Data simulasi" di HP (r3): TIDAK lagi menempel di atas
+       bar — di HP pill itu menumpang di atas kartu statistik ke-4.
+       Dipindah ke BAWAH bar (in-flow, rata kanan) supaya tidak
+       menutupi kartu apa pun. *//* Laporan Terbaru HP (r2, referensi HP): BARIS HORIZONTAL — foto
+       kiri, judul + lokasi tengah, BADGE DI KANAN (tengah vertikal,
+       pill emas/biru) seperti referensi. *//* Popup HP (r2, referensi HP): JAUH lebih ringkas supaya muat
+       utuh di dalam peta 250px — foto 72px, judul 2 baris, lokasi
+       1 baris, deskripsi maks 2 baris.
+       r2-final: lebar 220 → 232px + lokasi boleh membungkus 2 baris
+       (dulu nowrap → "Purbolinggo, Tegal G…" terpotong di HP juga);
+       tinggi popup tetap muat di peta 250px. *//* Generasi Muda HP: satu kolom; foto pelajar di bawah
+       teks/langkah (referensi HP: foto tampil penuh di bawah);
+       3 langkah tetap berjajar kecil. */
+
+    .page-head h1 {
+        font-size: 26px;
+    }
+
+    .site-header .container {
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .detail-list {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .detail-list dd {
+        margin-bottom: 10px;
+    }
+
+    .form-card {
+        padding: 16px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ============================================================
+   FITUR (brief fitur, 2026-12-04): Pantau, Detail, Dukungan,
+   Cerita editorial, filter peta, admin diperluas.
+   Palet resmi (PALET.md): #263D35 / #E5A900 / #F2CB70 / #F5F2E9.
+   ============================================================ */
+
+/* Animasi masuk halus untuk konten halaman. */
+@keyframes lc-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+main .page-head,
+main .section > .container > *:first-child {
+    animation: lc-fade-up 0.35s ease both;
+}
+
+/* Breadcrumb + kicker. */
+.breadcrumb {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    color: var(--teal-dark);
+    font-weight: 600;
+}
+
+.kicker {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sand-deep);
+}
+
+/* Tombol bahaya (tolak / hapus) + flash sukses. */
+.btn-danger {
+    background: #b3261e;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #8f1d17;
+    color: #fff;
+}
+
+.flash-ok {
+    background: var(--sand-soft);
+    border-color: var(--sand);
+    color: var(--sand-deep);
+}
+
+/* Nama merek di footer gelap: teks putih + tagline emas muda
+   (sebelumnya --ink gelap di atas latar gelap, kontras rendah). */
+.site-footer .brand-name {
+    color: var(--surface);
+}
+
+.site-footer .brand-tagline {
+    color: var(--sand-soft);
+}
+
+/* ---- Detail Permasalahan ---- */
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    color: var(--muted);
+}
+
+.detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+.detail-photo {
+    margin: 0 0 24px;
+}
+
+.detail-photo img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.detail-photo figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.detail-block {
+    margin-bottom: 28px;
+}
+
+.detail-block h2 {
+    font-size: 20px;
+}
+
+.detail-block--penting {
+    background: var(--sand-soft);
+    border-left: 4px solid var(--sand);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px;
+}
+
+.detail-block--side {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.map-wrap--detail #detail-map {
+    height: 320px;
+    border-radius: var(--radius);
+}
+
+/* Urgensi: rendah = hijau lembut, sedang = emas, tinggi = merah. */
+.chip--urgency-rendah {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.chip--urgency-sedang {
+    background: var(--sand-soft);
+    color: var(--sand-deep);
+}
+
+.chip--urgency-tinggi {
+    background: #fee2e2;
+    color: #b3261e;
+}
+
+/* Kotak dukungan aspirasi. */
+.support-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.support-count {
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.support-count strong {
+    font-size: 36px;
+    color: var(--teal-dark);
+    line-height: 1;
+}
+
+.support-text {
+    margin: 8px 0 16px;
+}
+
+.btn-support {
+    width: 100%;
+    background: var(--sand);
+    color: var(--teal-dark);
+}
+
+.btn-support:hover {
+    filter: brightness(0.93);
+    color: var(--teal-dark);
+}
+
+.btn-support--done {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    cursor: default;
+}
+
+.btn-support--done:hover {
+    filter: none;
+    transform: none;
+}
+
+/* Daftar mini (dukungan terbanyak / juga didukung). */
+.mini-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mini-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mini-list a {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mini-list a:hover {
+    text-decoration: underline;
+}
+
+.mini-list span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Tahapan di sidebar detail: susun vertikal. */
+.track-stages--side {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.track-stages--side .track-stage {
+    width: 100%;
+}
+
+/* Jumlah dukungan di kartu laporan. */
+.report-supports {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ---- Dashboard Pantau ---- */
+.pantau-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.pantau-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pantau-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sand);
+}
+
+.pantau-card-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--teal-dark);
+    color: #fff;
+}
+
+.pantau-card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.pantau-card-icon--gold {
+    background: var(--sand);
+    color: var(--teal-dark);
+}
+
+.pantau-card-icon--ok {
+    background: #15803d;
+}
+
+.pantau-card-icon--warn {
+    background: #b45309;
+}
+
+.pantau-card-number {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--teal-dark);
+}
+
+.pantau-card-label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.pantau-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* min-width: 0 pada anak grid supaya isi panel (grafik, daftar
+   peringkat) tidak bisa memaksa kolom grid melebar melewati
+   viewport di HP. */
+.pantau-grid > *,
+.pantau-cards > * {
+    min-width: 0;
+}
+
+.pantau-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    overflow-wrap: break-word;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pantau-panel:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sand);
+}
+
+.pantau-panel--lebar {
+    grid-column: 1 / -1;
+}
+
+.pantau-callout {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    background: var(--sand-soft);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+}
+
+/* Grafik batang SVG buatan sendiri (tanpa library). Lebar 100% +
+   viewBox membuat grafik RESPONSIF PENUH: di HP 360px grafik
+   mengecil mengikuti panel, bukan memaksa lebar minimum sehingga
+   panel dan kartu di bawahnya meluber melewati viewport (temuan
+   verifikasi: min-width 560px lama membuat .pantau-grid melebar). */
+.chart-wrap {
+    overflow-x: auto;
+}
+
+.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-axis {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+.chart-bar {
+    cursor: pointer;
+}
+
+.chart-bar rect {
+    fill: var(--teal-dark);
+    transition: fill 0.15s ease;
+}
+
+.chart-bar:hover rect,
+.chart-bar:focus-visible rect,
+.chart-bar--active rect {
+    fill: var(--sand);
+}
+
+.chart-bar:focus-visible {
+    outline: 3px solid var(--sand);
+    outline-offset: 2px;
+}
+
+.chart-value {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--ink);
+}
+
+.chart-label {
+    font-size: 11px;
+    fill: var(--muted);
+}
+
+.chart-detail {
+    margin: 12px 0 0;
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+/* Daftar peringkat (per kecamatan / per kategori). */
+.rank-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rank-list li {
+    display: grid;
+    /* Kolom nama boleh mengecil sampai 0 (teks membungkus) supaya
+       baris peringkat selalu muat di panel HP 360px. */
+    grid-template-columns: minmax(0, 1fr) minmax(60px, 2fr) 32px;
+    gap: 12px;
+    align-items: center;
+}
+
+.rank-name {
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.rank-bar {
+    height: 10px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.rank-bar span {
+    display: block;
+    height: 100%;
+    background: var(--sand);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.rank-num {
+    text-align: right;
+    font-weight: 800;
+    color: var(--teal-dark);
+}
+
+/* ---- Cerita Masyarakat (editorial) ---- */
+.story-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 28px;
+    transition: box-shadow 0.18s ease;
+}
+
+.story-feature:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.story-feature-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+
+.story-feature-body {
+    padding: 28px 28px 28px 0;
+}
+
+.story-kicker {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sand-deep);
+}
+
+.story-feature-body h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.story-text p {
+    margin: 0 0 14px;
+}
+
+.story-text--dropcap > p:first-child::first-letter {
+    float: left;
+    font-size: 52px;
+    line-height: 0.85;
+    font-weight: 800;
+    color: var(--sand);
+    padding-right: 8px;
+    padding-top: 4px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.story-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sand);
+}
+
+.story-card > img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.story-card-body {
+    padding: 20px;
+}
+
+.story-card-body h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.story-more summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 10px;
+}
+
+/* ---- Filter peta + loading ---- */
+.map-filters {
+    margin-bottom: 12px;
+}
+
+.map-count {
+    margin: 0 0 12px;
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+.map-wrap {
+    position: relative;
+}
+
+.map-loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgb(245 242 233 / 0.75);
+    font-weight: 600;
+    color: var(--teal-dark);
+    z-index: 500;
+    border-radius: var(--radius);
+}
+
+.map-loading.is-visible {
+    display: flex;
+}
+
+.spinner {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--sand-soft);
+    border-top-color: var(--sand);
+    animation: lc-spin 0.8s linear infinite;
+}
+
+@keyframes lc-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Admin diperluas ---- */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 24px;
+}
+
+.admin-stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+}
+
+.admin-stat dt {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.admin-stat dd {
+    margin: 2px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--teal-dark);
+}
+
+/* Kolom aksi tabel admin: tombol boleh membungkus ke baris berikut
+   (sebelumnya white-space: nowrap memaksa kolom selebar tiga tombol
+   sebaris — salah satu penyebab scroll horizontal tabel di 1280px).
+   Form inline dijadikan display: contents supaya tombol-tombolnya
+   langsung menjadi item flex dan membungkus dengan rapi. */
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.admin-actions .inline-form {
+    display: contents;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.admin-edit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.admin-edit-grid .form-card {
+    max-width: none;
+}
+
+.admin-photo-preview {
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+}
+
+/* ZIP #134 — checkbox Aktif di Buat Pengumuman (laporan user 11 Des
+   07:33: "kotak panjang menutupi tulisan"). Akar: aturan umum
+   .form-field input (05-konten.css: width:100%; min-height:48px;
+   padding; border; background) merembes ke checkbox — yang menahan
+   lebar hanya `width:auto` di sini, itu pun sama-spesifik dan hanya
+   menang karena urutan bundle, sementara tinggi/padding/border/latar
+   gaya kolom-teks tetap menempel sehingga kotaknya membesar dan
+   menutupi label (tergantung browser). Reset TOTAL dengan selektor
+   yang LEBIH spesifik (input[type="checkbox"]) supaya menang apa pun
+   urutan bundle-nya. Berlaku juga untuk checkbox "Terbitkan
+   sekarang" di form Cerita (class yang sama). */
+.form-field--check {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-field--check input[type="checkbox"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin: 2px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    accent-color: #2b5a3c;
+    cursor: pointer;
+}
+
+.form-field--check label {
+    flex: 1;
+    cursor: pointer;
+}
+
+/* ---- Responsif komponen fitur ---- */
+@media (max-width: 900px) {
+    .detail-grid,
+    .pantau-grid,
+    .admin-edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pantau-cards,
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .story-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .story-feature-photo {
+        min-height: 220px;
+        max-height: 300px;
+    }
+
+    .story-feature-body {
+        padding: 0 20px 24px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Lampung Care · Dasbor Admin — diselaraskan dengan preview yang disetujui
+   (contoh-desain-dashboard-lampung-care).
+   Sidebar hijau hutan + emas, panel kaca, hero hijau gelap dengan 5 angka
+   kunci di dalamnya, pin peta berekor, panel detail gaya drawer preview.
+   Semua class diawali lc- supaya tidak bentrok dengan CSS publik.
+   Token warna preview: #1b4332 / #0f2e22 / #2d6a4f / #c9a227 / #e8c766. */
+
+:root {
+    --lc-green: #1b4332;
+    --lc-green-deep: #0f2e22;
+    --lc-green-bright: #2d6a4f;
+    --lc-gold: #c9a227;
+    --lc-gold-bright: #e8c766;
+    --lc-ink: #16281f;
+    --lc-ink-2: #4d6357;
+    --lc-ink-3: #7d9387;
+    --lc-red: #b3261e;
+    --lc-pin-red: #c9331f;
+    --lc-pin-amber: #d9930d;
+    --lc-green-ok: #1e7a46;
+    --lc-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(240, 247, 241, 0.55));
+    --lc-glass-line: rgba(255, 255, 255, 0.72);
+    --lc-glass-shadow: 0 18px 42px rgba(15, 46, 34, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    /* Blur panel kaca — ditimpa per halaman oleh layout admin dari
+       glass frost tersimpan (--lc-glass-blur, 0–18px). */
+    --lc-glass-blur: 18px;
+    --lc-serif: "Fraunces", Georgia, serif;
+    --lc-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+body.lc-admin {
+    background:
+        radial-gradient(900px 620px at 92% -10%, rgba(45, 106, 79, 0.3), rgba(45, 106, 79, 0) 62%),
+        radial-gradient(820px 600px at 38% 108%, rgba(201, 162, 39, 0.26), rgba(201, 162, 39, 0) 60%),
+        linear-gradient(155deg, #eef4ef 0%, #e3ede4 46%, #d7e4d9 100%);
+    background-attachment: fixed;
+    color: var(--lc-ink);
+}
+
+/* Spasi kata: font Plus Jakarta Sans variable yang dipakai (file lokal,
+   byte-identik dengan yang dimuat preview dari Google Fonts) merender
+   spasi sangat sempit (±2px pada 14,5px, padahal sans biasa ±3,8px),
+   sehingga kata-kata tampak menempel ("laporanwarga"). Kompensasi
+   0,11em di seluruh area admin + layar login agar teks terbaca seperti
+   di preview. Hanya berlaku di admin — CSS publik tidak disentuh. */
+body.lc-admin,
+body.lc-lock {
+    word-spacing: 0.11em;
+}
+
+/* ------------------------------------------------------------------
+   Tombol umum dashboard admin (2026-12-06, AI)
+   ------------------------------------------------------------------
+   Class .btn + .btn-primary/.btn-secondary/.btn-danger/.btn-accent/
+   .btn-ghost/.btn-white/.btn-outline dipakai di banyak halaman admin
+   (Pengaturan, Laporan, Cerita) tapi TIDAK PERNAH didefinisikan —
+   tombol tampil sebagai kotak polos bawaan browser. Gaya mengikuti
+   .lc-btn-forward/.lc-btn-ghost (pil 999px, tebal 700). btn-primary/
+   btn-accent memakai aksen (--lc-gold) + teks kontras (--lc-gold-on,
+   dihitung server); hover memakai varian gelap aksen. Aturan yang
+   lebih spesifik (.adm-hero-actions .btn-white/.btn-outline,
+   .lc-filter .btn) tetap menang bila bentrok — hero tidak berubah. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--lc-gold);
+    outline-offset: 2px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+    transform: none;
+}
+
+.btn-primary,
+.btn-accent {
+    background: var(--lc-gold);
+    color: var(--lc-gold-on, #ffffff);
+    border-color: transparent;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* Hover tombol aksen: JANGAN pakai --lc-green-deep — itu permukaan
+   aksen yang sudah digelapkan 2x (0,55 lalu 0,65), jadi untuk aksen
+   teal #2E8B74 hover-nya #10312A yang di foto terlihat HITAM.
+   Pakai filter brightness supaya hover hanya 12% lebih gelap dari
+   warna aksen apa pun, tidak pernah hitam. */
+.btn-primary:hover,
+.btn-accent:hover {
+    filter: brightness(0.88);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(22, 40, 31, 0.2);
+    color: var(--lc-ink-2);
+}
+
+.btn-secondary:hover {
+    border-color: var(--lc-green);
+    color: var(--lc-green-deep);
+}
+
+.btn-danger {
+    background: var(--lc-red);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+.btn-danger:hover {
+    background: #8f1d17;
+}
+
+.btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--lc-ink-2);
+}
+
+.btn-ghost:hover {
+    background: rgba(22, 40, 31, 0.06);
+    color: var(--lc-green-deep);
+}
+
+.btn-white {
+    background: #ffffff;
+    color: var(--lc-green-deep);
+    border-color: transparent;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.btn-white:hover {
+    background: #f6ecd2;
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: var(--lc-green);
+    color: var(--lc-green-deep);
+}
+
+.btn-outline:hover {
+    border-color: var(--lc-green-deep);
+}
+
+.btn-sm {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+.lc-btn-block {
+    width: 100%;
+}
+
+/* ------------------------------------------------------------------
+   Intro sinematik (±1,4 dtk) + animasi masuk ala Nia Cake
+   ------------------------------------------------------------------ */
+.lc-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-align: center;
+    padding: 24px;
+    background:
+        radial-gradient(640px 420px at 50% 38%, rgba(45, 106, 79, 0.45), rgba(45, 106, 79, 0) 65%),
+        linear-gradient(170deg, #123527, #081d14 72%);
+    color: #f3ead2;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.lc-intro.done {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-3%);
+    pointer-events: none;
+}
+
+.lc-intro-mascot {
+    width: 168px;
+    height: 168px;
+    object-fit: cover;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    border: 2px solid rgba(232, 199, 102, 0.65);
+    background: #f5ecd9;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42), 0 0 0 8px rgba(232, 199, 102, 0.1);
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+}
+
+.lc-intro.play .lc-intro-mascot {
+    animation: lc-intro-mascot 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.25) forwards;
+}
+
+@keyframes lc-intro-mascot {
+    to { opacity: 1; transform: none; }
+}
+
+.lc-intro .lc-intro-mark {
+    width: 56px;
+    height: 38px;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(14px);
+    display: grid;
+    place-items: center;
+}
+
+.lc-intro .lc-intro-mark svg {
+    width: 56px;
+    height: 38px;
+}
+
+.lc-intro.play .lc-intro-mark {
+    animation: lc-intro-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s forwards;
+}
+
+.lc-intro-name {
+    font-size: clamp(21px, 5.6vw, 44px);
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    line-height: 1.15;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.lc-intro-name span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+}
+
+.lc-intro.play .lc-intro-name span {
+    animation: lc-intro-letter 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.lc-intro.play .lc-intro-name span:nth-child(1) { animation-delay: 0.02s; }
+.lc-intro.play .lc-intro-name span:nth-child(2) { animation-delay: 0.05s; }
+.lc-intro.play .lc-intro-name span:nth-child(3) { animation-delay: 0.08s; }
+.lc-intro.play .lc-intro-name span:nth-child(4) { animation-delay: 0.11s; }
+.lc-intro.play .lc-intro-name span:nth-child(5) { animation-delay: 0.14s; }
+.lc-intro.play .lc-intro-name span:nth-child(6) { animation-delay: 0.17s; }
+.lc-intro.play .lc-intro-name span:nth-child(7) { animation-delay: 0.2s; }
+.lc-intro.play .lc-intro-name span:nth-child(8) { animation-delay: 0.26s; }
+.lc-intro.play .lc-intro-name span:nth-child(9) { animation-delay: 0.29s; }
+.lc-intro.play .lc-intro-name span:nth-child(10) { animation-delay: 0.32s; }
+.lc-intro.play .lc-intro-name span:nth-child(11) { animation-delay: 0.35s; }
+.lc-intro.play .lc-intro-name span:nth-child(12) { animation-delay: 0.38s; }
+
+.lc-intro-sub {
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: rgba(247, 234, 217, 0.62);
+    opacity: 0;
+}
+
+.lc-intro.play .lc-intro-sub {
+    animation: lc-intro-up 0.3s ease 0.16s forwards;
+}
+
+.lc-intro-line {
+    margin-top: 34px;
+    width: min(240px, 60vw);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.lc-intro-line i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--lc-green-bright), var(--lc-gold-bright));
+    border-radius: 2px;
+}
+
+.lc-intro.play .lc-intro-line i {
+    animation: lc-intro-load 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.08s forwards;
+}
+
+.lc-intro-skip {
+    position: absolute;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    right: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #f7ead9;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.lc-intro-skip:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes lc-intro-up {
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes lc-intro-letter {
+    to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes lc-intro-load {
+    to { width: 100%; }
+}
+
+/* Panel tersusun masuk (staggered). Disembunyikan hanya bila JS aktif
+   dan intro belum selesai — tanpa JS konten tetap terlihat. */
+html.lc-js body:not(.lc-assembled) .lc-rise {
+    opacity: 0;
+    transform: translateY(22px) scale(0.995);
+}
+
+body.lc-assembled .lc-rise {
+    animation: lc-nia-in 0.38s cubic-bezier(0.22, 0.68, 0.26, 1) var(--d, 0ms) backwards;
+}
+
+@keyframes lc-nia-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------
+   Sidebar (fixed, 276px) — seperti preview
+   ------------------------------------------------------------------ */
+.lc-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 276px;
+    z-index: 115;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px 18px;
+    color: #eef7f0;
+    background:
+        radial-gradient(420px 300px at 0% 0%, rgba(201, 162, 39, 0.22), rgba(201, 162, 39, 0) 62%),
+        linear-gradient(178deg, var(--lc-green) 0%, var(--lc-green-deep) 78%);
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 18px 0 44px rgba(15, 46, 34, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.lc-sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 100%;
+}
+
+.lc-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 2px 6px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Ubin emas + glif hijau gelap di atasnya (persis preview: glif zigzag
+   34×23 di dalam ubin emas 52px). */
+.lc-brand-mark {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(150deg, var(--lc-gold-bright), var(--lc-gold));
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.lc-brand-mark svg {
+    display: block;
+    width: 34px;
+    height: 23px;
+}
+
+.lc-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.lc-brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+/* "Care" di preview berwarna emas tapi tetap sans tebal (bukan serif
+   miring — serif miring hanya untuk kata penekanan di judul/hero). */
+.lc-brand-name em {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 800;
+    color: var(--lc-gold-bright);
+}
+
+.lc-brand-sub {
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: rgba(238, 247, 240, 0.72);
+}
+
+.lc-sidebar-close {
+    display: none;
+}
+
+/* Kartu maskot Agen AI. */
+.lc-mascot {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 16px;
+    padding: 10px 14px 10px 10px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(232, 199, 102, 0.38);
+    border-radius: 19px;
+}
+
+.lc-mascot img {
+    flex: 0 0 92px;
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #f5ecd9;
+}
+
+.lc-mascot p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(238, 247, 240, 0.92);
+}
+
+.lc-mascot b {
+    display: block;
+    font-size: 14px;
+    color: #ffffff;
+    line-height: 1.35;
+}
+
+.lc-mascot span {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: rgba(238, 247, 240, 0.76);
+    margin-top: 3px;
+}
+
+/* Menu berkelompok. */
+.lc-nav {
+    display: flex;
+    flex-direction: column;
+    padding-top: 2px;
+}
+
+.lc-nav-label {
+    margin: 15px 0 0;
+    padding: 0 12px 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(232, 199, 102, 0.78);
+}
+
+.lc-nav-label:first-child {
+    margin-top: 15px;
+}
+
+.lc-nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 13px;
+    color: rgba(238, 247, 240, 0.88);
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.lc-nav-item:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.lc-nav-item.is-active {
+    background: #ffffff;
+    color: var(--lc-green-deep);
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+}
+
+.lc-nav-item.is-active .lc-nav-icon {
+    background: linear-gradient(150deg, var(--lc-gold-bright), var(--lc-gold));
+    color: #17301f;
+}
+
+.lc-nav-icon {
+    flex: 0 0 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.09);
+    transition: background 0.2s, color 0.2s;
+}
+
+.lc-nav-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.lc-nav-badge {
+    flex: 0 0 auto;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--lc-pin-red);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.lc-nav-logout {
+    margin: 0;
+}
+
+.lc-nav-item--button {
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Kartu admin di bawah sidebar. */
+.lc-sidebar-spacer {
+    flex: 1;
+    min-height: 24px;
+}
+
+.lc-admin-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 17px;
+}
+
+.lc-avatar {
+    flex: 0 0 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--lc-gold-bright);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    object-fit: cover;
+}
+
+/* Kartu profil sidebar DIKUNCI (permintaan user 6 Des) — bukan tautan,
+   tidak bisa diklik, tanpa efek hover. Aturan a.lc-admin-card lama
+   dihapus. */
+.lc-admin-card {
+    cursor: default;
+}
+
+.lc-admin-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.lc-admin-card-text strong {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.lc-admin-card-text span {
+    display: block;
+    font-size: 11.5px;
+    color: rgba(238, 247, 240, 0.92);
+    margin-top: 2px;
+}
+
+/* Scrim drawer HP (disembunyikan di desktop). */
+.lc-scrim {
+    display: none;
+}
+
+/* Bilah atas HP (disembunyikan di desktop). */
+.lc-mobilebar {
+    display: none;
+}
+
+/* ------------------------------------------------------------------
+   Konten utama
+   ------------------------------------------------------------------ */
+.lc-main {
+    margin-left: 276px;
+    width: calc(100% - 276px);
+    max-width: min(1560px, calc(100% - 276px));
+    padding: 28px 32px 48px;
+    min-width: 0;
+}
+
+.lc-topbar-date {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lc-ink-2);
+}
+
+.lc-topbar-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.lc-page-title {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+}
+
+/* Kata penekanan judul halaman memakai serif miring hijau (preview).
+   Bobot 600 — satu-satunya face Fraunces italic yang ada (R11-06,
+   hunt putaran 11: 700 tidak tersedia, dulu jatuh ke 600/sintesis). */
+.lc-page-title em {
+    font-family: var(--lc-serif);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--lc-green);
+}
+
+.lc-head-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Tombol gelap "Replay intro" di kepala halaman (preview .pill-dark). */
+.lc-replay-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #10281e;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(36, 16, 22, 0.28);
+}
+
+.lc-replay-btn:hover {
+    background: var(--lc-green-deep);
+}
+
+.lc-replay-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Tombol Kembali di halaman admin (permintaan user 6 Des): pil hijau
+   gelap yang sama seperti .lc-replay-btn, dengan panah kiri. Dipakai
+   di head-actions halaman sub-admin (Daftar Laporan → Dasbor,
+   Detail Laporan → Daftar Laporan). */
+.lc-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #10281e;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(36, 16, 22, 0.28);
+}
+
+.lc-back-btn:hover {
+    background: var(--lc-green-deep);
+}
+
+.lc-back-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.lc-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    min-width: 230px;
+    min-height: 46px;
+    height: 46px;
+    padding: 0 8px 0 18px;
+    background: var(--lc-glass);
+    border: 1px solid var(--lc-glass-line);
+    border-radius: 999px;
+    box-shadow: var(--lc-glass-shadow);
+    backdrop-filter: blur(var(--lc-glass-blur, 18px)) saturate(1.35);
+}
+
+.lc-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--lc-ink);
+    padding: 8px 0;
+}
+
+.lc-search input:focus {
+    outline: none;
+}
+
+.lc-search:focus-within {
+    outline: 3px solid var(--lc-gold);
+    outline-offset: 2px;
+}
+
+.lc-search button {
+    flex: 0 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--lc-ink-2);
+    cursor: pointer;
+}
+
+.lc-search button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.lc-kbd {
+    font-family: var(--lc-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lc-ink);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(22, 40, 31, 0.16);
+    border-bottom-width: 2.5px;
+    border-radius: 8px;
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+
+.lc-content {
+    margin-top: 20px;
+    min-width: 0;
+}
+
+/* View lama (edit laporan / cerita) memakai .container publik —
+   di dalam konten admin, lebarnya mengikuti konten, bukan 1180px. */
+.lc-content .container {
+    max-width: none;
+    padding-inline: 0;
+}
+
+.lc-page-sub {
+    margin: -8px 0 16px;
+    font-size: 14px;
+    color: var(--lc-ink-2);
+}
+
+/* ------------------------------------------------------------------
+   Panel kaca (seperti preview)
+   ------------------------------------------------------------------ */
+.lc-panel {
+    padding: 20px 22px 18px;
+    margin-bottom: 20px;
+    background: var(--lc-glass);
+    border: 1px solid var(--lc-glass-line);
+    border-radius: 26px;
+    box-shadow: var(--lc-glass-shadow);
+    backdrop-filter: blur(var(--lc-glass-blur, 18px)) saturate(1.35);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lc-panel h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.lc-panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 0 0 14px;
+}
+
+.lc-panel-head h2 {
+    margin: 0;
+}
+
+.lc-panel-note {
+    font-size: 12.5px;
+    color: var(--lc-ink-2);
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.lc-panel-head a {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lc-panel--gold {
+    border: 2px solid var(--lc-gold);
+    background: linear-gradient(180deg, #fffdf4, #ffffff);
+}
+
+/* ------------------------------------------------------------------
+   ZIP #136: badge status Agen AI di Pengaturan — hanya status, tanpa
+   teks panjang. Mode Gemini hijau menyala + ikon; Mode Aturan kuning.
+   ------------------------------------------------------------------ */
+.lc-ai-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.lc-ai-mode svg {
+    flex: none;
+}
+
+/* ZIP #136: maskot badak marah cute di dalam badge status Agen AI. */
+.lc-ai-mode__badak {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin: -6px 0 -6px -7px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    background: #dcead9;
+}
+
+.lc-ai-mode--gemini {
+    color: #eafff0;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border: 1px solid #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22), 0 4px 14px rgba(22, 163, 74, 0.45);
+}
+
+.lc-ai-mode--aturan {
+    color: #713f12;
+    background: #fef9c3;
+    border: 1px solid #eab308;
+    box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.18);
+}
+
+.lc-note {
+    font-size: 13px;
+    color: var(--lc-ink-2);
+}
+
+.lc-footnote {
+    margin-top: 22px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--lc-ink-2);
+    padding: 20px 24px;
+    border-radius: 24px;
+    max-width: 900px;
+}
+
+.lc-footnote b {
+    color: var(--lc-ink);
+}
+
+/* ------------------------------------------------------------------
+   Hero hijau hutan + 5 angka kunci di dalamnya (seperti preview)
+   ------------------------------------------------------------------ */
+.adm-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 28px 30px 24px;
+    margin-bottom: 18px;
+    color: #f2f8f3;
+    background:
+        radial-gradient(560px 300px at 92% -20%, rgba(232, 199, 102, 0.34), rgba(232, 199, 102, 0) 60%),
+        linear-gradient(150deg, var(--lc-green-bright) 0%, var(--lc-green) 46%, var(--lc-green-deep) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 30px;
+    box-shadow: 0 24px 50px rgba(15, 46, 34, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.adm-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    padding: 7px 14px;
+    border-radius: 999px;
+}
+
+.adm-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lc-gold-bright);
+    animation: adm-live-pulse 2s ease-out infinite;
+}
+
+@keyframes adm-live-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(232, 199, 102, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(232, 199, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(232, 199, 102, 0); }
+}
+
+.adm-hero-eyebrow {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lc-gold-bright);
+}
+
+.adm-hero-title {
+    margin: 16px 0 0;
+    font-size: clamp(26px, 3.4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    max-width: 640px;
+}
+
+.adm-hero-title em {
+    font-family: var(--lc-serif);
+    font-style: italic;
+    font-weight: 600; /* R11-06: hanya face 600 yang tersedia. */
+    color: var(--lc-gold-bright);
+}
+
+.adm-hero-sub {
+    margin: 10px 0 0;
+    max-width: 620px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: rgba(242, 248, 243, 0.86);
+}
+
+.adm-hero-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.adm-hero-actions .btn {
+    white-space: nowrap;
+}
+
+.adm-hero-actions .btn svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+}
+
+.adm-hero-actions .btn-white {
+    background: #ffffff;
+    color: var(--lc-green-deep);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    border-radius: 999px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.adm-hero-actions .btn-white:hover {
+    background: #f6ecd2;
+}
+
+.adm-hero-actions .btn-outline {
+    background: transparent;
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.adm-hero-actions .btn-outline:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Lima angka kunci di dalam hero. */
+.adm-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.adm-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 2px 18px 2px 0;
+    min-width: 0;
+}
+
+.adm-stat + .adm-stat {
+    border-left: 1px solid rgba(255, 255, 255, 0.26);
+    padding-left: 18px;
+}
+
+.adm-stat-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(242, 248, 243, 0.72);
+    line-height: 1.5;
+    min-height: 2.2em;
+}
+
+.adm-stat-num {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 4px 0 3px;
+    color: #ffffff;
+}
+
+.adm-stat--red .adm-stat-num {
+    color: #ffb59d;
+}
+
+.adm-stat--gold .adm-stat-num {
+    color: var(--lc-gold-bright);
+}
+
+.adm-stat--green .adm-stat-num {
+    color: #9fd6ae;
+}
+
+.adm-stat-sub {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: rgba(242, 248, 243, 0.72);
+}
+
+/* ------------------------------------------------------------------
+   Grid peta + daftar (seperti preview .control)
+   ------------------------------------------------------------------ */
+.lc-grid-map-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+    gap: 18px;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+}
+
+.lc-grid-map-list .lc-panel {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.adm-map {
+    position: relative;
+    flex: 1;
+    min-height: 470px;
+    margin: 0 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e9efe3;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 10px 26px rgba(15, 46, 34, 0.12);
+    z-index: 0;
+}
+
+.adm-map--full {
+    flex: none;
+    height: 560px;
+    min-height: 0;
+    margin: 0;
+}
+
+.adm-map-empty {
+    margin: 12px 14px 0;
+    font-size: 14px;
+    color: var(--lc-ink-2);
+}
+
+.adm-map-foot {
+    padding: 14px 22px 4px;
+    font-size: 12.5px;
+    color: var(--lc-ink-2);
+    line-height: 1.6;
+}
+
+/* Peta admin STATIS (tanpa Leaflet/ubin CDN): basemap terang sebagai latar
+   .adm-map, pin + zoom dirender JS (public/js/admin-map.js). */
+.adm-map {
+    background-size: 100% 100%;
+    background-position: center;
+}
+
+.adm-stage {
+    position: absolute;
+    inset: 0;
+    background-size: 100% 100%;
+    background-position: center;
+    transform-origin: 0 0;
+}
+
+/* Lapisan latar peta (AJ): basemap dibuat lebih hidup (saturasi/
+   kontras naik) tanpa mengubah file gambar; filter di sini supaya
+   pin + kontrol tidak ikut tersaring. */
+.adm-stage-bg {
+    position: absolute;
+    inset: 0;
+    background-size: 100% 100%;
+    background-position: center;
+    filter: saturate(1.3) contrast(1.12) brightness(1.02);
+}
+
+/* Tombol zoom +/- di dalam peta admin, kanan atas (seperti peta demo). */
+.adm-map .zc {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    display: grid;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    z-index: 6;
+}
+
+.adm-map .zc button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.adm-map .zc button + button {
+    border-top: 1px solid #ddd;
+}
+
+.adm-map .zc button:hover,
+.adm-map .adm-compass:hover,
+.adm-map .adm-info:hover {
+    background: #f2f2f2;
+}
+
+.adm-map .zc button:focus-visible,
+.adm-map .adm-compass:focus-visible,
+.adm-map .adm-info:focus-visible {
+    outline: 3px solid var(--lc-gold);
+    outline-offset: 1px;
+}
+
+/* Tombol kompas (reset tampilan) di bawah zoom + tombol info (i) di
+   kanan bawah peta admin — seperti peta demo. */
+.adm-map .adm-compass,
+.adm-map .adm-info {
+    position: absolute;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    font-size: 17px;
+    font-weight: 700;
+    color: #000;
+    cursor: pointer;
+    z-index: 6;
+}
+
+.adm-map .adm-compass {
+    /* ZIP #128: jarak tombol − ke N saja (+/− tetap rapat satu grup).
+       Blok zoom 12 + 44 + 44 = berakhir 100px; kompas 116px,
+       celah 16px sesudah tombol −. */
+    top: 116px;
+}
+
+.adm-map .adm-info {
+    bottom: 12px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 20px;
+}
+
+/* Kartu "Cara memakai peta" yang dibuka tombol info (i). */
+.adm-map-info {
+    position: absolute;
+    right: 12px;
+    bottom: 58px;
+    z-index: 7;
+    width: min(320px, calc(100% - 24px));
+    background: #fff;
+    color: var(--lc-ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.adm-map-info b {
+    color: var(--lc-green-deep);
+}
+
+/* Pemberitahuan saat ubin peta gagal dimuat (mis. CDN diblokir) — pin
+   tetap terlihat di atas latar peta; hanya ubinnya yang absen. */
+.adm-map-note {
+    margin: 10px 14px 0;
+    padding: 9px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--lc-ink-2);
+}
+
+.adm-map-foot b {
+    color: var(--lc-green-deep);
+}
+
+.lc-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-left: auto;
+    padding-top: 4px;
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Legenda di ATAS peta (anak langsung .lc-panel, bukan di dalam
+   .lc-panel-head / bawah peta): jarak bawah supaya tidak menempel ke
+   peta; margin samping 14px menyejajarkannya dengan tepi peta mini. */
+.lc-panel > .lc-legend {
+    margin: 2px 14px 10px;
+    padding-top: 0;
+}
+
+.lc-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--lc-ink-2);
+}
+
+.lc-legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+/* Warna dot legenda admin (2026-12-06): DULU via atribut inline
+   style="background:..." di partials/admin-map-legend.blade.php —
+   dot tampil PUTIH karena CSP memblokir atribut style (hash di
+   style-src hanya berlaku untuk elemen <style>; header tidak punya
+   style-src-attr). Kini lewat class — stylesheet tidak kena CSP.
+   Kosakata .lg-dot--* SAMA dengan legenda publik (02-laravel.css),
+   didefinisikan ulang di sini karena layout admin hanya memuat
+   bundle app.css (bukan public.css). Hex sama dengan
+   AdminController::warnaPinAdmin(): merah #dc2626, kuning #eab308,
+   hijau #16a34a; abu-abu #6b7280 = Ditolak (hanya ada di admin). */
+.lg-dot--merah { background: #dc2626; }
+.lg-dot--kuning { background: #eab308; }
+.lg-dot--hijau { background: #16a34a; }
+.lg-dot--abu { background: #6b7280; }
+
+/* Pin peta admin — bulat berekor seperti preview dashboard; diposisikan
+   absolut di atas basemap terang oleh JS (ujung ekor = titik laporan). */
+.adm-map .lc-pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    z-index: 2;
+    padding: 0;
+}
+
+.lc-pin {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(10, 32, 23, 0.45);
+    color: #ffffff;
+    font-family: var(--lc-mono);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+}
+
+.lc-pin::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    transform: translateX(-50%);
+    border: 4.5px solid transparent;
+    border-top: 8px solid var(--lc-pin, var(--lc-pin-red));
+}
+
+/* Hunt 21 r16: pin laporan contoh — cincin putus-putus emas
+   supaya terbedakan dari pin laporan asli (label DATA DEMO juga
+   ada di aria-label/title pin, admin-map.js). */
+.lc-pin--demo {
+    outline: 2px dashed #c9a227;
+    outline-offset: 2px;
+}
+
+.lc-pin--pulse::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2.5px solid var(--lc-pin-red);
+    animation: lc-pin-pulse 1.7s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes lc-pin-pulse {
+    0% { transform: scale(1); opacity: 0.85; }
+    70% { transform: scale(1.85); opacity: 0; }
+    100% { transform: scale(1.85); opacity: 0; }
+}
+
+/* ------------------------------------------------------------------
+   Filter + daftar kartu laporan (gaya feed preview)
+   ------------------------------------------------------------------ */
+.lc-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 2px 0 12px;
+    margin-bottom: 4px;
+}
+
+.lc-filter input[type="search"] {
+    /* flex-basis 100% di wadah kolom MENIMPA height (2026-12-06):
+       basis 100% pada sumbu vertikal membuat tinggi jadi isi (21px),
+       bukan 52px. Pakai flex none + width 100% supaya tinggi 52px
+       benar-benar berlaku (lebar penuh tetap via stretch/wadah). */
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px rgba(15, 46, 34, 0.08);
+    font: inherit;
+    font-size: 15px;
+    color: var(--lc-ink);
+}
+
+.lc-filter .lc-filter-row {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.lc-filter select {
+    flex: 1 1 140px;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lc-ink);
+    cursor: pointer;
+}
+
+/* Select native admin: sorotan biru bawaan browser dihilangkan
+   (2026-12-06, Bug 46) — sama seperti filter publik (.filter-bar
+   select option di 02-laravel.css): opsi terpilih hijau, bukan biru.
+   Mencakup SEMUA select admin lewat body.lc-admin (.lc-filter,
+   .lc-dinas-box, edit/show laporan). Admin tidak punya toggle tema
+   sendiri, jadi varian gelap mengikuti preferensi sistem perangkat. */
+.lc-admin select {
+    color-scheme: light dark;
+}
+
+.lc-admin select option {
+    background: #fff;
+    color: #1c2a21;
+}
+
+.lc-admin select option:checked {
+    background: var(--lc-green, #1B4332);
+    color: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+    .lc-admin select option {
+        background: #1d2b22;
+        color: #e9eee4;
+    }
+
+    .lc-admin select option:checked {
+        background: var(--lc-green, #1B4332);
+        color: #fff;
+    }
+}
+
+/* Dropdown KUSTOM filter dasbor (pengganti <select> native): highlight
+   biru bawaan browser tidak bisa diubah andal dengan CSS, jadi opsi
+   terpilih di sini berlatar GELAP hijau hutan #1f3d2b, teks putih. */
+.lc-dd {
+    position: relative;
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+.lc-dd-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px rgba(15, 46, 34, 0.08);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lc-ink);
+    cursor: pointer;
+    text-align: left;
+}
+
+.lc-dd-btn:focus-visible {
+    outline: 3px solid var(--lc-green-deep);
+    outline-offset: 2px;
+}
+
+.lc-dd-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lc-dd-chevron {
+    flex: none;
+    transition: transform 0.15s ease;
+}
+
+.lc-dd[data-open="true"] .lc-dd-chevron {
+    transform: rotate(180deg);
+}
+
+.lc-dd-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 20;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(15, 46, 34, 0.25);
+    max-height: 264px;
+    overflow-y: auto;
+}
+
+.lc-dd-list [role="option"] {
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lc-ink);
+    cursor: pointer;
+    outline: none;
+}
+
+.lc-dd-list [role="option"]:hover,
+.lc-dd-list [role="option"].lc-dd-focus {
+    background: #e9f2ec;
+}
+
+/* Opsi TERPILIH: latar GELAP (bukan biru bawaan browser), teks putih —
+   tetap gelap saat hover/fokus supaya tidak tertukar. */
+.lc-dd-list [role="option"][aria-selected="true"],
+.lc-dd-list [role="option"][aria-selected="true"]:hover,
+.lc-dd-list [role="option"][aria-selected="true"].lc-dd-focus {
+    background: #1f3d2b;
+    color: #ffffff;
+}
+
+/* --- Filter Riwayat Audit (ZIP #65): kolom seimbang, kontrol 52px.
+   Keluhan user 7 Des 19:18: input Tanggal terlalu kecil, tombol
+   Terapkan Filter terlalu kecil, dropdown native tampil putih polos.
+   Dropdown diganti pola kustom .lc-dd (seperti filter dasbor); tanggal
+   + tombol dibuat setinggi select (52px). */
+.lc-filter-audit .lc-filter-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 0;
+    min-width: 230px;
+}
+
+.lc-filter-audit .lc-filter-caption {
+    flex: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--lc-ink);
+}
+
+.lc-filter-audit .lc-dd {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.lc-filter-audit input[type="date"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px rgba(15, 46, 34, 0.08);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lc-ink);
+    cursor: pointer;
+}
+
+.lc-filter-audit input[type="date"]:focus-visible {
+    outline: 3px solid var(--lc-green-deep);
+    outline-offset: 2px;
+}
+
+.lc-filter-audit .lc-filter-actions {
+    align-items: center;
+}
+
+/* Tombol Terapkan Filter: .lc-btn TIDAK punya aturan dasar (tampil
+   kecil polos bawaan browser) — di sini dibuat seukuran kontrol lain
+   (52px), hijau seperti .lc-btn-forward. Reset mengikuti tinggi yang
+   sama; width:100% bawaan .lc-btn-ghost ditimpa supaya berdampingan. */
+.lc-filter-audit .lc-btn {
+    height: 52px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--lc-green-ok, #1e7a46);
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 14px 28px rgba(30, 122, 70, 0.32);
+    text-decoration: none;
+}
+
+.lc-filter-audit .lc-btn:hover {
+    background: #16603a;
+}
+
+.lc-filter-audit .lc-btn:focus-visible {
+    outline: 3px solid var(--lc-gold);
+    outline-offset: 2px;
+}
+
+.lc-filter-audit .lc-btn-ghost {
+    width: auto;
+    height: 52px;
+    padding: 0 26px;
+    font-size: 14px;
+}
+
+.lc-filter .btn {
+    align-self: flex-start;
+}
+
+.lc-count {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: var(--lc-ink-2);
+    padding: 0 6px;
+}
+
+.lc-count b {
+    color: var(--lc-green-deep);
+}
+
+.lc-report-list {
+    list-style: none;
+    margin: 0;
+    padding: 2px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Daftar di dasbor: bisa di-scroll seperti feed preview (desktop lebar). */
+@media (min-width: 1181px) {
+    .lc-grid-map-list {
+        height: 668px;
+    }
+
+    .lc-grid-map-list .lc-report-list {
+        overflow-y: auto;
+        flex: 1;
+        min-height: 0;
+        padding: 2px 4px 14px;
+    }
+
+    .lc-grid-map-list .adm-map {
+        min-height: 0;
+    }
+}
+
+.lc-report-card {
+    padding: 14px 16px 13px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 19px;
+    box-shadow: 0 8px 20px rgba(15, 46, 34, 0.07), inset 0 1px 0 #ffffff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.lc-report-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(15, 46, 34, 0.12), inset 0 1px 0 #ffffff;
+}
+
+.lc-report-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 0;
+}
+
+/* Tombol X sembunyikan laporan selesai (2026-12-06, "biar clean
+   look"): di pojok kanan baris atas kartu; hanya muncul di kartu
+   berstatus Selesai. */
+.lc-report-hide{margin-left:auto;line-height:0}
+.lc-report-hide-btn{width:26px;height:26px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(15,46,34,.18);background:rgba(255,255,255,.85);color:#5b6b62;font-size:18px;line-height:1;cursor:pointer;padding:0;display:inline-grid;place-items:center;transition:background-color .15s,color .15s,border-color .15s} /* R11-22 (hunt putaran 11): target sentuh min. 44px (dulu 26x26). */
+.lc-report-hide-btn:hover{background:#dc2626;border-color:#dc2626;color:#fff}
+.lc-report-top .track-code {
+    font-family: var(--lc-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--lc-green-deep);
+}
+
+.lc-kind-badge {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 999px;
+    line-height: 1.3;
+}
+
+.lc-kind-badge--laporan {
+    background: var(--lc-green);
+    color: #ffffff;
+}
+
+.lc-kind-badge--aspirasi {
+    /* Emas TETAP (AM, 2026-12-06): var(--lc-gold) berisi warna aksen
+       yang bisa gelap (#1B4332 bawaan) — teks gelap #2c1e00 di atasnya
+       tidak terbaca. Emas membedakan Aspirasi dari Laporan (hijau)
+       apa pun warna aksen yang dipilih. */
+    background: #c9a227;
+    color: #2c1e00;
+}
+
+.lc-report-top .lc-report-time {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--lc-ink-3);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lc-report-title {
+    margin: 7px 0 5px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.42;
+}
+
+.lc-report-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.lc-report-title a:hover {
+    text-decoration: underline;
+}
+
+.lc-report-meta {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: var(--lc-ink-2);
+    display: flex;
+    gap: 5px;
+    align-items: flex-start;
+    line-height: 1.45;
+}
+
+.lc-report-desc {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--lc-ink-2);
+}
+
+/* Baris chip di bawah deskripsi kartu laporan (seperti demo): chip
+   kategori netral + lencana status OUTLINE + lencana DATA DEMO. */
+.lc-report-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 2px;
+}
+
+.lc-chip-cat {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #eef1ec;
+    border: 1px solid #d8e0d5;
+    color: #33413a;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Lencana status di baris chip: OUTLINE (bukan pil isi) — warna menurut
+   status: baru = merah, menunggu/proses/diteruskan = emas, selesai =
+   hijau, ditolak = abu-abu. */
+.lc-report-chips .badge {
+    background: transparent;
+    border: 1.5px solid currentColor;
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.lc-report-chips.lc-status-baru_masuk .badge {
+    color: #c9331f;
+}
+
+.lc-report-chips.lc-status-diperiksa_ai .badge,
+.lc-report-chips.lc-status-menunggu_admin .badge,
+.lc-report-chips.lc-status-diteruskan .badge {
+    color: #9a6b0f;
+}
+
+.lc-report-chips.lc-status-selesai .badge {
+    color: #1e7a46;
+}
+
+.lc-report-chips.lc-status-ditolak .badge {
+    color: #6b7280;
+}
+
+/* Lencana MENDESAK di baris chip kartu: filled merah (seperti demo). */
+.lc-badge-mendesak {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #c9331f;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* Lencana MENUMPUK di baris chip kartu (ZIP #74, SLA): laporan
+   menunggu yang umurnya melewati ambang (biasa 7 hari, darurat
+   3 hari — lihat config/sla.php). Merah pekat, dibedakan dari
+   MENDESAK (#c9331f) supaya keduanya bisa tampil bersama di satu
+   kartu tanpa terlihat rangkap. */
+.lc-badge-menumpuk {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #b91c1c;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+/* Kartu prioritas "Laporan Menumpuk" di dasbor (ZIP #74, SLA).
+   SENGAJA class CSS, bukan style="..." inline: nilai style inline
+   baru wajib didaftarkan hash-nya di CSP style-src-attr
+   (CspStyleSrcAttrTest) dan menyentuh middleware CSP dilarang untuk
+   fitur ini — class ini menjaga gaya tetap jalan tanpa hash baru.
+   Delay animasi --d sengaja tidak dipakai (default 0ms). */
+.lc-panel--menumpuk {
+    border-left: 4px solid #b91c1c;
+    background: #fef2f2;
+    margin-bottom: 16px;
+}
+
+.lc-panel--menumpuk h2 {
+    color: #991b1b;
+}
+
+/* Lencana TERBARU di baris chip kartu (permintaan user 2026-12-06,
+   "ada laporan terbaru, langsung ada icon merahnya (TERBARU)"):
+   filled merah terang untuk laporan berstatus baru_masuk — yang baru
+   dikirim dan belum diproses — supaya admin langsung melihat mana
+   yang terbaru tanpa bingung. Hilang sendiri begitu laporan
+   diproses (status berubah dari baru_masuk). */
+.lc-badge-terbaru {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.lc-report-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--lc-ink-2);
+}
+
+.lc-report-foot a {
+    font-weight: 700;
+}
+
+.lc-aspirasi-text {
+    margin: 7px 0 5px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.42;
+}
+
+.lc-more {
+    margin: 16px 0 0;
+    text-align: center;
+}
+
+.lc-more a {
+    font-weight: 700;
+}
+
+/* ------------------------------------------------------------------
+   Panel detail laporan (gaya drawer preview)
+   ------------------------------------------------------------------ */
+.lc-detail-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.lc-detail-grid > div {
+    min-width: 0;
+}
+
+.lc-detail-title {
+    margin: 14px 0;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.28;
+}
+
+/* Foto detail laporan di dashboard: tampil UTUH (bukan di-crop) —
+   tinggi mengikuti rasio asli foto. Sebelumnya height 232px +
+   object-fit cover memotong foto (mis. keran air hanya kelihatan
+   atasnya saja). */
+.lc-detail-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.lc-detail-no-photo {
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--lc-ink-3);
+}
+
+.lc-detail-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    margin: 16px 0 4px;
+}
+
+.lc-detail-facts > div {
+    min-width: 0;
+}
+
+.lc-detail-facts dt {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--lc-ink-3);
+    margin-bottom: 5px;
+}
+
+.lc-detail-facts dd {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.lc-detail-facts dd.lc-detail-sub {
+    font-weight: 400;
+    color: var(--lc-ink-2);
+}
+
+.lc-detail-body h3 {
+    margin: 18px 0 6px;
+    font-size: 15px;
+}
+
+.lc-detail-body p {
+    margin: 0 0 10px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.lc-detail-body .lc-isi {
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--lc-ink-2);
+    border: 1px dashed rgba(27, 67, 50, 0.4);
+    border-radius: 16px;
+    padding: 13px 15px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.lc-checklist h3 {
+    margin: 18px 0 6px;
+    font-size: 15px;
+}
+
+.lc-checklist ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lc-checklist li {
+    display: flex;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 5px 0;
+    color: var(--lc-ink-2);
+}
+
+.lc-checklist .lc-check {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    font-weight: 800;
+}
+
+.lc-checklist .lc-check--ok {
+    color: var(--lc-green-ok);
+}
+
+.lc-checklist .lc-check--no {
+    color: var(--lc-red);
+}
+
+/* Kotak hasil analisis AI (seperti preview .ai-box). */
+.lc-ai-box {
+    border: 1.5px solid rgba(27, 67, 50, 0.4);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.55);
+    padding: 16px 17px;
+    margin-bottom: 16px;
+}
+
+.lc-ai-box .lc-ai-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 9px;
+}
+
+.lc-ai-box .lc-ai-head b {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--lc-green-deep);
+}
+
+.lc-ai-box .lc-ai-head .lc-ai-conf {
+    margin-left: auto;
+    font-family: var(--lc-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lc-ink-2);
+    text-align: right;
+}
+
+.lc-ai-rows {
+    border-top: 1px solid rgba(22, 40, 31, 0.1);
+}
+
+.lc-ai-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(22, 40, 31, 0.1);
+    font-size: 12.5px;
+}
+
+.lc-ai-row span {
+    color: var(--lc-ink-3);
+    font-weight: 600;
+    flex: 0 0 auto;
+}
+
+.lc-ai-row b {
+    font-weight: 800;
+    text-align: right;
+}
+
+.lc-ai-row b.lc-red {
+    color: var(--lc-red);
+}
+
+.lc-ai-rekom-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--lc-ink-3);
+    padding-top: 12px;
+}
+
+.lc-ai-rekom {
+    font-size: 13px;
+    line-height: 1.68;
+    color: var(--lc-ink-2);
+    padding-top: 6px;
+}
+
+.lc-ai-rekom b {
+    color: var(--lc-ink);
+}
+
+/* Panel Jejak Agen AI (ZIP #121): daftar langkah berurutan di kotak
+   Hasil Analisis — judul langkah, hasil, lalu alasan bahasa manusia. */
+.lc-ai-jejak {
+    margin: 8px 0 4px;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--lc-ink-2);
+}
+
+.lc-ai-jejak li {
+    margin-bottom: 10px;
+}
+
+.lc-ai-jejak li b {
+    display: block;
+    color: var(--lc-ink);
+}
+
+.lc-ai-jejak-hasil {
+    display: block;
+    font-weight: 700;
+}
+
+.lc-ai-jejak-alasan {
+    display: block;
+}
+
+/* Kotak dinas tujuan (seperti preview .dinas-box). */
+.lc-dinas-box {
+    border: 1.5px solid rgba(201, 162, 39, 0.75);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(232, 199, 102, 0.3), rgba(251, 253, 251, 0.6));
+    padding: 17px;
+}
+
+.lc-dinas-box > label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #7a5c00;
+    margin-bottom: 7px;
+}
+
+.lc-dinas-flow {
+    font-size: 13px;
+    color: var(--lc-ink-2);
+    line-height: 1.5;
+}
+
+.lc-dinas-flow .lc-arrow {
+    color: var(--lc-gold);
+    font-weight: 900;
+    padding: 0 3px;
+}
+
+.lc-dinas-name {
+    margin: 4px 0 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--lc-green-deep);
+    line-height: 1.2;
+}
+
+.lc-auto-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    background: var(--lc-green);
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.lc-dinas-box select {
+    margin-top: 13px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(22, 40, 31, 0.18);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 16px;
+    height: 44px;
+    color: var(--lc-ink);
+}
+
+.lc-dinas-note {
+    font-size: 11.5px;
+    color: var(--lc-ink-2);
+    line-height: 1.55;
+    margin-top: 10px;
+}
+
+/* Tombol aksi detail (seperti preview .btn-forward / .btn-ghost). */
+.lc-btn-forward {
+    background: var(--lc-green-ok);
+    color: #ffffff;
+    border: 0;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 0 22px;
+    height: 52px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-shadow: 0 14px 28px rgba(30, 122, 70, 0.32);
+    text-decoration: none;
+}
+
+.lc-btn-forward:hover {
+    background: #16603a;
+}
+
+.lc-btn-forward:disabled {
+    background: #5d8a6d;
+    cursor: default;
+    box-shadow: none;
+}
+
+.lc-btn-ghost {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1.5px solid rgba(22, 40, 31, 0.2);
+    color: var(--lc-ink-2);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 0 16px;
+    height: 46px;
+    border-radius: 999px;
+    cursor: pointer;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.lc-btn-ghost:hover {
+    border-color: var(--lc-green);
+    color: var(--lc-green-deep);
+}
+
+/* ------------------------------------------------------------------
+   Panel detail (drawer) — seperti preview .backdrop/.drawer
+   ------------------------------------------------------------------ */
+.lc-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(8, 29, 20, 0.44);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+}
+
+body.lc-drawer-open {
+    overflow: hidden;
+}
+
+.lc-drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lc-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;
+    width: min(520px, 100vw);
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: rgba(251, 253, 251, 0.92);
+    backdrop-filter: blur(var(--lc-glass-blur, 18px)) saturate(1.35);
+    border-left: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 30px 0 0 30px;
+    box-shadow: -22px 0 54px rgba(10, 32, 23, 0.34);
+    transform: translateX(106%);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    visibility: hidden;
+}
+
+.lc-drawer.open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.lc-drawer-head {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 22px 14px;
+    background: rgba(251, 253, 251, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(22, 40, 31, 0.09);
+}
+
+.lc-drawer-label {
+    margin: 0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lc-green);
+}
+
+.lc-drawer-code {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 7px 0 0;
+}
+
+.lc-drawer-code .track-code {
+    font-size: 15px;
+}
+
+.lc-drawer-close {
+    margin-left: auto;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(22, 40, 31, 0.14);
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--lc-ink-2);
+    cursor: pointer;
+}
+
+.lc-drawer-close:hover {
+    color: var(--lc-green-deep);
+    border-color: var(--lc-green);
+}
+
+.lc-drawer-close svg {
+    width: 17px;
+    height: 17px;
+}
+
+.lc-drawer-body {
+    padding: 18px 22px 22px;
+}
+
+/* Isi detail (diambil dari halaman detail) tersusun satu kolom di drawer.
+   Baris kode+status di dalam isi disembunyikan — sudah tampil di kepala
+   drawer (seperti preview: kode hanya sekali, di kepala). */
+.lc-drawer-body .lc-detail-grid {
+    grid-template-columns: 1fr;
+}
+
+.lc-drawer-body .lc-report-top {
+    display: none;
+}
+
+.lc-drawer-body .lc-panel {
+    margin-bottom: 16px;
+}
+
+.lc-drawer-loading {
+    padding: 22px 10px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--lc-ink-3);
+    line-height: 1.6;
+}
+
+.lc-drawer-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 22px calc(20px + env(safe-area-inset-bottom));
+    background: rgba(251, 253, 251, 0.9);
+    border-top: 1px solid rgba(22, 40, 31, 0.09);
+}
+
+.lc-drawer-actions .lc-btn-forward,
+.lc-drawer-actions .lc-btn-ghost {
+    width: 100%;
+}
+
+.lc-panel > form:not(.lc-filter) {
+    margin-bottom: 12px;
+}
+
+.lc-panel > form:not(.lc-filter):last-child {
+    margin-bottom: 0;
+}
+
+.lc-btn-block {
+    width: 100%;
+}
+
+.lc-actions-link {
+    margin: 4px 0 0;
+}
+
+.lc-field-error {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--lc-red);
+}
+
+.lc-form-narrow {
+    max-width: 520px;
+    /* ZIP #101 (laporan user 9 Des: "ubah kata sandi ko
+       ditengah"): form Pengaturan RATA KIRI sejajar judul panel
+       di kirinya — margin-inline:auto (H20-r27) membuat kolom
+       Ubah Email/Ubah Kata Sandi melayang di tengah panel. */
+    margin-inline: 0;
+    text-align: left;
+}
+
+/* Foto profil admin di Pengaturan (ZIP #101): foto/placeholder
+   inisial di kiri, form unggah di kanan; menumpuk di layar sempit. */
+.lc-profile-photo {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 4px 0 18px;
+    text-align: left;
+}
+
+.lc-profile-photo-img,
+.lc-profile-photo-placeholder {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid var(--lc-gold-bright);
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.lc-profile-photo-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(150deg, var(--lc-green-bright), var(--lc-green-deep));
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.lc-profile-photo-form {
+    flex: 1 1 280px;
+    max-width: 520px;
+    text-align: left;
+}
+
+/* ------------------------------------------------------------------
+   Layar kunci / login admin (gaya .lock preview — TAPI login tetap
+   server-side Laravel; tidak ada kata sandi di sisi klien)
+   ------------------------------------------------------------------ */
+body.lc-lock {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
+    background:
+        radial-gradient(640px 420px at 50% 34%, rgba(45, 106, 79, 0.5), rgba(45, 106, 79, 0) 65%),
+        radial-gradient(520px 380px at 88% 108%, rgba(201, 162, 39, 0.28), rgba(201, 162, 39, 0) 62%),
+        linear-gradient(170deg, #123527, #081d14 74%);
+    color: #f3ead2;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.lc-lock-mascot {
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border-radius: 26px;
+    margin-bottom: 18px;
+    border: 2px solid rgba(232, 199, 102, 0.65);
+    background: #f5ecd9;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.42), 0 0 0 8px rgba(232, 199, 102, 0.1);
+}
+
+/* ZIP #128: siger emas di atas tulisan Lampung Care. */
+.lc-siger-atas{display:block;line-height:0;margin:0 auto 8px}
+.lc-siger-atas svg{width:88px;height:auto}
+
+.lc-lock-name {
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: #ffffff;
+    white-space: nowrap;
+    margin: 0;
+}
+
+.lc-lock-name span {
+    color: var(--lc-gold-bright);
+}
+
+.lc-lock-sub {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: rgba(247, 234, 217, 0.85); /* Hunt 22 r21: sub-judul 11px lebih terbaca (dari 0,66) */
+}
+
+.lc-lock-card {
+    margin-top: 24px;
+    width: min(380px, 100%);
+    padding: 24px 24px 20px;
+    border-radius: 26px;
+    text-align: left;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.lc-lock-card h1 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.lc-lock-hint {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(243, 234, 210, 0.78);
+}
+
+.lc-lock-form {
+    margin-top: 18px;
+}
+
+.lc-lock-form label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(232, 199, 102, 0.9);
+    margin-bottom: 8px;
+}
+
+.lc-lock-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(8, 29, 20, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 0 8px 0 16px;
+    transition: border-color 0.2s;
+    margin-bottom: 14px;
+}
+
+.lc-lock-field:focus-within {
+    /* ZIP #128: fokus hijau terang + cincin putih, BUKAN kuning. */
+    border-color: #7fd6a4;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* ZIP #128: outline fokus bawaan (oranye) dimatikan di kotak
+   isian Masuk/Daftar — bingkai hijau di atas yang jadi penanda. */
+.lc-lock-field input:focus,
+.lc-lock-field input:focus-visible {
+    outline: none;
+}
+
+.lc-lock-field input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-family: inherit;
+}
+
+.lc-lock-field input::placeholder {
+    color: rgba(243, 234, 210, 0.6); /* Hunt 22 r21: placeholder lebih terbaca (dari 0,42) */
+    font-weight: 500;
+}
+
+/* Isi otomatis Chrome (autofill) di layar kunci admin: Chrome mengecat
+   input yang terisi otomatis dengan latar putih/kuning — di kartu gelap
+   ini terlihat seperti kotak putih yang rusak. Timpa dengan hijau gelap
+   yang sama dengan field, supaya tetap menyatu dengan tema. */
+.lc-lock-field input:-webkit-autofill,
+.lc-lock-field input:-webkit-autofill:hover,
+.lc-lock-field input:-webkit-autofill:focus,
+.lc-lock-card .captcha-field > input:-webkit-autofill,
+.lc-lock-card .captcha-field > input:-webkit-autofill:hover,
+.lc-lock-card .captcha-field > input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 1000px #0d281d inset;
+    caret-color: #ffffff;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.lc-lock-eye {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f3ead2;
+    display: grid;
+    place-items: center;
+}
+
+.lc-lock-eye:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.lc-lock-eye svg {
+    width: 20px;
+    height: 20px;
+}
+
+.lc-lock-error {
+    margin: 0 0 14px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(179, 38, 30, 0.24);
+    border: 1px solid rgba(255, 150, 130, 0.55);
+    color: #ffd9d2;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+/* Hunt 21 r05: pesan status layar kunci (berhasil keluar / batal). */
+.lc-lock-ok {
+    margin: 0 0 14px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(46, 125, 50, 0.24);
+    border: 1px solid rgba(150, 230, 170, 0.55);
+    color: #d9f5de;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+/* Field tidak valid di layar kunci (hunt putaran 8 #27/#28): border
+   merah muda pada pembungkus field + input captcha — pasangan dari
+   .lc-lock-field:focus-within (border hijau). Pesan .field-error
+   per-field (dari @error server maupun admin-login-validate.js)
+   tampil sebagai baris sendiri di bawah field, teks merah muda
+   seperti .lc-lock-error (aturan global .field-error di 05-konten
+   memakai var(--sand) yang tidak ada di tema admin, jadi ditimpa
+   di sini). */
+.lc-lock-field.is-invalid,
+.lc-lock-card .captcha-field.is-invalid > input {
+    border-color: #ff8a7a;
+}
+
+.lc-lock-form > .field-error {
+    display: block;
+    margin: -6px 0 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffb4ab;
+    background: none;
+    border-left: none;
+    padding: 0;
+}
+
+/* CAPTCHA di layar kunci admin (2026-12-06, disetujui user "pasang
+   captcha"): partial yang sama dengan form warga, tapi disesuaikan
+   dengan kartu kaca gelap — label emas seperti label lain, input
+   gelap translusen seperti .lc-lock-field. */
+.lc-lock-card .captcha-field {
+    margin-bottom: 14px;
+}
+
+.lc-lock-card .captcha-field > label {
+    display: block;
+    margin-bottom: 6px;
+    color: rgba(232, 199, 102, 0.9);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.lc-lock-card .captcha-field > input {
+    display: block;
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    background: rgba(8, 29, 20, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.lc-lock-card .captcha-field > input::placeholder {
+    color: rgba(243, 234, 210, 0.6); /* Hunt 22 r21: placeholder lebih terbaca (dari 0,42) */
+}
+
+.lc-lock-card .captcha-field > input:focus {
+    outline: none;
+    border-color: #7fd6a4;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.lc-lock-card .captcha-field .hint {
+    display: block;
+    margin-top: 6px;
+    color: rgba(243, 234, 210, 0.78);
+}
+
+.lc-lock-card .captcha-field .field-error {
+    color: #ffb4ab;
+    font-weight: 700;
+}
+
+.lc-lock-card.lc-shake {
+    animation: lc-lock-shake 0.4s ease;
+}
+
+@keyframes lc-lock-shake {
+    0%, 100% { transform: none; }
+    20% { transform: translateX(-9px); }
+    45% { transform: translateX(8px); }
+    70% { transform: translateX(-5px); }
+    90% { transform: translateX(3px); }
+}
+
+.lc-lock-submit {
+    margin-top: 4px;
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    background: linear-gradient(150deg, var(--lc-gold-bright), var(--lc-gold));
+    color: #241a00;
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+    font-family: inherit;
+}
+
+.lc-lock-submit svg {
+    width: 18px;
+    height: 18px;
+}
+
+.lc-lock-submit:hover {
+    filter: brightness(1.06);
+}
+
+.lc-lock-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    filter: none;
+}
+
+.lc-lock-form label.lc-lock-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 2px 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(243, 234, 210, 0.85);
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.lc-lock-remember input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--lc-gold);
+    cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+   Halaman Masuk/Daftar/Kode warga (ZIP #106) — halaman tersendiri
+   gaya Masuk Admin di atas (.lc-lock), menggantikan kartu dua
+   panel diagonal lama yang rusak. Kartu sedikit lebih lebar
+   untuk form Daftar; teks terang di atas hijau tua, terbaca.
+   ------------------------------------------------------------------ */
+.lc-lock-card--wide {
+    width: min(440px, 100%);
+}
+
+.lc-lock-note {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(243, 234, 210, 0.85);
+}
+
+.lc-lock-note a,
+.lc-lock-switch a,
+.lc-lock-forgot a {
+    color: var(--lc-gold-bright);
+    font-weight: 700;
+}
+
+.lc-lock-forgot {
+    margin: -4px 0 18px;
+    text-align: right;
+    font-size: 13px;
+}
+
+.lc-lock-switch {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(243, 234, 210, 0.85);
+}
+
+.lc-lock-linkbtn {
+    background: none;
+    border: 0;
+    padding: 2px 4px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--lc-gold-bright);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.lc-lock-hint-bawah {
+    display: block;
+    margin: -6px 0 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(243, 234, 210, 0.78);
+}
+
+.lc-lock-code input {
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 0.45em;
+}
+
+.lc-lock-form--pisah {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.lc-lock-submit--kedua {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f3ead2;
+    border: 1px solid rgba(232, 199, 102, 0.55);
+    box-shadow: none;
+}
+
+.lc-lock-copy {
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: rgba(247, 234, 217, 0.6);
+}
+
+/* ------------------------------------------------------------------
+   Pengaturan tampilan (panel "Tampilan" di Pengaturan)
+   ------------------------------------------------------------------ */
+.lc-set-row {
+    margin-top: 24px;
+}
+
+.lc-set-row h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.lc-set-row p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--lc-ink-2);
+    margin-top: 4px;
+    max-width: 560px;
+}
+
+.lc-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+.lc-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.lc-switch .lc-track {
+    position: relative;
+    flex: none;
+    width: 56px;
+    height: 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    background: rgba(22, 40, 31, 0.18);
+    transition: background 0.25s;
+}
+
+.lc-switch .lc-switch-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lc-ink);
+    white-space: nowrap;
+}
+
+.lc-switch .lc-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 3px 9px rgba(10, 32, 23, 0.3);
+    transition: transform 0.25s;
+}
+
+.lc-switch input:checked + .lc-track {
+    background: var(--lc-green);
+}
+
+.lc-switch input:checked + .lc-track::after {
+    transform: translateX(24px);
+}
+
+.lc-switch input:focus-visible + .lc-track {
+    outline: 3px solid var(--lc-gold);
+    outline-offset: 2px;
+}
+
+/* Swatch warna aksen: lingkaran warna, cincin saat aktif. */
+.lc-accent-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.lc-accent-swatch {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background: var(--swatch);
+    box-shadow: 0 2px 8px rgba(15, 46, 34, 0.25);
+    cursor: pointer;
+}
+
+.lc-accent-swatch.is-active {
+    outline: 3px solid var(--lc-ink);
+    outline-offset: 2px;
+}
+
+/* Warna swatch preset (2026-12-06): DULU via atribut inline
+   style="--swatch:..." di settings.blade.php — CSP tanpa
+   style-src-attr memblokirnya sehingga semua swatch tampil PUTIH.
+   Kini warna diberikan lewat class CSS (hex sama dengan preset). */
+.lc-accent-swatch.sw--hijau{background:#1B4332}
+.lc-accent-swatch.sw--magenta{background:#C2185B}
+.lc-accent-swatch.sw--oranye{background:#E67E22}
+.lc-accent-swatch.sw--teal{background:#2E8B74}
+.lc-accent-swatch.sw--biru{background:#2563EB}
+.lc-accent-swatch.sw--emas{background:#C9A227}
+.lc-accent-swatch.sw--ungu{background:#7C3AED}
+
+.lc-accent-custom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--lc-ink-2);
+}
+
+.lc-accent-custom input[type="color"] {
+    width: 44px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid var(--lc-glass-line);
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.lc-accent-custom code {
+    font-family: var(--lc-mono);
+    font-size: 13px;
+}
+
+.lc-accent-saved {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lc-green-ok);
+}
+
+/* Slider glass frost. */
+.lc-frost-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lc-ink);
+}
+
+.lc-frost-label output {
+    font-family: var(--lc-mono);
+    font-weight: 800;
+    color: var(--lc-green);
+}
+
+.lc-frost-range {
+    width: min(320px, 100%);
+    margin-top: 10px;
+    accent-color: var(--lc-green);
+}
+
+/* Contoh pratinjau glass frost (2026-12-07): pola warna kontras di
+   balik panel kaca yang sama (--lc-glass-blur) supaya efek slider
+   langsung kentara. Panel contoh memakai variabel kaca yang sama
+   dengan panel sungguhan (.lc-panel), jadi pratinjau live (slider)
+   dan nilai tersimpan (sesudah reload) selalu sama. */
+.lc-frost-preview {
+    position: relative;
+    margin-top: 14px;
+    max-width: 420px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--lc-glass-line);
+}
+
+.lc-frost-preview-stripes {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, #c0392b 0 18px, #f39c12 18px 36px, #27ae60 36px 54px, #2980b9 54px 72px);
+}
+
+.lc-frost-preview-glass {
+    position: absolute;
+    inset: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--lc-glass);
+    border: 1px solid var(--lc-glass-line);
+    border-radius: 14px;
+    box-shadow: var(--lc-glass-shadow);
+    backdrop-filter: blur(var(--lc-glass-blur, 18px)) saturate(1.35);
+}
+
+.lc-frost-preview-glass strong {
+    font-size: 14px;
+}
+
+.lc-frost-preview-glass span {
+    font-size: 12px;
+    color: var(--lc-ink-2);
+}
+
+/* Sub-blok di dalam baris "Gerakan". */
+.lc-set-sub {
+    margin-top: 18px;
+}
+
+.lc-set-sub:first-of-type {
+    margin-top: 14px;
+}
+
+.lc-set-sub h4 {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.lc-set-sub p {
+    margin-top: 4px;
+}
+
+/* ------------------------------------------------------------------
+   Responsif
+   ------------------------------------------------------------------ */
+@media (max-width: 1180px) {
+    .lc-grid-map-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lc-grid-map-list .adm-map {
+        flex: none;
+        height: 420px;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Hint pintasan keyboard Mac "⌘K" hanya relevan di desktop
+       (2026-12-06, Bug 47): sembunyikan di HP. */
+    .lc-kbd {
+        display: none;
+    }
+
+    .lc-sidebar {
+        width: min(300px, 86vw);
+        z-index: 130;
+        visibility: hidden;
+        transform: translateX(-106%);
+        transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.22s;
+        box-shadow: 24px 0 54px rgba(10, 32, 23, 0.38);
+    }
+
+    /* Hunt 21 r14: drawer terbuka = scroll latar terkunci,
+       roda sentuh di atas scrim tidak menggulir halaman belakang. */
+    body.lc-nav-open {
+        overflow: hidden;
+    }
+
+    body.lc-nav-open .lc-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+        transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    body.lc-nav-open .lc-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 125;
+        background: rgba(8, 29, 20, 0.5);
+    }
+
+    .lc-sidebar-close {
+        display: grid;
+        place-items: center;
+        margin-left: auto;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        cursor: pointer;
+        position: absolute;
+        top: 18px;
+        right: 14px;
+    }
+
+    .lc-sidebar-close svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .lc-mobilebar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(240, 247, 241, 0.78));
+        backdrop-filter: blur(var(--lc-glass-blur, 18px)) saturate(1.35);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 10px 26px rgba(15, 46, 34, 0.1);
+    }
+
+    .lc-hamburger,
+    .lc-mobilebar-search {
+        flex: 0 0 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(22, 40, 31, 0.14);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.85);
+        color: var(--lc-green-deep);
+        cursor: pointer;
+    }
+
+    .lc-hamburger svg,
+    .lc-mobilebar-search svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .lc-mobilebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex: 1;
+    }
+
+    .lc-mobilebar-brand .lc-brand-mark {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .lc-mobilebar-brand .lc-brand-mark svg {
+        width: 26px;
+        height: 18px;
+    }
+
+    .lc-mobilebar-text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.25;
+    }
+
+    .lc-mobilebar-text strong {
+        font-size: 16px;
+        color: var(--lc-green-deep);
+        white-space: nowrap;
+    }
+
+    .lc-mobilebar-text span {
+        font-size: 11px;
+        color: var(--lc-ink-2);
+    }
+
+    .lc-mobilebar-search {
+        margin-left: auto;
+    }
+
+    .lc-main {
+        margin-left: 0;
+        width: auto;
+        max-width: none;
+        padding: 18px 14px 44px;
+    }
+
+    .lc-page-title {
+        font-size: 29px;
+    }
+
+    .lc-topbar-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lc-search {
+        width: 100%;
+    }
+
+    .adm-hero {
+        padding: 24px 20px 20px;
+        border-radius: 26px;
+    }
+
+    .adm-hero-title {
+        font-size: 24px;
+    }
+
+    .adm-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 0;
+    }
+
+    .adm-stat {
+        padding: 2px 14px 2px 0;
+    }
+
+    .adm-stat + .adm-stat {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .adm-stat:nth-child(even) {
+        border-left: 1px solid rgba(242, 248, 243, 0.26);
+        padding-left: 16px;
+    }
+
+    .adm-stat:nth-child(5) {
+        grid-column: 1 / -1;
+        border-top: 1px solid rgba(242, 248, 243, 0.26);
+        padding-top: 16px;
+    }
+
+    .adm-stat-label {
+        min-height: 0;
+    }
+
+    .adm-stat-num {
+        font-size: 38px;
+    }
+
+    .lc-grid-map-list,
+    .lc-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-grid-map-list .adm-map {
+        height: 330px;
+        margin: 0 10px;
+    }
+
+    .lc-detail-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .lc-panel {
+        padding: 18px 18px 16px;
+        border-radius: 20px;
+    }
+
+    .lc-panel-head {
+        padding-bottom: 12px;
+    }
+
+    .lc-legend {
+        margin-left: 0;
+    }
+
+    .adm-map-foot {
+        padding: 12px 18px 4px;
+    }
+
+    .lc-filter .lc-filter-row {
+        flex-wrap: wrap;
+    }
+
+    .lc-filter select {
+        flex: 1 1 40%;
+    }
+
+    .lc-head-actions {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .lc-head-actions .lc-search {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+    }
+
+    .lc-drawer {
+        border-radius: 0;
+        width: 100vw;
+    }
+}
+
+@media (max-width: 380px) {
+    .lc-mobilebar-text span {
+        display: none;
+    }
+
+    .adm-hero-title {
+        font-size: 24px;
+    }
+
+    .adm-stat-num {
+        font-size: 34px;
+    }
+}
+
+/* Kurangi gerakan (pengaturan + preferensi sistem). */
+body.lc-reduce-motion *,
+body.lc-reduce-motion *::before,
+body.lc-reduce-motion *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.lc-reduce-motion .lc-rise {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lc-pin--pulse::before,
+    .adm-live-dot {
+        animation: none;
+    }
+
+    .lc-nia-in,
+    .lc-rise {
+        animation: none;
+    }
+
+    .btn {
+        transition: none;
+    }
+
+    .btn:active {
+        transform: none;
+    }
+}
+
+/* Pembungkus input kata sandi + tombol mata (hunt bug #8, 6 Des 2026):
+   dipakai form ganti kata sandi di Pengaturan. Handler generik ada di
+   public/js/admin.js. */
+.pw-wrap{position:relative;display:block}
+.pw-wrap>input{width:100%;box-sizing:border-box;padding-right:48px}
+.pw-wrap>.toggle-pw{position:absolute;right:4px;width:44px;height:44px;top:50%;transform:translateY(-50%);background:none;border:none;border-radius:6px;cursor:pointer;padding:4px;color:#526861;display:inline-flex;align-items:center;justify-content:center}
+.pw-wrap>.toggle-pw:hover{color:#1f3d2b}
+.pw-wrap>.toggle-pw:focus-visible{outline:2px solid #2b5a3c;outline-offset:2px}
+
+/* ZIP #68 (Item 1): badge sidebar selalu dirender — [hidden] harus
+   menang atas display:inline-flex .lc-nav-badge. */
+.lc-nav-badge[hidden]{display:none}
+
+/* ZIP #68 (Item 1): strip data ASLI laporan baru di dasbor (di bawah
+   hero DATA DEMO, di atas panel S-08). */
+.lc-baru-chip{background:#fff;border:1px solid rgba(27,67,50,.16);border-left:4px solid var(--lc-green-deep);border-radius:14px;padding:12px 16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,46,34,.06)}
+.lc-baru-chip p{margin:0;font-size:13.5px;line-height:1.5;color:var(--lc-ink-2)}
+.lc-baru-chip a{color:var(--lc-green-deep);font-weight:700}
+
+/* ZIP #68 (Item 1): toast notifikasi laporan baru — fixed kanan-bawah,
+   panel hijau gelap + aksen emas (palet admin). Bertahan sampai
+   ditutup/diklik; tanpa auto-hide. */
+.lc-notif-toast{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 36px));padding:13px 14px;border-radius:14px;background:var(--lc-green-deep);color:#fff;border:1px solid rgba(201,162,39,.55);box-shadow:0 10px 28px rgba(15,46,34,.35)}
+.lc-notif-toast[hidden]{display:none}
+.lc-notif-toast-text{margin:0;font-size:13.5px;font-weight:700;line-height:1.45;flex:1 1 auto}
+.lc-notif-toast-link{flex:none;font-weight:800;font-size:13px;color:#f2cb70;text-decoration:underline;text-underline-offset:2px}
+.lc-notif-toast-link:hover{color:#fff}
+.lc-notif-toast-close{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer}
+.lc-notif-toast-close:hover{background:rgba(255,255,255,.14)}
+.lc-notif-toast-close svg{width:16px;height:16px}
+@media (max-width: 600px){
+    .lc-notif-toast{right:12px;bottom:12px;max-width:calc(100vw - 24px)}
+}
+
+/* ZIP #68 (Item 2): ringkasan analisis AI di atas detail laporan —
+   selaras dengan .lc-ai-box (border hijau, radius sama). */
+.lc-ai-summary{border:1.5px solid rgba(27,67,50,.4);border-radius:20px;background:rgba(255,255,255,.55);padding:14px 16px;margin:0 0 16px}
+.lc-ai-summary-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.lc-ai-summary-head b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lc-green-deep)}
+.lc-ai-summary-head .lc-ai-conf{margin-left:auto;font-family:var(--lc-mono);font-size:11px;font-weight:700;color:var(--lc-ink-2);text-align:right}
+.lc-ai-summary-rows{margin:0;border-top:1px solid rgba(22,40,31,.1)}
+.lc-ai-summary-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid rgba(22,40,31,.1);font-size:12.5px}
+.lc-ai-summary-row dt{color:var(--lc-ink-3);font-weight:600;flex:0 0 auto}
+.lc-ai-summary-row dd{margin:0;font-weight:800;text-align:right}
+.lc-ai-summary-rekom{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--lc-ink-2)}
+.lc-ai-summary-link{margin:10px 0 0;font-size:12.5px}
+.lc-ai-summary-link a{font-weight:700;color:var(--lc-green-deep)}
+.lc-ai-summary-menunggu{margin:0;font-size:13px;line-height:1.55;color:var(--lc-ink-2)}
+
+/* ZIP #75: grafik tren laporan — batang murni server-side (tanpa JS /
+   chart library / CDN). Batang mingguan: kolom flex sejajar, tiap
+   kolom berisi satu SVG (viewBox 0 0 36 120) dengan satu rect yang
+   tinggi/atributnya dari data. Batang emas = minggu berjalan.
+   Rincian kategori: baris nama + trek bar horizontal berupa SVG
+   (viewBox 0 0 100 14, lebar rect dari data) + angka. */
+.lc-panel--tren{margin-bottom:16px}
+.lc-tren-bars{display:flex;align-items:stretch;gap:6px;margin:6px 0 4px}
+.lc-tren-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lc-tren-angka{font-family:var(--lc-mono);font-size:12px;font-weight:800;color:var(--lc-ink-2);line-height:1}
+.lc-tren-svg{display:block;width:100%;max-width:36px;height:120px;border-bottom:1.5px solid rgba(22,40,31,.18)}
+.lc-tren-rect{fill:var(--lc-green-deep)}
+.lc-tren-col--berjalan .lc-tren-rect{fill:#c9a227}
+.lc-tren-col--berjalan .lc-tren-angka{color:#8a6d1b}
+.lc-tren-label{font-size:10.5px;font-weight:700;color:var(--lc-ink-3);white-space:nowrap;line-height:1.2}
+.lc-tren-ket{margin:2px 0 0;font-size:12px;color:var(--lc-ink-3)}
+.lc-tren-sub{margin:18px 0 8px;font-size:14px;font-weight:800;color:var(--lc-ink)}
+.lc-tren-kategori{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lc-tren-kat{display:flex;align-items:center;gap:10px}
+.lc-tren-kat-nama{flex:0 0 150px;font-size:13px;font-weight:700;color:var(--lc-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-tren-kat-svg{flex:1 1 auto;height:14px;width:100%;border-radius:7px;background:rgba(22,40,31,.08)}
+.lc-tren-kat-rect{fill:var(--lc-green-deep)}
+.lc-tren-kat-angka{flex:0 0 28px;text-align:right;font-family:var(--lc-mono);font-size:13px;font-weight:800;color:var(--lc-ink-2)}
+@media (max-width: 600px){
+    .lc-tren-bars{gap:3px}
+    .lc-tren-label{font-size:9px}
+    .lc-tren-svg{height:90px}
+    .lc-tren-kat-nama{flex-basis:110px;font-size:12px}
+}
+
+/* H16-M4: jarak bawah field kata sandi di form hapus permanen
+   (show laporan) — class, BUKAN style inline (CSP: style inline
+   harus punya hash di style-src-attr, lihat CspStyleSrcAttrTest). */
+.form-field--jarak-bawah{margin:0 0 10px}
+
+/* ZIP #93 — form dasbor di tengah area konten (Buat Admin Baru dan
+   kartu form sejenis). Grid edit laporan tetap penuh karena
+   .admin-edit-grid .form-card max-width:none. */
+.form-card{margin-inline:auto}
+
+/* ZIP #93 — gaya hapus permanen tab Tersembunyi dipindah dari bundle
+   app.css ke partial ini (sebelumnya hanya ada di bundle hasil build,
+   jadi build-css berikutnya akan menghapusnya). */
+.lc-report-delete{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.lc-report-delete input[type="password"],.lc-report-delete input[type="text"]{width:150px;min-height:44px;padding:8px 48px 8px 10px;border:1px solid rgba(15,46,34,.25);border-radius:10px;font-size:13px;background:rgba(255,255,255,.9)}
+.lc-report-delete-btn{width:26px;height:26px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #dc2626;background:rgba(220,38,38,.08);color:#b91c1c;font-size:18px;line-height:1;cursor:pointer;padding:0;display:inline-grid;place-items:center;transition:background-color .15s,color .15s}
+.lc-report-delete-btn:hover{background:#dc2626;color:#fff}
+/* ZIP #128: kotak kata sandi tabel cukup lebar, mata mentok kanan. */
+.pw-wrap--inline{display:inline-block;width:220px;max-width:100%}
+.pw-wrap--inline>input{width:100%}
+
+/* ZIP #134 — baris aksi Kelola Pengumuman (koreksi user 11 Des 07:34:
+   tombol hapus jatuh ke baris bawah, tidak selaras dengan Ubah/
+   Nonaktifkan dan kolom kata sandi). Akar: kolom kata sandi 220px +
+   tombol-tombol tidak muat sebaris dan .admin-actions membungkus
+   (flex-wrap:wrap). Di halaman ini SAJA: jangan membungkus +
+   kolom kata sandi dipersempit (150px cukup untuk konfirmasi) supaya
+   Ubah, Aktifkan/Nonaktifkan, kolom kata sandi, dan Hapus selalu
+   sebaris. Tabel lain tidak disentuh. */
+.admin-actions--pengumuman{flex-wrap:nowrap}
+.admin-actions--pengumuman .pw-wrap--inline{flex:none;width:150px}
+
+/* ZIP #93 — tombol X pengosong kolom teks Pengaturan. */
+.clear-wrap{position:relative;display:block}
+.clear-wrap>input{width:100%;padding-right:52px}
+.clear-input{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(15,46,34,.08);color:#526861;cursor:pointer;display:inline-grid;place-items:center;font-size:18px;line-height:1;padding:0}
+.clear-input[hidden]{display:none}
+.clear-input:hover{background:rgba(15,46,34,.16);color:#1f3d2b}
+.clear-input:focus-visible{outline:2px solid #2b5a3c;outline-offset:2px}
+
+/* ZIP #128: Masuk Admin gaya dashboard kemarin — sidebar hijau tua
+   di kiri, konten krem, kartu putih. Beda jelas dari Masuk warga. */
+body.lc-lock.lc-lock-admin {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    text-align: left;
+    padding: 0;
+    background: #f5f2e9;
+    color: #22301f;
+}
+.lc-admin-side {
+    grid-row: 1 / -1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 36px 28px;
+    background: #16301f;
+    color: #fff;
+}
+.lc-admin-side .lc-lock-mascot { width: 84px; height: 84px; margin-bottom: 6px; }
+.lc-admin-side .lc-siger-atas { margin: 0; }
+.lc-admin-side .lc-siger-atas svg { width: 64px; }
+.lc-admin-side .lc-lock-name { font-size: 28px; }
+.lc-admin-side .lc-lock-sub { margin-bottom: 18px; }
+.lc-admin-menu {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+}
+.lc-admin-menu.is-active { background: #e5a900; color: #241a00; }
+.lc-lock-admin .lc-lock-card {
+    justify-self: center;
+    background: #ffffff;
+    border: 1px solid #e3dcc4;
+    box-shadow: 0 18px 40px rgba(34, 48, 31, 0.14);
+    color: #22301f;
+}
+.lc-lock-admin .lc-lock-card h1 { color: #16301f; }
+.lc-lock-admin .lc-lock-hint { color: #5a6a58; }
+.lc-lock-admin .lc-lock-form > label { color: #476b4a; }
+.lc-lock-admin .lc-lock-field { background: #fbf8ef; border-color: #cfc6a8; }
+.lc-lock-admin .lc-lock-field input { color: #22301f; }
+.lc-lock-admin .lc-lock-field input::placeholder { color: #8a927f; }
+.lc-lock-admin .lc-lock-card .captcha-field > label { color: #476b4a; }
+.lc-lock-admin .lc-lock-card .captcha-field > input {
+    background: #fbf8ef; border-color: #cfc6a8; color: #22301f;
+}
+.lc-lock-admin .lc-lock-card .captcha-field .hint { color: #5a6a58; }
+.lc-lock-admin .lc-lock-submit { background: #1b4332; color: #ffffff; }
+.lc-lock-admin .lc-lock-copy { justify-self: center; color: #7a8474; padding-bottom: 20px; }
+@media (max-width: 760px) {
+    body.lc-lock.lc-lock-admin { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+    .lc-admin-side { grid-row: auto; align-items: center; text-align: center; padding: 24px 18px 18px; }
+    .lc-admin-side .lc-siger-atas { margin: 0 auto; }
+    .lc-admin-menu { display: none; }
+    .lc-lock-admin .lc-lock-card { margin: 20px 14px; }
+}
+
+
+/* ZIP #128: kotak angka Pengaturan selaras kotak isian dashboard. */
+.lc-set-row input[type="number"] {
+    width: 180px;
+    max-width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 1.5px solid #cfc6a8;
+    border-radius: 12px;
+    background: #fbf8ef;
+    color: #22301f;
+    font: inherit;
+    font-weight: 700;
+}
+.lc-set-row input[type="number"]:focus {
+    outline: none;
+    border-color: #2b5a3c;
+    box-shadow: 0 0 0 3px rgba(127, 214, 164, 0.45);
+}
+
+/* ZIP #128: ringkasan peran Kelola Admin per baris ringkas. */
+.lc-peran-ringkas { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.lc-peran-ringkas li { padding: 8px 12px; border: 1px solid #e3dcc4; border-radius: 10px; background: #fbf8ef; }
+
+/* ZIP #130: Masuk Admin tanpa sidebar — kartu login saja di tengah,
+   latar krem + aksen hijau dashboard. */
+body.lc-lock.lc-lock-admin{grid-template-columns:1fr;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding:24px 16px 0}
+.lc-admin-brand{display:grid;justify-items:center;gap:2px;margin-bottom:14px}
+.lc-admin-brand .lc-siger-atas{margin:0}
+.lc-admin-brand .lc-siger-atas svg{width:64px}
+.lc-admin-brand .lc-lock-name{font-size:26px;color:#16301f;margin:0}
+.lc-admin-brand .lc-lock-sub{color:#8a6d1b;margin:0}
+
+/* ZIP #130 koreksi user: Masuk Admin kembali gaya lama gelap —
+   maskot atas tengah, nama besar, kartu gelap, tombol kuning.
+   Menimpa gaya krem/sidebar ZIP #128. */
+body.lc-lock.lc-lock-admin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(640px 420px at 50% 34%,rgba(45,106,79,.5),rgba(45,106,79,0) 65%),radial-gradient(520px 380px at 88% 108%,rgba(201,162,39,.28),rgba(201,162,39,0) 62%),linear-gradient(170deg,#123527,#081d14 74%);color:#f3ead2}
+.lc-lock-admin .lc-lock-card{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.24);box-shadow:0 24px 50px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.28);color:#f3ead2}
+.lc-lock-admin .lc-lock-card h1{color:#ffffff}
+.lc-lock-admin .lc-lock-hint{color:rgba(243,234,210,.85)}
+.lc-lock-admin .lc-lock-form>label{color:rgba(243,234,210,.85)}
+.lc-lock-admin .lc-lock-field{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24)}
+.lc-lock-admin .lc-lock-field input{color:#ffffff}
+.lc-lock-admin .lc-lock-field input::placeholder{color:rgba(243,234,210,.55)}
+.lc-lock-admin .lc-lock-card .captcha-field>label{color:rgba(243,234,210,.85)}
+.lc-lock-admin .lc-lock-card .captcha-field>input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#ffffff}
+.lc-lock-admin .lc-lock-card .captcha-field .hint{color:rgba(243,234,210,.75)}
+.lc-lock-admin .lc-lock-submit{background:linear-gradient(150deg,var(--lc-gold-bright),var(--lc-gold));color:#241a00}
+.lc-lock-admin .lc-lock-copy{color:rgba(243,234,210,.65);padding-bottom:0;margin-top:18px}
+
+/* ZIP #131: kolom Masuk Admin seragam — email, kata sandi, bukti
+   manusia satu warna solid yang sama; cat isi-otomatis Chrome
+   disamakan warnanya, mata menyatu di dalam kolom kata sandi. */
+.lc-lock-admin .lc-lock-field,
+.lc-lock-admin .lc-lock-card .captcha-field>input{background:#2e4f43;border:1.5px solid rgba(255,255,255,.24);border-radius:16px}
+.lc-lock-admin .lc-lock-field{padding-right:4px}
+.lc-lock-admin .lc-lock-eye{background:transparent}
+.lc-lock-admin .lc-lock-eye:hover{background:rgba(255,255,255,.12)}
+.lc-lock-admin .lc-lock-field input:-webkit-autofill,
+.lc-lock-admin .lc-lock-field input:-webkit-autofill:hover,
+.lc-lock-admin .lc-lock-field input:-webkit-autofill:focus,
+.lc-lock-admin .lc-lock-card .captcha-field>input:-webkit-autofill,
+.lc-lock-admin .lc-lock-card .captcha-field>input:-webkit-autofill:hover,
+.lc-lock-admin .lc-lock-card .captcha-field>input:-webkit-autofill:focus{-webkit-text-fill-color:#ffffff;-webkit-box-shadow:0 0 0 1000px #2e4f43 inset;caret-color:#ffffff}
+
+/* ZIP #131: badge DATA DEMO kecil di kartu angka dashboard. */
+.adm-stat-demo{align-self:flex-start;background:#e5a900;border-color:#e5a900;color:#241a00;font-size:9px;padding:2px 8px;margin-bottom:6px}
+
+/* ZIP #131: form Tambah Nomor Darurat memanjang ke bawah di tengah,
+   kolom selaras dashboard (krem, bingkai, fokus hijau). */
+.form-card--darurat{max-width:520px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+.form-card--darurat label{display:flex;flex-direction:column;gap:7px;font-weight:700;color:#22301f}
+.form-card--darurat input,
+.form-card--pengumuman .form-field input[type="text"],
+.form-card--pengumuman .form-field input[type="datetime-local"],
+.form-card--pengumuman .form-field textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #cfc6a8;border-radius:12px;background:#fbf8ef;color:#22301f;font:inherit}
+.form-card--darurat input:focus,
+.form-card--pengumuman .form-field input:focus,
+.form-card--pengumuman .form-field textarea:focus{outline:none;border-color:#2b5a3c;box-shadow:0 0 0 3px rgba(127,214,164,.45)}
+.form-card--darurat .lc-field-wrap{position:relative;display:block}
+.form-card--darurat .lc-field-ikon{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#dc2626;color:#fff;font-weight:800;display:none;place-items:center;font-size:14px;line-height:1}
+.form-card--darurat label.is-invalid input{border-color:#dc2626;padding-right:44px}
+.form-card--darurat label.is-invalid .lc-field-ikon{display:grid}
+@keyframes lc-goyang{0%,100%{transform:none}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
+.form-card--darurat label.lc-goyang{animation:lc-goyang .4s ease}
+
+/* ZIP #131: form Buat Akun Staf kolom berwarna selaras dashboard +
+   kolom kosong bergetar dengan ikon merah. */
+.form-card--staf .form-field{position:relative}
+.form-card--staf .form-field input,
+.form-card--staf .form-field select{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #cfc6a8;border-radius:12px;background:#fbf8ef;color:#22301f;font:inherit}
+.form-card--staf .form-field .pw-wrap>input{padding-right:88px}
+.form-card--staf .form-field input:focus,
+.form-card--staf .form-field select:focus{outline:none;border-color:#2b5a3c;box-shadow:0 0 0 3px rgba(127,214,164,.45)}
+.form-card--staf .lc-field-ikon{position:absolute;right:12px;bottom:14px;width:22px;height:22px;border-radius:50%;background:#dc2626;color:#fff;font-weight:800;display:none;place-items:center;font-size:14px;line-height:1}
+.form-card--staf .form-field:has(.pw-wrap) .lc-field-ikon{right:52px}
+.form-card--staf .form-field.is-invalid input{border-color:#dc2626;padding-right:44px}
+.form-card--staf .form-field.is-invalid .pw-wrap>input{padding-right:88px}
+.form-card--staf .form-field.is-invalid .lc-field-ikon{display:grid}
+.form-card--staf .form-field.lc-goyang{animation:lc-goyang .4s ease}
+
+/* Verifikasi Keamanan captcha bergambar (ZIP #132). */
+.captcha-field{border:1px solid #cfc6a8;border-radius:14px;padding:12px 14px;background:#fff8}
+.captcha-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.captcha-title{font-size:13px;font-weight:700}
+.captcha-ganti{font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid #cfc6a8;background:#fff;cursor:pointer}
+.captcha-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.captcha-img{width:220px;height:auto;border-radius:10px;display:block}
+.captcha-row>input{flex:1;min-width:110px;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #cfc6a8;border-radius:12px;background:#fff;color:#222}
+/* ZIP #133: di halaman gelap (Masuk warga/Admin, Daftar, Lupa Kata
+   Sandi) kartu captcha ikut gelap hijau tua — bukan putih. */
+.lc-lock-card .captcha-field{background:rgba(8,29,20,.45);border-color:rgba(255,255,255,.24);color:#f3ead2}
+.lc-lock-card .captcha-title{color:#f3ead2}
+.lc-lock-card .captcha-ganti{background:rgba(255,255,255,.1);border-color:rgba(232,199,102,.55);color:#f3ead2}
+.lc-lock-card .captcha-row>input{background:rgba(8,29,20,.55);border-color:rgba(255,255,255,.3);color:#fff}
+.lc-lock-card .captcha-row>input::placeholder{color:rgba(243,234,210,.6)}
+.lc-lock-card .captcha-row>input:focus{outline:none;border-color:#7fd6a4;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+/* ============================================================
+   HALAMAN PUBLIK (penyelarasan preview statis, 2026-12-05).
+   Acuan: Lampung_Care-contoh-final.html — sistem view preview
+   (v-permasalahan, v-peta, v-solusi, v-aspirasi, v-cerita,
+   v-tentang). Palet resmi (PALET.md): #263D35 / #E5A900 /
+   #F2CB70 / #F5F2E9. Hanya tampilan: tidak ada perubahan
+   logika, validasi, atau data. Aturan generik di sini dibatasi
+   ke body BUKAN admin (body.lc-admin) supaya tidak bocor ke
+   dasbor admin.
+   ============================================================ */
+
+/* ---- Kepala halaman ala preview (.pg h2 + .lead) ---- */
+body:not(.lc-admin) .page-head h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--teal-dark);
+    letter-spacing: -0.3px;
+}
+
+body:not(.lc-admin) .page-head > p {
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 560px;
+}
+
+/* Garis bawah judul section: EMAS (preview .sec memakai bilah
+   emas), bukan hijau — berlaku untuk semua halaman publik. */
+body:not(.lc-admin) main .section h2::after {
+    background: var(--sand);
+}
+
+/* ---- Pil tagline ala preview (.pill) ---- */
+.lc-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f6e6b0;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+.lc-pill::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sand);
+    flex: none;
+}
+
+/* Judul bagian ala preview (.sec): bilah emas di kiri judul. */
+.sec-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 0 0 12px;
+}
+
+.sec-title::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    background: var(--sand);
+    border-radius: 3px;
+    flex: none;
+}
+
+/* .sec-title memakai bilah kiri (::before) — matikan garis bawah
+   generik .section h2::after supaya tidak ada bilah kedua.
+   (Spesifisitas harus mengalahkan body:not(.lc-admin) main
+   .section h2::after di atas.) */
+body:not(.lc-admin) main .section h2.sec-title::after {
+    display: none;
+}
+
+/* ---- Chip filter status ala preview (.chips/.chip) ---- */
+.filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.filter-chip {
+    display: inline-block;
+    border: 1px solid var(--teal-dark);
+    background: transparent;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    color: var(--teal-dark);
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-chip:hover {
+    background: var(--teal-soft);
+    text-decoration: none;
+}
+
+.filter-chip.on {
+    background: var(--teal-dark);
+    color: #fff;
+}
+
+/* ---- Kartu laporan ala preview (.card) ---- */
+.report-card {
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgb(38 61 53 / 0.08);
+}
+
+.report-card img {
+    aspect-ratio: 16 / 9;
+}
+
+.report-card-body {
+    padding: 14px 16px 16px;
+}
+
+/* Baris meta ala preview (.card small): ikon + teks kecil. */
+.report-meta-line {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.report-meta-line svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+}
+
+.report-meta-line .report-code {
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+/* Footer kartu: badge + dukungan di kiri, tanggal tidak membungkus. */
+.report-card-footer {
+    gap: 10px;
+}
+
+.report-date {
+    white-space: nowrap;
+}
+
+/* Panah lingkaran ala preview (.go) di sudut kartu. */
+.report-go {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--teal-dark);
+    display: grid;
+    place-items: center;
+    color: var(--teal-dark);
+    background: var(--surface);
+    text-decoration: none;
+}
+
+.report-go:hover {
+    background: var(--sand);
+    border-color: var(--sand);
+}
+
+.report-go svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Ruang untuk panah di footer kartu supaya tidak bertumpuk. */
+.report-card-body .report-card-footer {
+    padding-right: 34px;
+}
+
+/* Pil status sedikit lebih ringkas, ala preview (.stt). */
+.badge {
+    padding: 3px 10px;
+    font-size: 12px;
+}
+
+/* ---- Peta: kartu hijau gelap + latar satelit (preview .map) ---- */
+.map-card {
+    background: var(--teal-dark);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgb(38 61 53 / 0.2);
+}
+
+.map-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    color: #fff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.map-card-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.map-card-head h2::after {
+    display: none;
+}
+
+.map-card-head .map-card-count {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sand-soft);
+}
+
+.map-card .map-wrap {
+    background: var(--teal-dark);
+    border: 0;
+    border-radius: 0;
+    min-height: 480px;
+}
+
+/* Ubin gagal dimuat (CDN diblokir di sandbox): tampil hijau gelap
+   ala preview, bukan abu-abu — pin tetap terlihat di atasnya. */
+.map-card .leaflet-container,
+.map-wrap--detail .leaflet-container {
+    background: var(--teal-dark);
+    font-family: var(--font);
+}
+
+.map-card .leaflet-container {
+    min-height: 480px;
+}
+
+/* Legenda: judul dengan bilah emas ala preview (.sec). */
+.map-legend h2::after {
+    display: none;
+}
+
+.map-legend h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-legend h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    background: var(--sand);
+    border-radius: 3px;
+}
+
+/* Daftar "Laporan di wilayah ini" di bawah peta (preview v-peta). */
+.map-reports {
+    margin-top: 28px;
+}
+
+.map-reports .report-grid {
+    margin-top: 4px;
+}
+
+.map-reports-empty {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Pil status kartu wilayah peta: warna mengikuti warna pin marker. */
+.map-report-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--mc, var(--teal-dark));
+    color: var(--mc, var(--teal-dark));
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---- Langkah solusi ala preview (.sl) ---- */
+.steps-preview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.steps-preview .step-preview {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgb(38 61 53 / 0.08);
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.steps-preview .step-preview svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--teal-dark);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.steps-preview .step-preview b {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: var(--teal-dark);
+}
+
+.steps-preview .step-preview p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Kartu solusi: ikon di atas + tanpa garis bawah judul. */
+.solution-card h2::after {
+    display: none;
+}
+
+.solution-icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    margin-bottom: 12px;
+}
+
+.solution-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.solution-link {
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+/* Kartu langkah Tentang: ikon + tanpa garis bawah h3 (h3 memang
+   tidak punya ::after; yang diubah hanya ikon + bayangan). */
+.step-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.step-card .solution-icon {
+    margin-bottom: 10px;
+}
+
+/* ---- Formulir Lapor ala preview (.fm) ---- */
+.form-card--lapor {
+    max-width: 640px;
+}
+
+.form-card--lapor .form-field label {
+    font-size: 15px;
+}
+
+.form-card--lapor .form-field input,
+.form-card--lapor .form-field select,
+.form-card--lapor .form-field textarea {
+    border-color: #cfc6a8;
+    border-radius: 12px;
+}
+
+/* ---- Lacak: kartu sempit + input kode menonjol ---- */
+.form-card--lacak {
+    max-width: 560px;
+}
+
+.form-card--lacak input#kode {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 30px;
+    padding-inline: 18px;
+    text-align: center;
+}
+
+/* Panel notifikasi status (lacak hasil): bilah warna menurut status. */
+.track-notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.track-notice-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+}
+
+.track-notice-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.track-notice p {
+    margin: 0;
+}
+
+.track-notice .track-notice-title {
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--teal-dark);
+}
+
+.track-notice .track-notice-sub {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.track-notice--selesai {
+    border-color: #15803d;
+    background: #dcfce7;
+}
+
+.track-notice--selesai .track-notice-icon {
+    background: #15803d;
+    color: #fff;
+}
+
+.track-notice--ditolak {
+    border-color: var(--ink);
+    background: #f5f2e9;
+}
+
+.track-notice--proses {
+    border-color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.track-notice--proses .track-notice-icon {
+    background: #1d4ed8;
+    color: #fff;
+}
+
+.track-photo {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-top: 12px;
+}
+
+/* ---- Cerita: tautan kosong yang jujur ke laporan selesai ---- */
+.story-empty-link {
+    margin-top: 16px;
+}
+
+/* ---- Responsif halaman publik ---- */
+@media (max-width: 900px) {
+    .steps-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .map-card-head .map-card-count {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    body:not(.lc-admin) .page-head h1 {
+        font-size: 26px;
+    }
+
+    .report-card-body .report-card-footer {
+        flex-wrap: wrap;
+    }
+}
+/* ZIP #79: baris chip laporan baru + tombol bisu/nyala suara
+   notifikasi di dasbor admin. Tombol di LUAR elemen #lc-baru-chip
+   (isinya diganti JS tiap polling) dan di luar toast. Gaya mengikuti
+   chip: kartu putih, aksen hijau hutan; saat Bisu (aria-pressed
+   "false") tampil meredup supaya keadaannya kentara. */
+.lc-baru-row{display:flex;align-items:stretch;gap:10px;margin-bottom:16px}
+.lc-baru-row .lc-baru-chip{flex:1 1 auto;margin-bottom:0}
+.lc-notif-sound-toggle{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid rgba(27,67,50,.16);background:#fff;color:var(--lc-green-deep);font-size:13.5px;font-weight:700;line-height:1.4;cursor:pointer;box-shadow:0 2px 8px rgba(15,46,34,.06)}
+.lc-notif-sound-toggle:hover{background:#f5f2e9}
+.lc-notif-sound-toggle:focus-visible{outline:3px solid var(--lc-green-deep);outline-offset:2px}
+.lc-notif-sound-toggle svg{width:18px;height:18px;flex:none}
+.lc-notif-sound-toggle[aria-pressed="false"]{color:var(--lc-ink-2);background:#f5f2e9}
+@media (max-width:640px){.lc-baru-row{flex-direction:column}.lc-notif-sound-toggle{align-self:flex-start}}
+/* ZIP #125 kualitas teknis terlihat — aksesibilitas dashboard admin
+   + halaman Masuk. Skip link, fokus keyboard terlihat, target
+   sentuh minimal 44px di layar sentuh. */
+.lc-skip{position:absolute;left:12px;top:-60px;z-index:200;background:#1b4332;color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:0 0 12px 12px;text-decoration:none;transition:top .15s ease}
+.lc-skip:focus{top:0;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #b97f06;outline-offset:2px}
+@media (pointer:coarse){
+  .lc-sidebar a,.lc-mobilebar button{min-height:44px;min-width:44px}
+  button,.lc-btn{min-height:44px}
+}

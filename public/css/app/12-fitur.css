@@ -1,0 +1,739 @@
+/* ============================================================
+   FITUR (brief fitur, 2026-12-04): Pantau, Detail, Dukungan,
+   Cerita editorial, filter peta, admin diperluas.
+   Palet resmi (PALET.md): #263D35 / #E5A900 / #F2CB70 / #F5F2E9.
+   ============================================================ */
+
+/* Animasi masuk halus untuk konten halaman. */
+@keyframes lc-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+main .page-head,
+main .section > .container > *:first-child {
+    animation: lc-fade-up 0.35s ease both;
+}
+
+/* Breadcrumb + kicker. */
+.breadcrumb {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.breadcrumb a {
+    color: var(--teal-dark);
+    font-weight: 600;
+}
+
+.kicker {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sand-deep);
+}
+
+/* Tombol bahaya (tolak / hapus) + flash sukses. */
+.btn-danger {
+    background: #b3261e;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #8f1d17;
+    color: #fff;
+}
+
+.flash-ok {
+    background: var(--sand-soft);
+    border-color: var(--sand);
+    color: var(--sand-deep);
+}
+
+/* Nama merek di footer gelap: teks putih + tagline emas muda
+   (sebelumnya --ink gelap di atas latar gelap, kontras rendah). */
+.site-footer .brand-name {
+    color: var(--surface);
+}
+
+.site-footer .brand-tagline {
+    color: var(--sand-soft);
+}
+
+/* ---- Detail Permasalahan ---- */
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    color: var(--muted);
+}
+
+.detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+.detail-photo {
+    margin: 0 0 24px;
+}
+
+.detail-photo img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.detail-photo figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.detail-block {
+    margin-bottom: 28px;
+}
+
+.detail-block h2 {
+    font-size: 20px;
+}
+
+.detail-block--penting {
+    background: var(--sand-soft);
+    border-left: 4px solid var(--sand);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px;
+}
+
+.detail-block--side {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.map-wrap--detail #detail-map {
+    height: 320px;
+    border-radius: var(--radius);
+}
+
+/* Urgensi: rendah = hijau lembut, sedang = emas, tinggi = merah. */
+.chip--urgency-rendah {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.chip--urgency-sedang {
+    background: var(--sand-soft);
+    color: var(--sand-deep);
+}
+
+.chip--urgency-tinggi {
+    background: #fee2e2;
+    color: #b3261e;
+}
+
+/* Kotak dukungan aspirasi. */
+.support-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--sand);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.support-count {
+    margin: 0;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.support-count strong {
+    font-size: 36px;
+    color: var(--teal-dark);
+    line-height: 1;
+}
+
+.support-text {
+    margin: 8px 0 16px;
+}
+
+.btn-support {
+    width: 100%;
+    background: var(--sand);
+    color: var(--teal-dark);
+}
+
+.btn-support:hover {
+    filter: brightness(0.93);
+    color: var(--teal-dark);
+}
+
+.btn-support--done {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    cursor: default;
+}
+
+.btn-support--done:hover {
+    filter: none;
+    transform: none;
+}
+
+/* Daftar mini (dukungan terbanyak / juga didukung). */
+.mini-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mini-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mini-list a {
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mini-list a:hover {
+    text-decoration: underline;
+}
+
+.mini-list span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Tahapan di sidebar detail: susun vertikal. */
+.track-stages--side {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.track-stages--side .track-stage {
+    width: 100%;
+}
+
+/* Jumlah dukungan di kartu laporan. */
+.report-supports {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* ---- Dashboard Pantau ---- */
+.pantau-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.pantau-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pantau-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sand);
+}
+
+.pantau-card-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--teal-dark);
+    color: #fff;
+}
+
+.pantau-card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.pantau-card-icon--gold {
+    background: var(--sand);
+    color: var(--teal-dark);
+}
+
+.pantau-card-icon--ok {
+    background: #15803d;
+}
+
+.pantau-card-icon--warn {
+    background: #b45309;
+}
+
+.pantau-card-number {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--teal-dark);
+}
+
+.pantau-card-label {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.pantau-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* min-width: 0 pada anak grid supaya isi panel (grafik, daftar
+   peringkat) tidak bisa memaksa kolom grid melebar melewati
+   viewport di HP. */
+.pantau-grid > *,
+.pantau-cards > * {
+    min-width: 0;
+}
+
+.pantau-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    overflow-wrap: break-word;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pantau-panel:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sand);
+}
+
+.pantau-panel--lebar {
+    grid-column: 1 / -1;
+}
+
+.pantau-callout {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    background: var(--sand-soft);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+}
+
+/* Grafik batang SVG buatan sendiri (tanpa library). Lebar 100% +
+   viewBox membuat grafik RESPONSIF PENUH: di HP 360px grafik
+   mengecil mengikuti panel, bukan memaksa lebar minimum sehingga
+   panel dan kartu di bawahnya meluber melewati viewport (temuan
+   verifikasi: min-width 560px lama membuat .pantau-grid melebar). */
+.chart-wrap {
+    overflow-x: auto;
+}
+
+.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-axis {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+.chart-bar {
+    cursor: pointer;
+}
+
+.chart-bar rect {
+    fill: var(--teal-dark);
+    transition: fill 0.15s ease;
+}
+
+.chart-bar:hover rect,
+.chart-bar:focus-visible rect,
+.chart-bar--active rect {
+    fill: var(--sand);
+}
+
+.chart-bar:focus-visible {
+    outline: 3px solid var(--sand);
+    outline-offset: 2px;
+}
+
+.chart-value {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--ink);
+}
+
+.chart-label {
+    font-size: 11px;
+    fill: var(--muted);
+}
+
+.chart-detail {
+    margin: 12px 0 0;
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+/* Daftar peringkat (per kecamatan / per kategori). */
+.rank-list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rank-list li {
+    display: grid;
+    /* Kolom nama boleh mengecil sampai 0 (teks membungkus) supaya
+       baris peringkat selalu muat di panel HP 360px. */
+    grid-template-columns: minmax(0, 1fr) minmax(60px, 2fr) 32px;
+    gap: 12px;
+    align-items: center;
+}
+
+.rank-name {
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.rank-bar {
+    height: 10px;
+    background: var(--bg);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.rank-bar span {
+    display: block;
+    height: 100%;
+    background: var(--sand);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+.rank-num {
+    text-align: right;
+    font-weight: 800;
+    color: var(--teal-dark);
+}
+
+/* ---- Cerita Masyarakat (editorial) ---- */
+.story-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 28px;
+    transition: box-shadow 0.18s ease;
+}
+
+.story-feature:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.story-feature-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+}
+
+.story-feature-body {
+    padding: 28px 28px 28px 0;
+}
+
+.story-kicker {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sand-deep);
+}
+
+.story-feature-body h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.story-text p {
+    margin: 0 0 14px;
+}
+
+.story-text--dropcap > p:first-child::first-letter {
+    float: left;
+    font-size: 52px;
+    line-height: 0.85;
+    font-weight: 800;
+    color: var(--sand);
+    padding-right: 8px;
+    padding-top: 4px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.story-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.story-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sand);
+}
+
+.story-card > img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.story-card-body {
+    padding: 20px;
+}
+
+.story-card-body h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.story-more summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 10px;
+}
+
+/* ---- Filter peta + loading ---- */
+.map-filters {
+    margin-bottom: 12px;
+}
+
+.map-count {
+    margin: 0 0 12px;
+    font-weight: 600;
+    color: var(--teal-dark);
+}
+
+.map-wrap {
+    position: relative;
+}
+
+.map-loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgb(245 242 233 / 0.75);
+    font-weight: 600;
+    color: var(--teal-dark);
+    z-index: 500;
+    border-radius: var(--radius);
+}
+
+.map-loading.is-visible {
+    display: flex;
+}
+
+.spinner {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--sand-soft);
+    border-top-color: var(--sand);
+    animation: lc-spin 0.8s linear infinite;
+}
+
+@keyframes lc-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---- Admin diperluas ---- */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 24px;
+}
+
+.admin-stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+}
+
+.admin-stat dt {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.admin-stat dd {
+    margin: 2px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--teal-dark);
+}
+
+/* Kolom aksi tabel admin: tombol boleh membungkus ke baris berikut
+   (sebelumnya white-space: nowrap memaksa kolom selebar tiga tombol
+   sebaris — salah satu penyebab scroll horizontal tabel di 1280px).
+   Form inline dijadikan display: contents supaya tombol-tombolnya
+   langsung menjadi item flex dan membungkus dengan rapi. */
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.admin-actions .inline-form {
+    display: contents;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.admin-edit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.admin-edit-grid .form-card {
+    max-width: none;
+}
+
+.admin-photo-preview {
+    width: 100%;
+    max-width: 420px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+}
+
+/* ZIP #134 — checkbox Aktif di Buat Pengumuman (laporan user 11 Des
+   07:33: "kotak panjang menutupi tulisan"). Akar: aturan umum
+   .form-field input (05-konten.css: width:100%; min-height:48px;
+   padding; border; background) merembes ke checkbox — yang menahan
+   lebar hanya `width:auto` di sini, itu pun sama-spesifik dan hanya
+   menang karena urutan bundle, sementara tinggi/padding/border/latar
+   gaya kolom-teks tetap menempel sehingga kotaknya membesar dan
+   menutupi label (tergantung browser). Reset TOTAL dengan selektor
+   yang LEBIH spesifik (input[type="checkbox"]) supaya menang apa pun
+   urutan bundle-nya. Berlaku juga untuk checkbox "Terbitkan
+   sekarang" di form Cerita (class yang sama). */
+.form-field--check {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-field--check input[type="checkbox"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    margin: 2px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    accent-color: #2b5a3c;
+    cursor: pointer;
+}
+
+.form-field--check label {
+    flex: 1;
+    cursor: pointer;
+}
+
+/* ---- Responsif komponen fitur ---- */
+@media (max-width: 900px) {
+    .detail-grid,
+    .pantau-grid,
+    .admin-edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pantau-cards,
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .story-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .story-feature-photo {
+        min-height: 220px;
+        max-height: 300px;
+    }
+
+    .story-feature-body {
+        padding: 0 20px 24px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+}

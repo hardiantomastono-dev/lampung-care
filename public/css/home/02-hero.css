@@ -1,0 +1,186 @@
+/* ==========================================================================
+   HERO r15 — KEMBALI KE REFERENSI USER (desain r12 persis, 2026-12-05).
+   Membatalkan TOTAL hero editorial r14 (dua kolom, foto berbingkai,
+   background krem polos). Foto sebagai background hero + wash krem
+   #FBF7EC hampir opak di kiri (teks di atas krem bersih) memudar
+   ke 0 di kanan supaya menara vivid; badge pill kuning pucat;
+   headline HURUF BESAR tebal hijau gelap; deskripsi tebal gelap;
+   tombol emas + putih. Foto kiriman user: HP = potret, desktop =
+   lanskap (SOURCES.md §8). Carousel BELUM diimplementasikan.
+   ========================================================================== */
+.lc-hero {
+    position: relative;
+    overflow: hidden;
+    background: #fbf7ec;
+    /* r16: NETRALKAN kebocoran .lc-hero ADMIN (app/13-admin.css —
+       hero dasbor memakai nama kelas YANG SAMA): padding 28px 30px
+       24px + margin-bottom 18px + radius 30px + bayangan + border
+       admin ikut menempel di hero beranda dan mengacaukan tinggi
+       hero (margin 18px itu yang membuat overlap statistik hanya
+       -6px, bukan -26px). File admin DILARANG disentuh — netralkan
+       dari sisi beranda (home.css dimuat sesudah app.css).
+       Perbaikan akar (ganti nama kelas hero admin) dicatat untuk
+       koordinator. display:block desktop; flex HP tetap dari
+       06-responsif.css (dimuat sesudah file ini). */
+    display: block;
+    padding: 0;
+    margin-bottom: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: inherit;
+}
+
+/* Foto background: memenuhi hero (object-fit cover). Desktop:
+   lebar dengan pohonnya (posisi 50%). */
+.lc-hero-bg {
+    position: absolute;
+    inset: 0;
+}
+
+.lc-hero-bg picture,
+.lc-hero-bg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lc-hero-bg img {
+    object-fit: cover;
+    object-position: 50% 15%;
+}
+
+/* Wash krem: hampir opak di kiri, memudar ke 0 di kanan. */
+.lc-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #fbf7ec 0%, rgb(251 247 236 / 0.97) 30%, rgb(251 247 236 / 0.65) 45%, rgb(251 247 236 / 0.15) 62%, rgb(251 247 236 / 0) 78%);
+}
+
+/* Teks script "Lampung Lebih Baik" (preview .tag): di kanan atas
+   foto hero, miring -12deg, hijau gelap, di atas foto (z-index 1).
+   Disembunyikan di HP (lihat 06-responsif.css) seperti preview. */
+.lc-hero-script {
+    position: absolute;
+    right: 100px;
+    top: 20px;
+    z-index: 1;
+    width: 130px;
+    margin: 0;
+    font-family: cursive;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.1;
+    color: #263d35;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.lc-hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+/* Badge pill kuning pucat. */
+.lc-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 9px 16px;
+    background: #f0e0b0;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #263d35;
+}
+
+.lc-hero-badge-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: #e5a900;
+    border-radius: 50%;
+}
+
+/* Headline HURUF BESAR (ditulis besar di HTML), tebal, hijau
+   gelap; baris "UNTUK PERUBAHAN." emas. */
+.lc-hero h1 {
+    margin: 0 0 18px;
+    max-width: 640px;
+    font-size: clamp(38px, 4vw, 54px);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #263d35;
+}
+
+.lc-hero h1 .accent {
+    color: #e5a900;
+}
+
+/* Deskripsi tebal dan gelap. */
+.lc-hero-lead {
+    margin: 0 0 28px;
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #1e2e26;
+}
+
+.lc-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    /* r16: margin-top 0 — admin .lc-hero-actions (13-admin.css)
+       menambah margin-top 20px yang bocor ke beranda. */
+    margin-top: 0;
+}
+
+.lc-hero-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 50px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.lc-hero-actions .btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* "Sampaikan Aspirasi": emas, teks hijau gelap. */
+.lc-hero-actions .btn-accent {
+    background: #e5a900;
+    border: 1px solid #e5a900;
+    color: #263d35;
+    box-shadow: 0 2px 10px rgb(229 169 0 / 0.3);
+}
+
+/* "Jelajahi Permasalahan": putih, border hijau gelap. */
+.lc-hero-actions .btn-hero-white {
+    background: #fff;
+    border: 1.5px solid #263d35;
+    color: #263d35;
+}
+
+/* Tablet (<=1180px): ruang hero sedikit diperkecil. */
+@media (max-width: 1180px) {
+    .lc-hero-inner {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    .lc-hero h1 {
+        font-size: clamp(34px, 4.4vw, 46px);
+    }
+}
+

@@ -1,0 +1,78 @@
+/* --- Penjelasan keamanan visual (ZIP #127). ------------------------------ */
+/* Bagian "Bagaimana Data Anda Dijaga" di halaman /bantuan: diagram alir
+   kata sandi -> hash + kartu langkah bernomor, bahasa manusia.
+   Warna mengikuti Lampung Care (hijau --g / emas --y), gaya kartu sama
+   dengan panduan cara melapor (06-panduan.css). Tanpa inline style/script
+   (CSP aman); animasi ringan dimatikan untuk prefers-reduced-motion. */
+.amansec{padding:30px 100px 6px;scroll-margin-top:80px}
+.amansec .lead2{font-size:13px;color:#5c6a60;margin-top:4px;max-width:640px}
+.aman-kepala{display:flex;gap:18px;align-items:center}
+.aman-maskot{width:92px;height:92px;flex:none}
+.aman-alir{list-style:none;display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:18px}
+.aman-alir li{display:flex;align-items:center;gap:10px}
+.aman-kotak{background:var(--w);border:2px solid #cfe0d2;border-radius:14px;box-shadow:0 4px 16px rgba(31,61,43,.07);padding:14px 16px;max-width:230px}
+.aman-kotak b{display:block;font-size:13.5px;font-weight:800;color:var(--g);margin-bottom:4px}
+.aman-kotak span{font-size:12.5px;color:#274435;line-height:1.55}
+.aman-kotak-utama{background:var(--g);border-color:var(--g)}
+.aman-kotak-utama b{color:var(--y)}
+.aman-kotak-utama span{color:#eef3ea}
+.aman-panah{font-size:20px;font-weight:800;color:var(--g2);flex:none}
+.aman-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.aman-step{position:relative;background:var(--w);border-radius:14px;box-shadow:0 4px 16px rgba(31,61,43,.07);padding:18px 16px 16px;animation:aman-naik .5s ease both}
+.aman-step:nth-child(2){animation-delay:.06s}
+.aman-step:nth-child(3){animation-delay:.12s}
+.aman-step:nth-child(4){animation-delay:.18s}
+.aman-step:nth-child(5){animation-delay:.24s}
+.aman-step:nth-child(6){animation-delay:.3s}
+@keyframes aman-naik{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.aman-nomor{position:absolute;top:12px;right:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);color:#2a2000;font-size:13px;font-weight:800}
+.aman-illus{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e7f0e8;color:var(--g);margin-bottom:12px}
+.aman-illus svg{width:34px;height:34px}
+.aman-step h3{font-size:15px;font-weight:800;color:var(--g);margin-bottom:6px}
+.aman-step p{font-size:12.5px;color:#274435;line-height:1.6}
+.aman-catatan{font-size:12.5px;color:#5c6a60;margin-top:14px;max-width:760px;line-height:1.6}
+
+html[data-theme="dark"] .aman-step,html[data-theme="dark"] .aman-kotak{background:#1b261f}
+html[data-theme="dark"] .aman-kotak{border-color:#2c4234}
+html[data-theme="dark"] .aman-kotak-utama{background:#14231a;border-color:#2c4234}
+html[data-theme="dark"] .aman-step h3,html[data-theme="dark"] .aman-kotak b{color:#e9eee4}
+html[data-theme="dark"] .aman-kotak-utama b{color:var(--y)}
+html[data-theme="dark"] .aman-step p,html[data-theme="dark"] .aman-kotak span{color:#c9d4c9}
+html[data-theme="dark"] .aman-kotak-utama span{color:#eef3ea}
+html[data-theme="dark"] .aman-illus{background:#26392c;color:#f4b41a}
+html[data-theme="dark"] .amansec .lead2,html[data-theme="dark"] .aman-catatan{color:#a9b8a9}
+html[data-theme="dark"] .aman-panah{color:#f4b41a}
+
+@media (prefers-reduced-motion: reduce){
+  .aman-step{animation:none}
+}
+@media (max-width:1100px){
+  .aman-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .amansec{padding:24px 16px 2px}
+}
+@media (max-width:560px){
+  .aman-grid{grid-template-columns:1fr}
+  .aman-kepala{align-items:flex-start}
+  .aman-maskot{width:64px;height:64px}
+  .aman-alir{flex-direction:column}
+  .aman-alir li{flex-direction:column;align-items:flex-start}
+  .aman-panah{transform:rotate(90deg)}
+  .aman-kotak{max-width:none;width:100%}
+}
+
+/* ZIP #129 — Bantuan rapi: 5 langkah 3 atas + 2 bawah; bagian keamanan
+   maskot lebih besar, judul/subjudul sejajar, kartu alur lebih lega. */
+.panduansec,.amansec{padding-inline:0}
+.panduan-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+.aman-kepala{gap:24px}
+.aman-maskot{width:140px;height:140px}
+.amansec .lead2,.panduansec .lead2{font-size:14.5px;line-height:1.65;max-width:760px}
+.aman-alir{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.aman-alir li{align-items:stretch}
+.aman-kotak{max-width:none;width:100%;height:100%;padding:18px}
+.aman-panah{align-self:center}
+.aman-grid{gap:20px}
+@media(max-width:1100px){.panduan-grid{grid-template-columns:repeat(2,1fr)}.aman-alir{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.panduan-grid{grid-template-columns:1fr}.aman-alir{grid-template-columns:1fr}.aman-maskot{width:96px;height:96px}}

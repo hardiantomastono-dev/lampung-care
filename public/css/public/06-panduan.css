@@ -1,0 +1,33 @@
+/* --- Panduan cara melapor bergambar (ZIP #78). --------------------------- */
+/* Empat langkah dengan ilustrasi SVG inline (ikon sprite layout +
+   gambar kode QR sederhana) di halaman /bantuan, ditaut dari form Lapor. */
+.panduansec{padding:30px 100px 6px;scroll-margin-top:80px}
+.panduansec .lead2{font-size:13px;color:#5c6a60;margin-top:4px;max-width:640px}
+.panduan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.panduan-step{position:relative;background:var(--w);border-radius:14px;box-shadow:0 4px 16px rgba(31,61,43,.07);padding:18px 16px 16px}
+.panduan-nomor{position:absolute;top:12px;right:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--y);color:#2a2000;font-size:13px;font-weight:800}
+.panduan-illus{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e7f0e8;color:var(--g);margin-bottom:12px}
+.panduan-illus svg{width:34px;height:34px}
+.panduan-qr rect{fill:currentColor;stroke:none}
+.panduan-step h3{font-size:15px;font-weight:800;color:var(--g);margin-bottom:6px}
+.panduan-step p{font-size:12.5px;color:#274435;line-height:1.6}
+.panduan-catatan{font-size:12.5px;color:#5c6a60;margin-top:14px}
+.panduan-link{font-size:13px;color:#5c6a60;margin:6px 0 24px;line-height:1.55}
+.panduan-link a{color:var(--g2);font-weight:700;text-decoration:underline}
+
+html[data-theme="dark"] .panduan-step{background:#1b261f}
+html[data-theme="dark"] .panduan-step h3{color:#e9eee4}
+html[data-theme="dark"] .panduan-step p{color:#c9d4c9}
+html[data-theme="dark"] .panduan-illus{background:#26392c;color:#f4b41a}
+html[data-theme="dark"] .panduansec .lead2,html[data-theme="dark"] .panduan-catatan,html[data-theme="dark"] .panduan-link{color:#a9b8a9}
+html[data-theme="dark"] .panduan-link a{color:#f4b41a}
+
+@media (max-width:1100px){
+  .panduan-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .panduansec{padding:24px 16px 2px}
+}
+@media (max-width:560px){
+  .panduan-grid{grid-template-columns:1fr}
+}

@@ -1,0 +1,58 @@
+/* Font SELF-HOSTED (temuan keamanan 2026-12-07): Playfair Display +
+   Poppins dulu dimuat dari Google Fonts (fonts.googleapis.com /
+   fonts.gstatic.com) — kini file woff2-nya disimpan di public/fonts/
+   dan dimuat dari server sendiri, tanpa ketergantungan pihak ketiga.
+   Lisensi: SIL Open Font License (bebas dipakai). Subset latin saja
+   (cukup untuk Bahasa Indonesia). Pola sama seperti font self-hosted
+   di public/css/app/01-base.css (Plus Jakarta Sans, Fraunces).
+   Playfair normal adalah font VARIABEL (sumbu wght) — satu file
+   melayani 600–700; Playfair italic 600 + tiap bobot Poppins statis. */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url("../fonts/playfair-display.woff2") format("woff2");
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Playfair Display';
+    src: url("../fonts/playfair-display-600-italic.woff2") format("woff2");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url("../fonts/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url("../fonts/poppins-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url("../fonts/poppins-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url("../fonts/poppins-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    src: url("../fonts/poppins-800.woff2") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}

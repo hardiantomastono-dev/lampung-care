@@ -1,0 +1,14 @@
+/* --- Pengumuman di beranda (ZIP #76). ---------------------------------- */
+/* Gaya mengikuti seksi Cerita Sukses (.sukses/.suk di 02-laravel.css):
+   padding dan judul yang sama, kartu putih dengan isi di-escape. */
+.pengumuman{padding:30px 100px 6px}
+.pengumuman .lead2{font-size:13px;color:#5c6a60;margin-top:4px;max-width:640px}
+.pengumuman-list{display:grid;grid-template-columns:1fr;gap:16px;margin:14px auto 0;max-width:760px}
+.pengumuman-item{background:#fff;border-radius:14px;box-shadow:0 6px 20px #0001;padding:13px 15px 15px}
+.pengumuman-item b{font-size:14.5px;display:block}
+.pengumuman-item small{display:block;font-size:11px;color:#667;margin-top:3px}
+.pengumuman-item p{font-size:12.5px;color:#274435;line-height:1.5;margin-top:10px}
+
+@media (max-width:900px){
+  .pengumuman{padding:24px 16px 2px}
+}

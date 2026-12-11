@@ -1,0 +1,390 @@
+/* Perbaikan akhir r2-final (desktop ≥1024px, verifikasi di 1280w):
+   1. JUDUL KARTU: container 1180 → 1240px + duo 1.15:1 → 1:1
+      (peta praktis tetap selebar semula, ~590px; kolom laporan
+      melebar 517 → 590px — rasio 1:1 juga lebih dekat ke referensi
+      laptop ~1.04:1) supaya judul kartu muat utuh 2 baris.
+   2. HERO: dipadatkan menuju ~270px referensi — padding hero
+      24 → 16px, tombol 44 → 40px, lead lebih rapat. Hasil ukur
+      ~313px (lihat laporan): sisa selisih ~40px TIDAK dikejar
+      karena butuh headline ≤30px / lead 2 baris yang mengorbankan
+      keterbacaan dan kesetiaan ke referensi (headline referensi
+      ~40px di 1600w ≈ 32–35px di 1280w; lead referensi 3 baris). */
+@media (min-width: 1024px) {
+    :root {
+        --container: 1240px;
+    }
+}
+
+/* Tombol cari bundar HP (referensi HP): lingkaran putih + ikon cari.
+   Tersembunyi di desktop; tampil berdampingan dengan hamburger
+   bundar di ≤1180px. */
+.nav-search-btn {
+    display: none;
+}
+
+/* Bottom navigation HP (referensi mobile-bottom-nav): bar putih membulat
+   tetap di bawah layar. Default (desktop) SEMBUNYI TOTAL — navigasi
+   desktop tetap top navbar. Tampil hanya di layar kecil, breakpoint yang
+   sama dengan hamburger (1180px). */
+.bottom-nav {
+    display: none;
+}
+
+@media (max-width: 1180px) {
+    /* Header HP (r2, referensi HP): DUA TOMBOL BUNDAR di kanan atas —
+       cari (lingkaran putih) + hamburger (lingkaran hijau gelap),
+       bukan lagi pill "Menu" berteks. */
+    .site-header .container {
+        flex-wrap: wrap;
+    }
+
+    .nav-search-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+        text-decoration: none;
+    }
+
+    .nav-search-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .site-header.has-js .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--teal-dark);
+        color: var(--surface);
+    }
+
+    .site-header.has-js .nav-toggle span {
+        display: none;
+    }
+
+    .site-header.has-js .nav-toggle:hover {
+        background: var(--teal-dark);
+        filter: brightness(0.85);
+    }
+
+    .bottom-nav {
+        display: flex;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        /* 10px di atas tepi + ruang notch (safe-area) di HP berponi. */
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 60;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgb(38 61 53 / 0.18);
+        padding: 6px 4px;
+    }
+
+    .bottom-nav a {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 2px 4px;
+        border-radius: 14px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .bottom-nav a svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    /* Item aktif: hijau gelap + label tebal + GARIS EMAS lurus
+       selebar label (r10: 56px × 3px — r2 44px × 2px dinilai user
+       "kurang", terlalu pendek/tipis; kini selebar label "Beranda",
+       emas vivid, seperti referensi video). */
+    .bottom-nav a.active {
+        color: var(--teal-dark);
+        font-weight: 800;
+    }
+
+    .bottom-nav a.active::after {
+        content: "";
+        width: 56px;
+        height: 3px;
+        border-radius: 0;
+        background: var(--sand);
+    }
+}
+
+/* Hamburger mulai 1180px (bukan 960px): 5 menu + 2 tombol tidak muat
+   satu baris di bawah lebar itu. Aturan nav-nya sama dengan blok 960px;
+   tanpa flex-wrap di .container, .site-nav yang flex-basis:100% tidak
+   turun ke baris baru dan malah meluber ke kanan (bug: menu HP tidak
+   tampil). */
+@media (max-width: 1180px) {
+    .site-header .container {
+        flex-wrap: wrap;
+    }
+
+    .site-header.has-js .nav-toggle {
+        display: inline-flex;
+    }
+
+    .site-header.has-js .site-nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-left: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+    }
+
+    .site-header.has-js.nav-open .site-nav {
+        display: flex;
+    }
+
+    .site-header.has-js .nav-links {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .site-header.has-js .nav-links a {
+        padding: 10px 12px;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 12px;
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-actions .btn {
+        justify-content: center;
+    }
+
+    /* Kotak cari memenuhi lebar menu susun vertikal. */
+    .nav-search-form {
+        width: 100%;
+    }
+
+    .nav-search-form input {
+        flex: 1;
+        width: auto;
+    }
+
+    /* Di menu susun vertikal, garis emas aktif selebar label saja. */
+    .site-header.has-js .nav-links a.active::after {
+        left: 12px;
+        right: auto;
+        width: 44px;
+    }
+}
+
+@media (max-width: 960px) {
+    .site-header.has-js .nav-toggle {
+        display: inline-flex;
+    }
+
+    .site-header.has-js .site-nav {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-left: 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+    }
+
+    .site-header.has-js.nav-open .site-nav {
+        display: flex;
+    }
+
+    .site-header.has-js .nav-links {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .site-header.has-js .nav-links a {
+        padding: 10px 12px;
+    }
+
+    .nav-actions {
+        flex-direction: column;
+        align-items: stretch;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 12px;
+        margin-top: 8px;
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-actions .btn {
+        justify-content: center;
+    }
+
+    .steps-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .solution-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none;
+        animation: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    .report-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Header HP TRANSPARAN di atas foto hero (r4, referensi HP):
+       logo + tombol cari + hamburger melayang di atas langit/foto,
+       bukan di atas latar krem solid. Hanya beranda (body.page-home)
+       — halaman lain tetap sticky krem. Header jadi absolute (tidak
+       lagi sticky di beranda HP; navigasi HP tetap via bottom nav),
+       hero diberi padding atas setinggi header supaya badge tidak
+       tertutup header. Blur + garis bawah dimatikan supaya foto
+       di belakang header tidak berkabut. */
+    body.page-home .site-header {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: transparent;
+        border-bottom: 0;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    body.page-home .site-header.nav-open {
+        background: rgb(247 243 232 / 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }/* Hero HP (referensi HP): foto latar penuh, teks di atas gradasi
+       krem dari ATAS; tulisan script disembunyikan (referensi HP
+       tanpa script); dot carousel tetap di kanan bawah foto. *//* Hero HP (r5 — BLOKER: teks hero selebar ~95% menutupi badan
+       menara; spire + pilar putih di foto v3 ada di ~40% lebar foto,
+       sehingga dengan object-position 46% (r4) mereka jatuh di ~25%
+       layar — TEPAT di belakang teks. Keseimbangan seperti referensi
+       HP: kolom teks (badge + headline + deskripsi) HANYA di kiri
+       (~60% lebar), gradien TERANG yang cukup kuat di belakang area
+       teks itu supaya semua baris terbaca, memudar ke transparan
+       penuh di 68% supaya spire + pilar putih di kanan tampil VIVID.
+       Teks terbaca DAN menara kelihatan penuh — keduanya. *//* Lead HP (referensi HP): kolom teks ~60% lebar (r5) — maks
+       214px supaya ujung barisnya tidak menumpang di atas spire +
+       pilar putih menara di kanan; 4-6 baris, versi pendek — tetap
+       di atas wash krem, foto kanan tetap hidup. *//* CACAT MOBILE r1 (2026-12-04): pita hijau/emas kiri selebar 56px
+       menutupi huruf pertama teks hero ("SUARA" kehilangan S, "Setiap"
+       jadi "etiap") — teks gelap di atas pita hijau gelap tidak
+       terbaca. Di layar kecil hiasan kiri DISEMBUNYIKAN; hiasan pojok
+       kanan-bawah tetap ada. Desktop TIDAK berubah. *//* Ornamen hero HP (r4, referensi HP): sapuan emas pojok
+       kanan-atas (di atas langit, di bawah tombol header) +
+       daun pojok kiri-bawah (di bawah tombol, tidak menutupi
+       teks). Rumpun daun kiri-atas tetap disembunyikan di HP
+       (ruang kiri-atas dipakai logo + badge). *//* Statistik HP (r2, referensi HP): 4 kartu TERPISAH dalam SATU
+       BARIS (4 kolom kecil: ikon atas, angka, label) — bukan lagi
+       2 kolom × 2 baris. Label kecil tapi tetap terbaca. *//* Ikon statistik HP (r4, referensi HP — BERBEDA dari desktop):
+       kolom 2 = segitiga KUNING solid + "!" putih (tanpa
+       lingkaran), kolom 4 = lingkaran KUNING + centang putih,
+       kolom 3 = pin solid hijau (tanpa lingkaran, seperti
+       desktop). *//* Tren % TIDAK ada di kartu statistik referensi HP (hanya di
+       bar desktop) — disembunyikan di HP supaya kartu sama persis
+       dengan referensi (ikon + angka + label saja). *//* Pill "Data simulasi" di HP (r3): TIDAK lagi menempel di atas
+       bar — di HP pill itu menumpang di atas kartu statistik ke-4.
+       Dipindah ke BAWAH bar (in-flow, rata kanan) supaya tidak
+       menutupi kartu apa pun. *//* Laporan Terbaru HP (r2, referensi HP): BARIS HORIZONTAL — foto
+       kiri, judul + lokasi tengah, BADGE DI KANAN (tengah vertikal,
+       pill emas/biru) seperti referensi. *//* Popup HP (r2, referensi HP): JAUH lebih ringkas supaya muat
+       utuh di dalam peta 250px — foto 72px, judul 2 baris, lokasi
+       1 baris, deskripsi maks 2 baris.
+       r2-final: lebar 220 → 232px + lokasi boleh membungkus 2 baris
+       (dulu nowrap → "Purbolinggo, Tegal G…" terpotong di HP juga);
+       tinggi popup tetap muat di peta 250px. *//* Generasi Muda HP: satu kolom; foto pelajar di bawah
+       teks/langkah (referensi HP: foto tampil penuh di bawah);
+       3 langkah tetap berjajar kecil. */
+
+    .page-head h1 {
+        font-size: 26px;
+    }
+
+    .site-header .container {
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .detail-list {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .detail-list dd {
+        margin-bottom: 10px;
+    }
+
+    .form-card {
+        padding: 16px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+

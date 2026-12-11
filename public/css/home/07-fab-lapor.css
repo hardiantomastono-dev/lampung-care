@@ -1,0 +1,94 @@
+.lc-fab-lapor {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 56px;
+    padding: 0 20px 0 17px;
+    border-radius: 999px;
+    background: #e5a900;
+    color: #263d35;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgb(38 61 53 / 0.35), 0 2px 6px rgb(38 61 53 / 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.lc-fab-lapor svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+}
+
+.lc-fab-lapor:hover,
+.lc-fab-lapor:focus-visible {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgb(38 61 53 / 0.4), 0 2px 6px rgb(38 61 53 / 0.2);
+}
+
+.lc-fab-lapor:focus-visible {
+    outline: 3px solid #263d35;
+    outline-offset: 2px;
+}
+
+.lc-fab-lapor:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 1180px) {
+    .lc-fab-lapor {
+        right: 16px;
+        /* Di atas bottom nav HP (tinggi ±65px + bottom 10px). */
+        bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+        /* HP: BULAT 56px ikon saja (bukan pil berteks) — pil 112px
+           menutupi angka+label kartu statistik ke-4 di viewport awal
+           (diukur: stats y 602–723, nav y 724–790, tanpa celah);
+           lingkaran 56px menutupi paling sedikit. Teks "Lapor"
+           tetap ada di aria-label. */
+        width: 56px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .lc-fab-lapor span {
+        display: none;
+    }
+}
+
+/* r11: "Laporan Terbaru" desktop GA RAPIH (user: "ga rapih ini") —
+   DIAGNOSA (diukur di 1280px): grid 7fr/5fr → kolom kanan 447px,
+   kartu hanya 138px, pill "Menunggu Verifikasi" (142px) LEBIH LEBAR
+   dari kartu → terpotong jadi "Menunggu Verifikas" oleh
+   overflow:hidden kartu; judul 3 baris + meta membungkus berantakan.
+   Judul sendiri TIDAK terpotong oleh CSS (tidak ada ancestor
+   overflow:hidden) — kesan terjepit karena head hanya 35px, tidak
+   sejajar bar header peta (56px). PERBAIKAN (desktop saja):
+   grid 1fr/1fr → kartu ±168px (pill muat utuh); head 56px rata
+   tengah sejajar header peta; ikon meta rata atas supaya teks
+   lokasi yang membungkus tidak menggantung di tengah. */
+@media (min-width: 1181px) {
+    .lc-duo-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .lc-latest-head {
+        min-height: 56px;
+        align-items: center;
+    }
+
+    .lc-latest-meta span {
+        align-items: flex-start;
+    }
+
+    .lc-latest-meta svg {
+        margin-top: 1px;
+    }
+}
+
+

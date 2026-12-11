@@ -1,0 +1,13 @@
+/* ZIP #79: baris chip laporan baru + tombol bisu/nyala suara
+   notifikasi di dasbor admin. Tombol di LUAR elemen #lc-baru-chip
+   (isinya diganti JS tiap polling) dan di luar toast. Gaya mengikuti
+   chip: kartu putih, aksen hijau hutan; saat Bisu (aria-pressed
+   "false") tampil meredup supaya keadaannya kentara. */
+.lc-baru-row{display:flex;align-items:stretch;gap:10px;margin-bottom:16px}
+.lc-baru-row .lc-baru-chip{flex:1 1 auto;margin-bottom:0}
+.lc-notif-sound-toggle{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid rgba(27,67,50,.16);background:#fff;color:var(--lc-green-deep);font-size:13.5px;font-weight:700;line-height:1.4;cursor:pointer;box-shadow:0 2px 8px rgba(15,46,34,.06)}
+.lc-notif-sound-toggle:hover{background:#f5f2e9}
+.lc-notif-sound-toggle:focus-visible{outline:3px solid var(--lc-green-deep);outline-offset:2px}
+.lc-notif-sound-toggle svg{width:18px;height:18px;flex:none}
+.lc-notif-sound-toggle[aria-pressed="false"]{color:var(--lc-ink-2);background:#f5f2e9}
+@media (max-width:640px){.lc-baru-row{flex-direction:column}.lc-notif-sound-toggle{align-self:flex-start}}

@@ -1,0 +1,104 @@
+/* ==========================================================================
+   BAR STATISTIK — SATU BAR PUTIH PANJANG, 4 kolom bersekat (desktop).
+   Di HP berubah jadi 4 kartu sebaris seperti referensi HP.
+   r16 (2026-12-05): bar MENUMPUK menutupi tepi bawah hero
+   (margin-top -26px, seperti preview .stats) + angka NYATA dari
+   database, TANPA tren dan TANPA pil "Data simulasi" (dihapus).
+   ========================================================================== */
+.lc-stats {
+    position: relative;
+    z-index: 2;
+    /* r16: display:block + border-top:0 + padding-top:0 — netralkan
+       kebocoran .lc-stats ADMIN (13-admin.css: grid 5 kolom,
+       margin-top 26px, padding-top 22px, border-top putih) yang
+       memakai nama kelas sama dan sempat membuat bar menyempit
+       jadi 1 kolom grid (terbukti di screenshot 1366px). */
+    display: block;
+    margin-top: -26px;
+    padding: 0 0 6px;
+    border-top: 0;
+}
+
+.lc-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgb(38 61 53 / 0.08);
+    overflow: hidden;
+}
+
+.lc-stat {
+    display: flex;
+    /* r16: flex-direction:row eksplisit — admin .lc-stat
+       (13-admin.css) memakai flex-direction:column yang bocor ke
+       beranda karena home.css tidak menyebutkannya di desktop. */
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+}
+
+.lc-stat + .lc-stat {
+    border-left: 1px solid #eee5cf;
+    /* r16: padding-left 20px eksplisit — admin .lc-stat + .lc-stat
+       (spesifisitas lebih tinggi) memaksa padding-left 18px. */
+    padding-left: 20px;
+}
+
+.lc-stat-icon {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #263d35;
+    color: #fff;
+    display: grid;
+    place-items: center;
+}
+
+.lc-stat-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.lc-stat-icon--gold {
+    background: #e5a900;
+    color: #263d35;
+}
+
+.lc-stat-text {
+    min-width: 0;
+}
+
+.lc-stat-number {
+    display: block;
+    font-size: 27px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-stat-label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #5c6656;
+    /* r16: netralkan admin .lc-stat-label (13-admin.css):
+       uppercase + letter-spacing 0.13em + min-height 2.2em. */
+    letter-spacing: normal;
+    text-transform: none;
+    min-height: 0;
+}
+
+/* Label keterkinian angka nyata (r16): kecil, rata kanan, di bawah
+   bar — menggantikan pil "Data simulasi" yang dihapus. */
+.lc-stats-note {
+    margin: 8px 2px 0;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5c6656;
+}
+

@@ -1,0 +1,134 @@
+/* Lampung Care · DESAIN FINAL (referensi homepage final, 2026-12-04) ·
+   Palet RESMI (PALET.md, user 2026-12-04 ~19:28): Forest Green #263D35,
+   Golden Yellow #E5A900, Soft Gold #F2CB70, Warm Cream #F5F2E9, White
+   #FFFFFF. Palet ini MENGGANTIKAN teal soft adem + "Sage Green". Logo:
+   mahkota Siger emas. Ikon SVG saja, tanpa emoji. */
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Fraunces italic (self-hosted, sudah ada di public/fonts/): dipakai
+   untuk tulisan aksen "Lampung Lebih Baik" di hero. BUKAN font script/
+   tulisan tangan — tidak ada font script self-hosted di proyek; ini
+   serif italic ekspresif terdekat yang tersedia, dengan fallback
+   cursive sistem bila file tidak termuat. */
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces-italic.woff2") format("woff2");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* PENANDA ZIP #126 — WARNA UTAMA admin + halaman masuk/daftar ada di blok
+   :root di bawah ini (variabel --teal/--sand/--bg/--font). Ubah variabelnya,
+   BUKAN bundle app.css, lalu jalankan: python public/css/build-css.py
+   Font admin/masuk dideklarasikan di @font-face di atas. Lihat
+   PANDUAN-LENGKAP.md Bab 3. */
+:root {
+    /* Palet resmi (PALET.md): Forest Green = warna utama/tombol;
+       Golden Yellow = aksen utama; Soft Gold = aksen lembut. */
+    --teal: #263d35;
+    --teal-dark: #263d35;
+    --teal-soft: #f2cb70;
+    --bg: #f5f2e9;
+    --ink: #22301f;
+    --sand: #e5a900;
+    --sand-hover: #e5a900;
+    --sand-soft: #f2cb70;
+    --sand-deep: #263d35;
+    --surface: #ffffff;
+    --line: #e2d9c2;
+    --muted: #5c6656;
+    --hero-sub: #f2cb70;
+    --overlay-top: rgb(38 61 53 / 0.62);
+    --overlay-mid: rgb(38 61 53 / 0.42);
+    --overlay-bottom: rgb(38 61 53 / 0.8);
+    --hero-shadow: 0 1px 3px rgb(38 61 53 / 0.4);
+    --shadow-sm: 0 4px 14px rgb(38 61 53 / 0.1);
+    --stats-label: #f2cb70;
+    --stats-accent: #e5a900;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --container: 1180px;
+    --gap: 24px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--teal-dark);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: 20px;
+}
+
+/* Animasi naik halus (dipakai .report-card di 05-konten.css).
+   Dipindah dari 03-hero-lama.css saat revisi hero lama dihapus. */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Teks hanya untuk pembaca layar (dipakai home.blade.php).
+   Dipindah dari 09-hero-final.css saat revisi hero-final dihapus. */
+/* Teks hanya untuk pembaca layar. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

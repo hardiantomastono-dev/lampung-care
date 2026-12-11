@@ -1,0 +1,100 @@
+/* Hiasan tepi halaman (r6, referensi — user: "ko kaya gitu gambar
+   tepian nya"): pita gelombang hijau/emas TEBAL (64px, gelombang
+   dalam, bukan garis lurus tipis) + rumpun daun BESAR di tiap tepi
+   (atas/tengah/bawah) di tepi KIRI dan KANAN dari atas sampai bawah
+   halaman. Hanya di layar lebar (≥1240px) supaya tidak menutupi
+   teks — di bawah itu hiasan hanya ada di dalam hero/band. Di atas
+   latar body, di bawah header (z 60) dan bottom nav (z 60).
+   Konten mundur 72px dari tiap tepi (lihat media query di bawah)
+   supaya tidak ada teks/tombol/kartu yang tertutup pita 64px. */
+.page-decor {
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 64px;
+    pointer-events: none;
+}
+
+.page-decor svg.page-decor-band {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Rumpun daun tepi (r6): tiga gugus daun besar per tepi — atas (di
+   bawah header), tengah, bawah — supaya tepi terbaca sebagai
+   ornamen daun organik yang TEBAL, bukan garis lurus tipis. */
+.page-decor svg.page-decor-leaf {
+    position: absolute;
+    left: 0;
+    width: 64px;
+    height: 110px;
+}
+
+.page-decor-leaf--top {
+    top: 76px;
+}
+
+.page-decor-leaf--mid {
+    top: 46%;
+    margin-top: -55px;
+}
+
+.page-decor-leaf--bottom {
+    bottom: 76px;
+}
+
+/* Tepi kanan = cerminan tepi kiri (daun menunjuk ke dalam halaman). */
+.page-decor--right svg {
+    transform: scaleX(-1);
+}
+
+.page-decor--right svg.page-decor-leaf {
+    left: auto;
+    right: 0;
+}
+
+.page-decor--left {
+    left: 0;
+}
+
+.page-decor--right {
+    right: 0;
+}
+
+/* Pita gelombang tepi BAWAH halaman (r6, user: "bawagnya juga"):
+   gelombang hijau/emas tebal di ujung bawah halaman, seirama pita
+   tepi kiri-kanan. Hanya layar lebar, seperti pita tepi. */
+.page-decor-bottom {
+    display: none;
+    height: 48px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.page-decor-bottom svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (min-width: 1240px) {
+    .page-decor {
+        display: block;
+    }
+
+    .page-decor-bottom {
+        display: block;
+    }
+
+    /* Ruang untuk ornamen tepi (r6): konten mundur 72px dari tiap
+       tepi supaya tidak ada teks/tombol/kartu yang tertutup pita
+       64px. Header tidak berubah (padding-nya sendiri, lebih
+       spesifik). */
+    .container {
+        padding-inline: 72px;
+    }
+}
+

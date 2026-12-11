@@ -1,0 +1,97 @@
+/* Footer: hijau gelap, tiga kolom, menutup halaman dengan tenang. */
+.site-footer,
+.footer {
+    margin-top: 48px;
+    background: var(--teal-dark);
+    color: var(--hero-sub);
+}
+
+.site-footer .container {
+    font-size: 15px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 44px 28px;
+}
+
+/* HARDENING FOOTER (r16, 2026-12-05): footer TIDAK BOLEH terpotong
+   di lebar apa pun. Grid memakai minmax(0, ...) tapi anak grid
+   tetap bisa memaksa lebar minimum kontennya (min-width:auto) —
+   paksa min-width:0 di semua anak; teks brand boleh membungkus
+   (flex-wrap) dan mematahkan kata panjang; footer sendiri
+   memotong luapan horizontal supaya tidak pernah memicu scroll
+   samping halaman. */
+.footer-grid > * {
+    min-width: 0;
+}
+
+.site-footer {
+    overflow-x: clip;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 0 12px;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--surface);
+}
+
+.footer-brand .brand-mark {
+    background: var(--surface);
+    color: var(--teal-dark);
+}
+
+/* Teks brand boleh membungkus di kolom sempit (bukan memaksa lebar). */
+.footer-brand .brand-text {
+    min-width: 0;
+}
+
+.footer-tagline {
+    margin: 0 0 10px;
+    font-weight: 700;
+    color: var(--surface);
+}
+
+.footer-desc {
+    margin: 0;
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+.footer-col h3 {
+    margin: 4px 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--surface);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 24px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+    padding-block: 16px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    overflow-wrap: break-word;
+}
+
+.photo-credit {
+    font-size: 13px;
+}
+

@@ -1,0 +1,10 @@
+/* ==========================================================================
+   04-auth.css — SENGAJA KOSONG sejak ZIP #106.
+   Halaman Masuk/Daftar/Kode warga tidak lagi memakai kartu dua
+   panel diagonal (.auth-card/.curved-shape) dari file ini —
+   tampilannya rusak (judul terpotong, panel miring menimpa form,
+   teks pudar). Halaman auth warga kini tersendiri gaya Masuk
+   Admin (.lc-lock, bundle app.css dari public/css/app/13-admin.css),
+   sama seperti admin/login. File ini dipertahankan sebagai
+   penanda supaya urutan partial bundle public.css tidak berubah.
+   ========================================================================== */

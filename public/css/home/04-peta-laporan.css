@@ -1,0 +1,469 @@
+/* ==========================================================================
+   DUA KOLOM: PETA (kiri) + LAPORAN TERBARU (kanan) — sama tinggi.
+   ========================================================================== */
+.lc-duo {
+    padding: 22px 0 8px;
+}
+
+.lc-duo-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* --- Kartu peta --- */
+.lc-map-card {
+    background: #fff;
+    border: 1px solid #ece3cd;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgb(38 61 53 / 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.lc-map-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 18px;
+    background: #263d35;
+    color: #fff;
+}
+
+.lc-map-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.lc-map-head h2 svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+}
+
+.lc-map-head a {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #f2cb70;
+    white-space: nowrap;
+}
+
+.lc-map-head a:hover {
+    color: #fff;
+}
+
+.lc-map {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    /* r16: margin/border/radius 0 eksplisit — admin .lc-map
+       (13-admin.css: margin 0 14px, radius 20px, border putih)
+       bocor ke peta beranda karena home.css tidak menyebutkannya. */
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    /* Fallback bila foto satelit gagal dimuat: hijau gelap — peta
+       tidak pernah kosong (r16, penyelarasan preview). */
+    background: #1e4d2b;
+    overflow: hidden;
+}
+
+/* Viewport peta: FOTO SATELIT + marker ikut di-zoom bersama
+   (transform-origin tengah); marker dikembalikan ke ukuran normal
+   via counter-scale. */
+.lc-map-viewport {
+    position: absolute;
+    inset: 0;
+    transform: scale(var(--lc-zoom, 1));
+    transform-origin: 50% 50%;
+    transition: transform 0.25s ease;
+}
+
+/* Latar foto satelit (r16, ganti SVG hijau): background-size 100%
+   100% seperti preview — proyeksi lat/lng -> % di home-map.js
+   TIDAK berubah karena % diukur terhadap wadah yang sama. */
+.lc-map-photo {
+    position: absolute;
+    inset: 0;
+    background: #1e4d2b url(../images/peta-satelit.jpg) center / 100% 100% no-repeat;
+}
+
+.lc-map-markers {
+    position: absolute;
+    inset: 0;
+}
+
+.lc-map-zoom {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d8cdb2;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+}
+
+.lc-map-zoom button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: #fff;
+    color: #263d35;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lc-map-zoom button + button {
+    border-top: 1px solid #e3d9c2;
+}
+
+.lc-map-zoom button:hover {
+    background: #f2cb70;
+}
+
+/* Popup overlay di DALAM peta (desktop, referensi desktop): kartu
+   putih di kanan-BAWAH peta — marker tengah (jalan/jembatan/sekolah,
+   y 35–44%) tetap kelihatan di atasnya; hanya marker drainase
+   (y 71%) yang tertutup saat popup terbuka. */
+.lc-map-popup {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+    width: 272px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgb(38 61 53 / 0.3);
+}
+
+/* Popup kartu DI BAWAH peta (HP, video frame2): hanya tampil di HP. */
+.lc-map-popup-below {
+    display: none;
+}
+
+/* Popup peta: foto kiri + judul/lokasi/pill/tautan.
+   Desktop (referensi desktop): chip emas "Jalan", tanpa deskripsi.
+   HP (video frame2): pill STATUS + deskripsi, kartu di bawah peta. */
+.lc-popup {
+    position: relative;
+    display: flex;
+    gap: 12px;
+}
+
+.lc-popup-photo {
+    width: 64px;
+    height: 64px;
+    flex: none;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.lc-popup-body {
+    min-width: 0;
+}
+
+.lc-popup-body h3 {
+    margin: 0 0 2px;
+    padding-right: 18px;
+    font-size: 15.5px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-popup-loc {
+    margin: 0 0 7px;
+    font-size: 12.5px;
+    color: #5c6656;
+}
+
+.lc-popup-chip {
+    display: inline-block;
+    padding: 3px 12px;
+    background: #f2cb70;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #263d35;
+}
+
+.lc-popup-status {
+    display: none;
+}
+
+.lc-popup-desc {
+    display: none;
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #3d4a43;
+}
+
+.lc-popup-link {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8a6d1b;
+}
+
+/* Tautan di beranda TANPA garis bawah (app.css menggarisbawahi
+   semua tautan; referensi tidak menggarisbawahi judul kartu dan
+   tautan seksi). */
+.lc-map-head a, .lc-latest-head a, .lc-latest-title a, .lc-popup-link, .lc-latest-arrow { text-decoration: none; }
+
+/* Tautan peta: desktop tampil "Lihat Peta Lengkap", HP "Lihat Semua". */
+.lc-map-link-short { display: none; }
+
+.lc-popup-demo {
+    margin: 6px 0 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #9a917c;
+}
+
+.lc-popup-close {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    color: #8a8574;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lc-popup-close:hover {
+    color: #263d35;
+}
+
+/* Marker berikon ala referensi: lingkaran warna + simbol putih.
+   Posisi left/top % dihitung JS dari lat/lng. Marker AKTIF (popup
+   terbuka) diberi cincin sorot putih + emas (video frame2). */
+.lc-map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(calc(1 / var(--lc-zoom, 1)));
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lc-map-marker svg {
+    width: 16px;
+    height: 16px;
+}
+
+.lc-map-marker.is-active {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e5a900, 0 2px 8px rgb(0 0 0 / 0.4);
+    z-index: 4;
+}
+
+/* --- Kolom Laporan Terbaru --- */
+.lc-latest-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.lc-latest-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #263d35;
+}
+
+.lc-latest-head h2::before {
+    content: "";
+    width: 5px;
+    height: 24px;
+    flex: none;
+    border-radius: 3px;
+    background: #e5a900;
+}
+
+.lc-latest-head a {
+    margin-left: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #263d35;
+    white-space: nowrap;
+}
+
+.lc-latest-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lc-latest-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #ece3cd;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgb(38 61 53 / 0.08);
+}
+
+.lc-latest-photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #e8e2d2;
+}
+
+.lc-latest-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Pill status menempel di foto (persis referensi desktop): emas =
+   menunggu, hijau muda = dalam proses & selesai. */
+.lc-latest-photo .badge {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+/* Pill di atas judul (hanya HP — referensi Android): di desktop
+   disembunyikan, pil yang tampil adalah yang di foto. */
+.lc-latest-body-badge {
+    display: none;
+}
+
+body.page-home .badge--menunggu {
+    background: #e5a900;
+    color: #263d35;
+}
+
+body.page-home .badge--proses {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+body.page-home .badge--selesai {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.lc-latest-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    padding: 14px 14px 54px;
+}
+
+/* padding bawah 54px: meta (tanggal) tidak tertutup tombol panah
+   emas yang menempel di kanan-bawah kartu (r8: tanggal terpotong
+   di belakang panah). */
+
+.lc-latest-title {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.lc-latest-title a {
+    color: #263d35;
+}
+
+.lc-latest-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    font-size: 12.5px;
+    color: #5c6656;
+}
+
+.lc-latest-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lc-latest-meta svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+}
+
+.lc-latest-arrow {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f2cb70;
+    color: #263d35;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgb(38 61 53 / 0.18);
+}
+
+.lc-latest-arrow svg {
+    width: 17px;
+    height: 17px;
+}
+
+.lc-latest-arrow:hover {
+    background: #e5a900;
+}
+
+.lc-empty {
+    margin: 0;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #ece3cd;
+    border-radius: 16px;
+    color: #5c6656;
+}
+
