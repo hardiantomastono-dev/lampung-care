@@ -52,10 +52,12 @@ class Hunt22UiTest extends TestCase
 
     public function test_m5_halaman_auth_hanya_tautan_bantuan_zip128(): void
     {
-        foreach (['/masuk', '/daftar', '/lupa-kata-sandi', '/email/verifikasi'] as $url) {
+        foreach (['/lupa-kata-sandi', '/email/verifikasi'] as $url) {
             // ZIP #128 (permintaan user): tautan Nomor Darurat di
             // halaman auth dihapus, hanya Bantuan yang tersisa.
             // Halaman /darurat sendiri tetap ada.
+            // ZIP #139: /masuk tidak lagi di sini — tautan Bantuannya
+            // kini ke bantuan khusus buat akun (lihat bawah).
             $this->get($url)->assertOk()
                 ->assertDontSee('Keadaan darurat?')
                 ->assertDontSee('href="'.route('darurat.index').'"', false)
@@ -63,11 +65,25 @@ class Hunt22UiTest extends TestCase
                 ->assertSee('Bantuan');
         }
 
+        // ZIP #138: /daftar tetap hanya menaut Bantuan (tanpa
+        // Nomor Darurat), tetapi ke bantuan khusus buat akun.
+        // ZIP #139 (koreksi user 11 Des 20:03 WIB): /masuk juga —
+        // orang yang butuh bantuan di Masuk adalah orang yang
+        // belum punya akun.
+        foreach (['/daftar', '/masuk'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertDontSee('Keadaan darurat?')
+                ->assertDontSee('href="'.route('darurat.index').'"', false)
+                ->assertSee('href="'.route('bantuan.buat-akun').'"', false)
+                ->assertSee('Bantuan');
+        }
+
         // Halaman kode masuk butuh pending sesi; buktikan lewat file
-        // view: semua halaman .lc-lock memasang partial tautan tamu,
-        // tidak ada yang tertinggal.
+        // view: halaman .lc-lock yang tersisa memasang partial
+        // tautan tamu, tidak ada yang tertinggal. ZIP #139:
+        // login-register.blade.php tidak lagi memakai partial itu
+        // (tautan Bantuannya langsung ke bantuan khusus buat akun).
         foreach ([
-            'auth/login-register.blade.php',
             'auth/login-code.blade.php',
             'auth/verify-email-code.blade.php',
         ] as $view) {

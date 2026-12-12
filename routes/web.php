@@ -93,6 +93,13 @@ Route::get('/bantuan', [HomeController::class, 'bantuan'])
     ->middleware('throttle:60,1,bantuan')
     ->name('bantuan.index');
 
+// ZIP #138: Bantuan khusus buat akun — panduan singkat hanya
+// untuk Daftar (langkah daftar, kode verifikasi, captcha).
+// Dibuka untuk tamu seperti Bantuan umum.
+Route::get('/bantuan/buat-akun', [HomeController::class, 'bantuanBuatAkun'])
+    ->middleware('throttle:60,1,bantuan-buat-akun')
+    ->name('bantuan.buat-akun');
+
 // Auth publik warga: /masuk, /daftar, /keluar. Login admin (/admin/login) tidak diubah —
 // tetap ada di bawah. GET form di-throttle 60/menit: tiap tantangan captcha baru = 1
 // bcrypt, jadi banjir GET form = DoS CPU murah tanpa throttle.

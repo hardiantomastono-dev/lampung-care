@@ -12,9 +12,13 @@ use Tests\TestCase;
 /**
  * ZIP #135 — Pengaturan bagian Agen AI (laporan user 11 Des 13:46):
  * status mode tidak terlihat. Tambah status jelas: "Mode Gemini"
- * bila GEMINI_API_KEY ada, "Mode Aturan" bila tidak ada, plus
- * keterangan kapan mode berubah (isi/hapus kunci di .env lalu
- * restart serve). Kunci TIDAK pernah ditampilkan.
+ * bila GEMINI_API_KEY ada, "Mode Aturan" bila tidak ada. Kunci TIDAK
+ * pernah ditampilkan.
+ *
+ * ZIP #136 (menggantikan sebagian #135): teks panjang penjelasan
+ * kunci dibuang — hanya badge status + maskot badak yang tampil
+ * (Gemini = hijau menyala + badak senang; Aturan = kuning + badak
+ * marah). Tes di bawah diperbarui mengikuti kontrak baru itu.
  */
 class Zip135StatusAgenAiTest extends TestCase
 {
@@ -38,8 +42,11 @@ class Zip135StatusAgenAiTest extends TestCase
         $this->get('/admin/pengaturan')
             ->assertOk()
             ->assertSee('Mode Aturan')
-            ->assertSee('aturan kata kunci')
-            ->assertDontSee('Mode Gemini');
+            ->assertSee('lc-ai-mode--aturan', false)
+            ->assertSee('images/badak-marah-avatar.webp', false)
+            ->assertDontSee('Mode Gemini')
+            ->assertDontSee('aturan kata kunci')
+            ->assertDontSee('GEMINI_API_KEY', false);
     }
 
     public function test_dengan_kunci_status_mode_gemini_dan_kunci_tidak_tampil(): void
@@ -50,9 +57,11 @@ class Zip135StatusAgenAiTest extends TestCase
         $this->get('/admin/pengaturan')
             ->assertOk()
             ->assertSee('Mode Gemini')
-            ->assertSee('memakai Gemini')
-            ->assertSee('restart')
+            ->assertSee('lc-ai-mode--gemini', false)
+            ->assertSee('images/badak-senang-avatar.webp', false)
             ->assertDontSee('kunci-rahasia-uji-123')
-            ->assertDontSee('Mode Aturan</b>', false);
+            ->assertDontSee('Mode Aturan</b>', false)
+            ->assertDontSee('memakai Gemini')
+            ->assertDontSee('GEMINI_API_KEY', false);
     }
 }

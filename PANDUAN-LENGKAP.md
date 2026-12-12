@@ -24,6 +24,7 @@ Semua path di dokumen ini relatif terhadap folder `laravel/`
 
 
 ```
+
 laravel/
 ├── PANDUAN-LENGKAP.md      <- dokumen ini, mulai dari sini
 ├── CATATAN-NODEJS.md       <- penjelasan real-time Node.js (ringkas di Bab 7)
@@ -64,6 +65,7 @@ laravel/
 ├── node-realtime/          <- server Node.js kecil untuk kabar langsung dashboard
 ├── tests/                  <- tes otomatis (bukti fitur tidak rusak)
 └── storage/                <- file hasil jalan aplikasi (log, foto laporan) — JANGAN diedit manual
+
 ```
 
 Folder yang **tidak perlu dibuka** untuk mengubah tampilan/teks:
@@ -83,31 +85,96 @@ Cara tercepat: di VS Code tekan `Ctrl+Shift+F`, ketik potongan teks yang
 terlihat di layar, hasil pencarian menunjukkan file-nya. Ubah teksnya,
 simpan, refresh browser.
 
-| Halaman | File tampilan | Pengatur (controller) |
-|---|---|---|
-| Beranda `/` | `resources/views/home.blade.php` | `HomeController::index` |
-| Masuk / Daftar | `resources/views/auth/login-register.blade.php` | `AuthController` |
-| Kode masuk warga | `resources/views/auth/login-code.blade.php` | `AuthController` |
-| Verifikasi email | `resources/views/auth/verify-email-code.blade.php` | `AuthController` |
-| Lupa kata sandi | `resources/views/auth/forgot-password.blade.php` | `AuthController` |
-| Form lapor `/lapor` | `resources/views/reports/create.blade.php` | `ReportController::create/store` |
-| Lapor berhasil (QR) | `resources/views/reports/berhasil.blade.php` | `ReportController::berhasil` |
-| Daftar permasalahan | `resources/views/reports/index.blade.php` | `ReportController::index` |
-| Detail permasalahan | `resources/views/reports/show.blade.php` | `ReportController::show` |
-| Lacak `/lacak` | `resources/views/track/index.blade.php` + `show.blade.php` | `TrackController` |
-| Riwayat Saya | `resources/views/riwayat/index.blade.php` + `show.blade.php` | `RiwayatController` |
-| Nomor darurat `/darurat` | `resources/views/darurat/index.blade.php` | `HomeController::darurat` |
-| Bantuan `/bantuan` | `resources/views/bantuan/index.blade.php` | `HomeController::bantuan` |
-| Tentang `/tentang` | `resources/views/about/index.blade.php` | `HomeController::about` |
-| Cerita warga | `resources/views/stories/index.blade.php` + `show.blade.php` | `StoryController` |
-| Masuk admin | `resources/views/admin/login.blade.php` | `AdminAuthController` |
-| Dashboard admin | `resources/views/admin/dashboard.blade.php` | `AdminController::dashboard` |
-| Halaman admin lain | `resources/views/admin/` (reports, stories, map, settings, ...) | `AdminController` |
-| Menu atas, footer, bottom-nav HP (publik) | `resources/views/layouts/app.blade.php` | — (kerangka bersama) |
-| Sidebar & kerangka dashboard | `resources/views/layouts/admin.blade.php` | — (kerangka bersama) |
-| Kartu laporan (dipakai banyak halaman) | `resources/views/partials/report-card.blade.php` | — |
-| Kotak hasil Agen AI di admin | `resources/views/partials/ai-analysis-box.blade.php` | — |
-| Isi email kode | `resources/views/emails/` | `app/Mail/` |
+- Beranda (/)
+  File tampilan: resources/views/home.blade.php
+  Pengatur (controller): HomeController::index
+
+- Masuk / Daftar
+  File tampilan: resources/views/auth/login-register.blade.php
+  Pengatur (controller): AuthController
+
+- Kode masuk warga
+  File tampilan: resources/views/auth/login-code.blade.php
+  Pengatur (controller): AuthController
+
+- Verifikasi email
+  File tampilan: resources/views/auth/verify-email-code.blade.php
+  Pengatur (controller): AuthController
+
+- Lupa kata sandi
+  File tampilan: resources/views/auth/forgot-password.blade.php
+  Pengatur (controller): AuthController
+
+- Form lapor `/lapor
+  File tampilan: resources/views/reports/create.blade.php
+  Pengatur (controller): ReportController::create/store
+
+- Lapor berhasil (QR)
+  File tampilan: resources/views/reports/berhasil.blade.php
+  Pengatur (controller): ReportController::berhasil
+
+- Daftar permasalahan
+  File tampilan: resources/views/reports/index.blade.php
+  Pengatur (controller): ReportController::index
+
+- Detail permasalahan
+  File tampilan: resources/views/reports/show.blade.php
+  Pengatur (controller): ReportController::show
+
+- Lacak `/lacak
+  File tampilan: resources/views/track/index.blade.php` + `show.blade.php
+  Pengatur (controller): TrackController
+
+- Riwayat Saya
+  File tampilan: resources/views/riwayat/index.blade.php` + `show.blade.php
+  Pengatur (controller): RiwayatController
+
+- Nomor darurat `/darurat
+  File tampilan: resources/views/darurat/index.blade.php
+  Pengatur (controller): HomeController::darurat
+
+- Bantuan `/bantuan
+  File tampilan: resources/views/bantuan/index.blade.php
+  Pengatur (controller): HomeController::bantuan
+
+- Tentang `/tentang
+  File tampilan: resources/views/about/index.blade.php
+  Pengatur (controller): HomeController::about
+
+- Cerita warga
+  File tampilan: resources/views/stories/index.blade.php` + `show.blade.php
+  Pengatur (controller): StoryController
+
+- Masuk admin
+  File tampilan: resources/views/admin/login.blade.php
+  Pengatur (controller): AdminAuthController
+
+- Dashboard admin
+  File tampilan: resources/views/admin/dashboard.blade.php
+  Pengatur (controller): AdminController::dashboard
+
+- Halaman admin lain
+  File tampilan: resources/views/admin/` (reports, stories, map, settings, ...)
+  Pengatur (controller): AdminController
+
+- Menu atas, footer, bottom-nav HP (publik)
+  File tampilan: resources/views/layouts/app.blade.php
+  Pengatur (controller): — (kerangka bersama)
+
+- Sidebar & kerangka dashboard
+  File tampilan: resources/views/layouts/admin.blade.php
+  Pengatur (controller): — (kerangka bersama)
+
+- Kartu laporan (dipakai banyak halaman)
+  File tampilan: resources/views/partials/report-card.blade.php
+
+- Kotak hasil Agen AI di admin
+  File tampilan: resources/views/partials/ai-analysis-box.blade.php
+
+- Isi email kode
+  File tampilan: resources/views/emails/
+  Pengatur (controller): app/Mail/
+
 
 Catatan penting soal teks:
 
@@ -173,6 +240,7 @@ gabungan otomatis, akan tertimpa). Edit partial-nya, lalu jalankan:
 
 ```powershell
 python public\css\build-css.py
+
 ```
 
 (dari folder `laravel`; di sebagian laptop perintahnya `python3`).
@@ -442,6 +510,7 @@ Syarat: PHP 8.3+ dan Composer terpasang (Node.js hanya bila mau real-time).
 cd "D:\LAMTIM PROJECT\laravel"
 php artisan optimize:clear
 php artisan serve
+
 ```
 
 Lalu buka `http://127.0.0.1:8000` di Chrome. Biarkan jendela PowerShell
@@ -474,6 +543,7 @@ Catatan yang sering bikin bingung:
 ```powershell
 cd "D:\LAMTIM PROJECT\laravel"
 php artisan test
+
 ```
 
 Semua tes harus hijau. Tes ada di `tests/Feature/` (perilaku halaman &
@@ -553,30 +623,72 @@ Diklik, HP langsung menelepon. Memang sesederhana itu."
 ## 13. Daftar berkas penting per fitur (cheat sheet)
 
 
-| Fitur | Berkas kunci |
-|---|---|
-| Alamat semua halaman | `routes/web.php` |
-| Beranda, darurat, bantuan, tentang | `app/Http/Controllers/HomeController.php`, `resources/views/home.blade.php`, `darurat/`, `bantuan/`, `about/` |
-| Masuk/daftar/kode warga, lupa kata sandi | `AuthController.php`, `resources/views/auth/`, `app/Services/KodeMasukService.php` |
-| Masuk admin | `AdminAuthController.php`, `resources/views/admin/login.blade.php` |
-| Melapor + berhasil/QR | `ReportController.php`, `resources/views/reports/` |
-| Lacak & Riwayat Saya | `TrackController.php`, `RiwayatController.php`, `resources/views/track/`, `riwayat/` |
-| Dashboard & kelola laporan admin | `AdminController.php`, `resources/views/admin/` |
-| Peran admin | `app/Models/User.php` (peta izin), `app/Http/Middleware/EnsurePeran.php` |
-| Agen AI 4 tools + jejak + ganda | `app/Services/AiAgent/` (ada README-nya), `partials/ai-analysis-box.blade.php` |
-| Peringatan pola | `app/Services/PeringatanPola.php` |
-| Real-time Node | `node-realtime/server.js`, `app/Services/RealtimePublisher.php`, `AdminRealtimeController.php`, `CATATAN-NODEJS.md` |
-| Peta & pin | `MapController.php`, `public/js/preview-map.js`, `public/js/admin-map.js` |
-| Foto laporan bergerbang | `FotoLaporanController.php`, `app/Services/PhotoStorage.php` |
-| Cerita warga | `StoryController.php`, `resources/views/stories/` |
-| Dukung laporan | `SupportController.php`, `app/Services/SupportService.php` |
-| Captcha | `app/Services/SimpleCaptcha.php`, `resources/views/partials/captcha.blade.php` |
-| Email kode | `app/Mail/`, `resources/views/emails/` |
-| Warna & gaya | `public/css/public/` + `public/css/app/` (partial) → `python public\css\build-css.py` |
-| Gambar & maskot | `public/images/` (ada README-nya) |
-| Font | `public/fonts/`, `public/css/public/00-fonts.css`, `public/css/app/01-base.css` |
-| Struktur tabel | `database/migrations/`, Model di `app/Models/` |
-| Tes otomatis | `tests/Feature/`, `tests/Unit/` |
+- Alamat semua halaman
+  Berkas kunci: routes/web.php
+
+- Beranda, darurat, bantuan, tentang
+  Berkas kunci: app/Http/Controllers/HomeController.php`, `resources/views/home.blade.php`, `darurat/`, `bantuan/`, `about/
+
+- Masuk/daftar/kode warga, lupa kata sandi
+  Berkas kunci: AuthController.php`, `resources/views/auth/`, `app/Services/KodeMasukService.php
+
+- Masuk admin
+  Berkas kunci: AdminAuthController.php`, `resources/views/admin/login.blade.php
+
+- Melapor + berhasil/QR
+  Berkas kunci: ReportController.php`, `resources/views/reports/
+
+- Lacak & Riwayat Saya
+  Berkas kunci: TrackController.php`, `RiwayatController.php`, `resources/views/track/`, `riwayat/
+
+- Dashboard & kelola laporan admin
+  Berkas kunci: AdminController.php`, `resources/views/admin/
+
+- Peran admin
+  Berkas kunci: app/Models/User.php` (peta izin), `app/Http/Middleware/EnsurePeran.php
+
+- Agen AI 4 tools + jejak + ganda
+  Berkas kunci: app/Services/AiAgent/` (ada README-nya), `partials/ai-analysis-box.blade.php
+
+- Peringatan pola
+  Berkas kunci: app/Services/PeringatanPola.php
+
+- Real-time Node
+  Berkas kunci: node-realtime/server.js`, `app/Services/RealtimePublisher.php`, `AdminRealtimeController.php`, `CATATAN-NODEJS.md
+
+- Peta & pin
+  Berkas kunci: MapController.php`, `public/js/preview-map.js`, `public/js/admin-map.js
+
+- Foto laporan bergerbang
+  Berkas kunci: FotoLaporanController.php`, `app/Services/PhotoStorage.php
+
+- Cerita warga
+  Berkas kunci: StoryController.php`, `resources/views/stories/
+
+- Dukung laporan
+  Berkas kunci: SupportController.php`, `app/Services/SupportService.php
+
+- Captcha
+  Berkas kunci: app/Services/SimpleCaptcha.php`, `resources/views/partials/captcha.blade.php
+
+- Email kode
+  Berkas kunci: app/Mail/`, `resources/views/emails/
+
+- Warna & gaya
+  Berkas kunci: public/css/public/` + `public/css/app/` (partial) → `python public\css\build-css.py
+
+- Gambar & maskot
+  Berkas kunci: public/images/` (ada README-nya)
+
+- Font
+  Berkas kunci: public/fonts/`, `public/css/public/00-fonts.css`, `public/css/app/01-base.css
+
+- Struktur tabel
+  Berkas kunci: database/migrations/`, Model di `app/Models/
+
+- Tes otomatis
+  Berkas kunci: tests/Feature/`, `tests/Unit/
+
 
 ---
 

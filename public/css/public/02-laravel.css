@@ -914,7 +914,20 @@ html[data-theme="dark"] .hdrop a.active{background:rgba(244,180,26,.18)}
   .emg-strip .emg-go{width:100%;justify-content:center}
   .emg-panel{margin:16px 16px 0}
   .emg-grid{grid-template-columns:1fr}
-  .emg-num{font-size:30px;min-width:74px}
+  /* ZIP #140 (user 12 Des 2026, screenshot HP /darurat: "nomor
+     daruratnya kurang ke kiri dikit"): di HP kolom teks kartu terlalu
+     ke kanan dan sempit — padding 20px + gap 16px + kolom angka
+     min-width 74px + tombol Telepon lebar menyisakan ±110px untuk
+     judul/deskripsi, jadi deskripsi membungkus jadi kolom sempit di
+     tengah dengan ruang kosong besar di kiri angka. Padding/jarak
+     dikecilkan, kolom angka tidak lagi dipaksa lebar (angka tetap
+     jelas di 28px), tombol Telepon lebih ringkas — kolom teks geser
+     ke kiri dan ±55px lebih lebar. Berlaku semua kartu .emg-card
+     (nasional, lokal, tambahan admin). Warna/teks/nomor/tel: tidak
+     diubah; desktop tidak disentuh. */
+  .emg-card{gap:10px;padding:16px 14px}
+  .emg-num{font-size:28px;min-width:0}
+  .emg-call{padding:9px 12px;font-size:12.5px}
   .sukses{padding:24px 16px 2px}
   /* Statistik HP: grid 2x2 (hunt putaran 8 #10). Sebelumnya .stats
      tetap flex 4 kolom — di 360px tiap kolom ±75px, label melipat

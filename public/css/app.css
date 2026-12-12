@@ -5424,15 +5424,34 @@ body.lc-lock {
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
+/* ZIP #137: teks hint captcha di kartu kunci — boleh membungkus ke
+   baris berikut (sebelumnya di layar sempit terpotong di tepi kartu)
+   dan kontras tetap terjaga di latar gelap. */
 .lc-lock-card .captcha-field .hint {
     display: block;
     margin-top: 6px;
     color: rgba(243, 234, 210, 0.78);
+    line-height: 1.5;
+    overflow-wrap: break-word;
 }
 
+/* ZIP #137: pesan galat captcha di kartu kunci — SEBELUMnya hanya warna
+   teks yang ditimpa (merah muda #ffb4ab) sementara latar kuning
+   var(--sand-soft) #f2cb70 + garis kiri emas dari .field-error global
+   tetap menempel, jadi teks merah muda di atas kuning nyaris tidak
+   terbaca (laporan user 11 Des 18:53, /masuk). Samakan dengan
+   .lc-lock-form > .field-error: tanpa latar, tanpa garis, teks
+   merah muda saja. */
 .lc-lock-card .captcha-field .field-error {
+    display: block;
+    margin-top: 6px;
+    padding: 0;
+    background: none;
+    border-left: none;
+    border-radius: 0;
     color: #ffb4ab;
     font-weight: 700;
+    line-height: 1.5;
 }
 
 .lc-lock-card.lc-shake {
@@ -6365,6 +6384,9 @@ body.lc-lock.lc-lock-admin{display:flex;flex-direction:column;align-items:center
 .lc-lock-admin .lc-lock-card .captcha-field>label{color:rgba(243,234,210,.85)}
 .lc-lock-admin .lc-lock-card .captcha-field>input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#ffffff}
 .lc-lock-admin .lc-lock-card .captcha-field .hint{color:rgba(243,234,210,.75)}
+/* ZIP #137: pesan galat captcha di Masuk Admin — sama seperti kartu
+   warga: tanpa latar kuning global, teks merah muda saja. */
+.lc-lock-admin .lc-lock-card .captcha-field .field-error{display:block;margin-top:6px;padding:0;background:none;border-left:none;border-radius:0;color:#ffb4ab;font-weight:700;line-height:1.5}
 .lc-lock-admin .lc-lock-submit{background:linear-gradient(150deg,var(--lc-gold-bright),var(--lc-gold));color:#241a00}
 .lc-lock-admin .lc-lock-copy{color:rgba(243,234,210,.65);padding-bottom:0;margin-top:18px}
 
@@ -6435,6 +6457,17 @@ body.lc-lock.lc-lock-admin{display:flex;flex-direction:column;align-items:center
 .lc-lock-card .captcha-row>input{background:rgba(8,29,20,.55);border-color:rgba(255,255,255,.3);color:#fff}
 .lc-lock-card .captcha-row>input::placeholder{color:rgba(243,234,210,.6)}
 .lc-lock-card .captcha-row>input:focus{outline:none;border-color:#7fd6a4;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+/* ZIP #137: isi-otomatis Chrome di kolom jawaban captcha — aturan
+   autofill lama hanya menutup .captcha-field > input (kolom langsung),
+   padahal sejak ZIP #132 kolomnya ada di dalam .captcha-row, jadi
+   Chrome sempat mengecatnya kuning pucat. Samakan dengan kolom kunci
+   lain: hijau gelap + teks putih. */
+.lc-lock-card .captcha-row>input:-webkit-autofill,
+.lc-lock-card .captcha-row>input:-webkit-autofill:hover,
+.lc-lock-card .captcha-row>input:-webkit-autofill:focus{-webkit-text-fill-color:#ffffff;-webkit-box-shadow:0 0 0 1000px #0d281d inset;caret-color:#ffffff;transition:background-color 5000s ease-in-out 0s}
+.lc-lock-admin .lc-lock-card .captcha-row>input:-webkit-autofill,
+.lc-lock-admin .lc-lock-card .captcha-row>input:-webkit-autofill:hover,
+.lc-lock-admin .lc-lock-card .captcha-row>input:-webkit-autofill:focus{-webkit-text-fill-color:#ffffff;-webkit-box-shadow:0 0 0 1000px #2e4f43 inset;caret-color:#ffffff;transition:background-color 5000s ease-in-out 0s}
 /* ============================================================
    HALAMAN PUBLIK (penyelarasan preview statis, 2026-12-05).
    Acuan: Lampung_Care-contoh-final.html — sistem view preview

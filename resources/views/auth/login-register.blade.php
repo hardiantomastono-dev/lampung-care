@@ -149,7 +149,13 @@
         @endif
     </main>
 
-    @include('partials.auth-tautan-tamu')
+    {{-- ZIP #139 (koreksi user 11 Des 20:03 WIB): di halaman Masuk
+         maupun Daftar, tautan Bantuan mengarah ke bantuan khusus
+         buat akun — orang yang butuh bantuan di situ adalah orang
+         yang belum punya akun. Partial auth-tautan-tamu sengaja
+         tidak diubah: Lupa Kata Sandi, Kode Masuk, dan Verifikasi
+         Email tetap ke Bantuan umum. --}}
+    <p class="lc-lock-switch">Butuh panduan? <a href="{{ route('bantuan.buat-akun') }}">Bantuan</a></p>
 
     <p class="lc-lock-copy">&copy; 2026 Lampung Care. Hak Cipta Dilindungi Undang-Undang.</p>
 

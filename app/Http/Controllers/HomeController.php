@@ -280,4 +280,10 @@ class HomeController extends Controller
     {
         return view('bantuan.index');
     }
+
+    /** ZIP #138: Bantuan khusus buat akun — panduan singkat hanya untuk Daftar. */
+    public function bantuanBuatAkun()
+    {
+        return view('bantuan.buat-akun');
+    }
 }
